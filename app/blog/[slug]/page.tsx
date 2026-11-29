@@ -49,7 +49,12 @@ export async function generateMetadata({
   const post = await getPost(slug);
   if (!post) notFound();
 
-  const title = post.seo?.metaTitle || post.title;
+  // The layout template is "%s | CareConnect". Several metaTitles already end
+  // with the brand, so an absolute title keeps it from being added twice.
+  // og:title and twitter:title carry the brand once either way.
+  const rawTitle = post.seo?.metaTitle || post.title;
+  const hasBrand = rawTitle.includes(SITE_NAME);
+  const socialTitle = hasBrand ? rawTitle : `${rawTitle} | ${SITE_NAME}`;
   const description = post.seo?.metaDescription || post.excerpt;
   const ogSource = post.seo?.ogImage ?? post.coverImage;
   const ogImage = ogSource?.asset
@@ -57,7 +62,7 @@ export async function generateMetadata({
     : undefined;
 
   return {
-    title,
+    title: hasBrand ? { absolute: rawTitle } : rawTitle,
     description,
     robots: INDEXABLE_ROBOTS,
     alternates: { canonical: `/blog/${slug}` },
@@ -65,7 +70,7 @@ export async function generateMetadata({
       type: "article",
       url: `/blog/${slug}`,
       siteName: SITE_NAME,
-      title,
+      title: socialTitle,
       description,
       locale: "th_TH",
       publishedTime: post.publishedAt,
@@ -76,7 +81,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: ogImage ? [ogImage] : [DEFAULT_OG_IMAGE],
     },
