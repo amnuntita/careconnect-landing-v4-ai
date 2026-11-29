@@ -10,7 +10,7 @@ import { Navbar } from "@/components/Navbar";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { ABOUT_PAGE } from "@/lib/about-page";
-import { DEFAULT_OG_IMAGE } from "@/lib/page-schema";
+import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { DR_JIRAPORN, DR_SUVINAI, physicianJsonLd } from "@/lib/physicians";
 import {
   LINE_URL,
@@ -56,6 +56,7 @@ export const metadata: Metadata = {
     description: STROKE_META.description,
     images: [DEFAULT_OG_IMAGE],
   },
+  robots: INDEXABLE_ROBOTS,
 };
 
 // The guide post lives in Sanity. Link to it only once it's published, so the

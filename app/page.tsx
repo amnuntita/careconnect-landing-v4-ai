@@ -17,6 +17,7 @@ import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { TrustStrip } from "@/components/TrustStrip";
 import { fillPrices, HERO, HOME_FAQS, HOME_META } from "@/lib/homepage-content";
+import { INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { LINE_URL, SITE_NAME } from "@/lib/site";
 
 // Meta title from the BOFU homepage draft (v4); description from batch-2 §B.
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
+  robots: INDEXABLE_ROBOTS,
 };
 
 export default function Home() {

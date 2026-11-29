@@ -8,7 +8,7 @@ import { BlogPostingJsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { PortableTextBody } from "@/components/PortableTextBody";
 import { formatThaiDate } from "@/lib/format";
-import { DEFAULT_OG_IMAGE } from "@/lib/page-schema";
+import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { MEDICAL_DISCLAIMER, SITE_NAME } from "@/lib/site";
 import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -47,7 +47,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return {};
+  if (!post) notFound();
 
   const title = post.seo?.metaTitle || post.title;
   const description = post.seo?.metaDescription || post.excerpt;
@@ -59,6 +59,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    robots: INDEXABLE_ROBOTS,
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       type: "article",

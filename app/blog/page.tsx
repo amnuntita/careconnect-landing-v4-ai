@@ -4,7 +4,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { PostCard } from "@/components/PostCard";
-import { DEFAULT_OG_IMAGE } from "@/lib/page-schema";
+import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { SITE_NAME } from "@/lib/site";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { POSTS_QUERY, SETTINGS_QUERY } from "@/sanity/lib/queries";
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
+  robots: INDEXABLE_ROBOTS,
 };
 
 export default async function BlogIndexPage() {
