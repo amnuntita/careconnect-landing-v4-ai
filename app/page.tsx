@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { BlogHighlights } from "@/components/BlogHighlights";
 import { ConcernCards } from "@/components/ConcernCards";
 import { Closing } from "@/components/Closing";
+import { HomeDeepLinks } from "@/components/HomeDeepLinks";
 import { ConditionLinks } from "@/components/ConditionLinks";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -68,6 +69,7 @@ export default function Home() {
         <BlogHighlights />
         <Closing />
         <LeadForm />
+        <HomeDeepLinks />
       </main>
       <Footer />
       {/* Hides over the lead form and the footer, on every viewport. */}

@@ -13,7 +13,12 @@ import {
   webPageNode,
 } from "@/lib/page-schema";
 import { getServiceLinks, SERVICE_LINKS } from "@/lib/service-links";
-import { AREA_SERVICE_LABELS, BANGKOK_DISTRICT_ZONES } from "@/lib/service-areas";
+import {
+  AREA_SERVICE_LABELS,
+  BANGKOK_DISTRICT_ZONES,
+  BANGKOK_PAGE,
+  NONTHABURI_PAGE,
+} from "@/lib/service-areas";
 import { PROVINCES_SERVED } from "@/lib/site";
 
 // Guard: the draft's "บริการที่ให้…" row must match the service links.
@@ -47,10 +52,30 @@ export async function ServiceAreaPage({
     ...siteStubs(),
   );
 
+  const sibling =
+    page.path === BANGKOK_PAGE.path
+      ? NONTHABURI_PAGE
+      : page.path === NONTHABURI_PAGE.path
+        ? BANGKOK_PAGE
+        : null;
+
   return (
     <ContentPageView
       page={page}
       jsonLd={<JsonLdScript data={jsonLd} />}
+      append={
+        sibling ? (
+          <nav className="related-articles" aria-label={sibling.h1}>
+            <div className="wrap post-wrap">
+              <ul>
+                <li>
+                  <Link href={sibling.path}>{sibling.h1}</Link>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        ) : undefined
+      }
       custom={(block) => {
         if (block.t === "provinces") {
           return (

@@ -1,6 +1,8 @@
 import { ContentPageView } from "@/components/ContentBlocks";
 import { JsonLdScript } from "@/components/JsonLd";
+import { RelatedArticles } from "@/components/RelatedArticles";
 import type { ContentPage } from "@/lib/content-blocks";
+import { CONDITION_RELATED_POSTS } from "@/lib/related-posts";
 import {
   breadcrumbNode,
   faqPageNode,
@@ -29,11 +31,14 @@ export async function ServicePage({ page }: { page: ContentPage }) {
     ...siteStubs(),
   );
 
+  const related = CONDITION_RELATED_POSTS[page.path];
+
   return (
     <ContentPageView
       page={page}
       published={published}
       jsonLd={<JsonLdScript data={jsonLd} />}
+      append={related ? <RelatedArticles slugs={related} /> : undefined}
     />
   );
 }

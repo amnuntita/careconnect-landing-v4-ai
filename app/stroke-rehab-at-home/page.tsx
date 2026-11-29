@@ -5,12 +5,14 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { Footer } from "@/components/Footer";
 import { ArrowIcon, LineIcon } from "@/components/Icons";
 import { JsonLdScript } from "@/components/JsonLd";
+import { RelatedArticles } from "@/components/RelatedArticles";
 import { LeadForm } from "@/components/LeadForm";
 import { Navbar } from "@/components/Navbar";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { ABOUT_PAGE } from "@/lib/about-page";
 import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
+import { STROKE_RELATED_POSTS } from "@/lib/related-posts";
 import { DR_JIRAPORN, DR_SUVINAI, physicianJsonLd } from "@/lib/physicians";
 import {
   LINE_URL,
@@ -368,6 +370,7 @@ export default async function StrokeRehabPage() {
             );
           })}
         </article>
+        <RelatedArticles slugs={STROKE_RELATED_POSTS} />
       </main>
       <Footer />
       <StickyCTABar primaryLabel={primary} lineLabel={line} lineHref={LINE_HREF} />
