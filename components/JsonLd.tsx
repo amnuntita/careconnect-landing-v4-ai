@@ -1,4 +1,6 @@
+import { toIctIso } from "@/lib/format";
 import { formatPrice, PACKAGES } from "@/lib/packages";
+import { DR_SUVINAI, physicianJsonLd } from "@/lib/physicians";
 import {
   ADDRESS,
   ALTERNATE_NAMES,
@@ -17,6 +19,19 @@ import {
   WEBSITE_ID,
 } from "@/lib/site";
 import type { Author } from "@/sanity/lib/types";
+
+// The 6 medical posts. how-to-choose-home-physiotherapy stays a plain WebPage.
+// A post with a Sanity reviewer uses the reviewer variant instead (below).
+const MEDICAL_BLOG_SLUGS = new Set([
+  "bedbound-stroke-care-at-home",
+  "home-physiotherapy-elderly",
+  "ischemic-vs-hemorrhagic-stroke",
+  "stroke-after-discharge-guide",
+  "stroke-case-review-1",
+  "stroke-warning-signs",
+]);
+
+const ORGANIZATION_REF = { "@id": ORGANIZATION_ID };
 
 const SERVICE_DESCRIPTION = `บริการกายภาพบำบัดและกิจกรรมบำบัดที่บ้านครอบคลุม ${PROVINCES_SERVED.length} จังหวัดทั่วประเทศ วางแผนรายเคสโดยแพทย์เวชศาสตร์ฟื้นฟู`;
 
@@ -176,12 +191,33 @@ export function SiteJsonLd({
   );
 }
 
-function personJsonLd(person: Author) {
+// Short #organization stub. The home page owns the full Physiotherapy node;
+// retyping it as Organization here clashes with that node.
+function organizationStub() {
   return {
-    "@type": "Person",
+    "@type": "Physiotherapy",
+    "@id": ORGANIZATION_ID,
+    name: SITE_NAME,
+    url: SITE_URL,
+  };
+}
+
+function websiteStub() {
+  return { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE_NAME, url: SITE_URL };
+}
+
+// Reviewer node for a NEW post that carries Sanity reviewedBy. Dr. Suvinai
+// uses the canonical Person already on the site (แพทย์ผู้ดูแลคุณภาพ, not a
+// rehabilitation-specialist title). Old posts do not pass reviewedBy.
+function reviewerNode(person: Author, pageUrl: string) {
+  const isSuvinai =
+    person.licenseNumber === DR_SUVINAI.license || person.name.includes(DR_SUVINAI.name);
+  if (isSuvinai) return physicianJsonLd(DR_SUVINAI);
+  return {
+    "@type": "Person" as const,
+    "@id": `${pageUrl}#reviewer`,
     name: person.name,
     ...(person.credentials ? { jobTitle: person.credentials } : {}),
-    ...(person.bio ? { description: person.bio } : {}),
     ...(person.licenseNumber
       ? {
           hasCredential: {
@@ -194,9 +230,11 @@ function personJsonLd(person: Author) {
   };
 }
 
-// Blog post structured data as a @graph: the BlogPosting plus the page it
-// lives on. With a medical reviewer, the page is a MedicalWebPage carrying
-// reviewedBy/lastReviewed; otherwise a plain WebPage.
+// Blog post structured data. Author and publisher are always the organization.
+// The 6 medical slugs are MedicalWebPage with no reviewer. The buyer's guide
+// is a plain WebPage. A post that has a Sanity reviewer (new articles) keeps
+// reviewedBy / lastReviewed on a MedicalWebPage. image and citation are
+// omitted until a post has a real cover and linked references.
 export function BlogPostingJsonLd({
   title,
   description,
@@ -204,7 +242,6 @@ export function BlogPostingJsonLd({
   datePublished,
   dateModified,
   imageUrl,
-  author,
   reviewedBy,
   reviewedAt,
 }: {
@@ -214,52 +251,75 @@ export function BlogPostingJsonLd({
   datePublished: string;
   dateModified?: string;
   imageUrl?: string;
-  author?: Author | null;
   reviewedBy?: Author | null;
   reviewedAt?: string | null;
 }) {
   const url = `${SITE_URL}/blog/${slug}`;
   const pageId = `${url}#webpage`;
   const articleId = `${url}#article`;
-
-  const organization = {
-    "@type": "Organization",
-    "@id": ORGANIZATION_ID,
-    name: SITE_NAME,
-    url: SITE_URL,
-    logo: { "@type": "ImageObject", url: LOGO_URL },
-  };
+  const reviewer = reviewedBy ? reviewerNode(reviewedBy, url) : null;
+  const medical = Boolean(reviewer) || MEDICAL_BLOG_SLUGS.has(slug);
 
   const article = {
     "@type": "BlogPosting",
     "@id": articleId,
     headline: title,
     ...(description ? { description } : {}),
-    ...(imageUrl ? { image: imageUrl } : {}),
-    datePublished,
-    dateModified: dateModified ?? datePublished,
     inLanguage: "th-TH",
-    mainEntityOfPage: { "@id": pageId },
     url,
-    author: author ? personJsonLd(author) : organization,
-    publisher: organization,
+    mainEntityOfPage: { "@id": pageId },
+    datePublished: toIctIso(datePublished),
+    dateModified: toIctIso(dateModified ?? datePublished),
+    ...(imageUrl ? { image: [imageUrl] } : {}),
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
+    isPartOf: { "@id": `${SITE_URL}/blog#blog` },
   };
 
   const page = {
-    "@type": reviewedBy ? "MedicalWebPage" : "WebPage",
+    "@type": medical ? ["WebPage", "MedicalWebPage"] : "WebPage",
     "@id": pageId,
     url,
     name: title,
     inLanguage: "th-TH",
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": articleId },
-    ...(reviewedBy ? { reviewedBy: personJsonLd(reviewedBy) } : {}),
-    ...(reviewedBy && reviewedAt ? { lastReviewed: reviewedAt } : {}),
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    ...(imageUrl
+      ? { primaryImageOfPage: { "@type": "ImageObject", url: imageUrl } }
+      : {}),
+    ...(reviewer ? { reviewedBy: { "@id": reviewer["@id"] } } : {}),
+    ...(reviewer && reviewedAt ? { lastReviewed: reviewedAt } : {}),
+  };
+
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "หน้าแรก", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "บทความและความรู้",
+        item: `${SITE_URL}/blog`,
+      },
+      { "@type": "ListItem", position: 3, name: title },
+    ],
   };
 
   return (
     <JsonLdScript
-      data={{ "@context": "https://schema.org", "@graph": [article, page] }}
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          article,
+          page,
+          websiteStub(),
+          breadcrumb,
+          organizationStub(),
+          ...(reviewer ? [reviewer] : []),
+        ],
+      }}
     />
   );
 }

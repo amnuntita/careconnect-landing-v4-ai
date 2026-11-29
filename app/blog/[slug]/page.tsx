@@ -106,12 +106,11 @@ export default async function PostPage({
     <>
       <BlogPostingJsonLd
         title={post.title}
-        description={post.excerpt}
+        description={post.seo?.metaDescription || post.excerpt}
         slug={post.slug}
         datePublished={post.publishedAt}
         dateModified={post._updatedAt}
         imageUrl={ogImage}
-        author={post.author}
         reviewedBy={post.reviewedBy}
         reviewedAt={post.reviewedAt}
       />
