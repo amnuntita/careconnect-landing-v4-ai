@@ -19,6 +19,8 @@ export const WIX_REDIRECTS: Record<string, string> = {
 
   // Renamed blog posts (same permanent 308 as the Wix entries).
   "/blog/golden-period": "/blog/stroke-after-discharge-guide",
+  // Briefly live after launch; the replacement article is stroke-case-review-1.
+  "/blog/stroke-case-review-0": "/blog/stroke-case-review-1",
 
   // Template (one line per old post):
   // "/post/<old-wix-slug>": "/blog/<new-sanity-slug>",
