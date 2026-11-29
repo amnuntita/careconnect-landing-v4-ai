@@ -14,7 +14,8 @@ const cardFields = /* groq */ `
 // All posts, newest first — for the /blog listing.
 export const POSTS_QUERY = defineQuery(`
   *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
-    ${cardFields}
+    ${cardFields},
+    _updatedAt
   }
 `);
 

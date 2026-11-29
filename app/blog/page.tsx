@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Footer } from "@/components/Footer";
+import { BlogIndexJsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { PostCard } from "@/components/PostCard";
 import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
@@ -9,6 +10,8 @@ import { SITE_NAME } from "@/lib/site";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { POSTS_QUERY, SETTINGS_QUERY } from "@/sanity/lib/queries";
 import type { BlogSettings, PostCardData } from "@/sanity/lib/types";
+
+type BlogIndexPost = PostCardData & { _updatedAt: string };
 
 const DEFAULT_TITLE = "บทความและความรู้";
 const DEFAULT_DESCRIPTION =
@@ -42,7 +45,7 @@ export default async function BlogIndexPage() {
       query: SETTINGS_QUERY,
       tags: ["settings"],
     }).catch(() => null),
-    sanityFetch<PostCardData[]>({
+    sanityFetch<BlogIndexPost[]>({
       query: POSTS_QUERY,
       tags: ["post"],
     }).catch(() => []),
@@ -53,6 +56,7 @@ export default async function BlogIndexPage() {
 
   return (
     <>
+      <BlogIndexJsonLd name={title} description={description} posts={posts} />
       <Navbar />
       <main>
         <section>

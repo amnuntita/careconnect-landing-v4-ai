@@ -323,3 +323,69 @@ export function BlogPostingJsonLd({
     />
   );
 }
+
+// /blog index: CollectionPage + Blog + BreadcrumbList. blogPost follows the
+// card list (same query, same order). No reviewer, rating, or Person node.
+export function BlogIndexJsonLd({
+  name,
+  description,
+  posts,
+}: {
+  name: string;
+  description: string;
+  posts: { title: string; slug: string; publishedAt: string; _updatedAt: string }[];
+}) {
+  const blogId = `${SITE_URL}/blog#blog`;
+  return (
+    <JsonLdScript
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": `${SITE_URL}/blog#webpage`,
+            url: `${SITE_URL}/blog`,
+            name,
+            description,
+            inLanguage: "th-TH",
+            isPartOf: { "@id": WEBSITE_ID },
+            breadcrumb: { "@id": `${SITE_URL}/blog#breadcrumb` },
+            mainEntity: { "@id": blogId },
+          },
+          {
+            "@type": "Blog",
+            "@id": blogId,
+            url: `${SITE_URL}/blog`,
+            name: "บทความและความรู้ CareConnect",
+            inLanguage: "th-TH",
+            publisher: ORGANIZATION_REF,
+            blogPost: posts.map((post) => ({
+              "@type": "BlogPosting",
+              "@id": `${SITE_URL}/blog/${post.slug}#article`,
+              url: `${SITE_URL}/blog/${post.slug}`,
+              headline: post.title,
+              datePublished: toIctIso(post.publishedAt),
+              dateModified: toIctIso(post._updatedAt),
+              author: ORGANIZATION_REF,
+            })),
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": `${SITE_URL}/blog#breadcrumb`,
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "หน้าแรก", item: SITE_URL },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "บทความและความรู้",
+                item: `${SITE_URL}/blog`,
+              },
+            ],
+          },
+          websiteStub(),
+          organizationStub(),
+        ],
+      }}
+    />
+  );
+}
