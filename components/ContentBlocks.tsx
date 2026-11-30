@@ -168,11 +168,15 @@ export function ContentPageView({
   published = new Map(),
   custom,
   jsonLd,
+  append,
 }: {
   page: ContentPage;
   published?: Map<string, string>;
   custom?: CustomRender;
   jsonLd?: ReactNode;
+  // Rendered after the article, inside <main>. Empty on pages that do not
+  // pass it, so their existing markup is unchanged.
+  append?: ReactNode;
 }) {
   // Split into prose chunks around the full-width sections.
   const chunks: (Block[] | Block)[] = [[]];
@@ -221,6 +225,7 @@ export function ContentPageView({
             );
           })}
         </article>
+        {append}
       </main>
       <Footer />
       {hasForm ? (

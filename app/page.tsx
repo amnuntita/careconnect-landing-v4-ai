@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { BlogHighlights } from "@/components/BlogHighlights";
 // import { ConcernCards } from "@/components/ConcernCards";
+import { HomeDeepLinks } from "@/components/HomeDeepLinks";
 import { ConditionLinks } from "@/components/ConditionLinks";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -16,6 +17,7 @@ import { ReviewStrip } from "@/components/ReviewStrip";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { fillPrices, HERO, HERO_OFFER, HOME_FAQS, HOME_META } from "@/lib/homepage-content";
+import { INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { LINE_URL, SITE_NAME } from "@/lib/site";
 
 // Meta title from the BOFU homepage draft (v4); description from batch-2 §B.
@@ -41,6 +43,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
+  robots: INDEXABLE_ROBOTS,
 };
 
 export default function Home() {
@@ -65,6 +68,7 @@ export default function Home() {
         <HomeFaq />
         <BlogHighlights />
         <LeadForm />
+        <HomeDeepLinks />
       </main>
       <Footer />
       {/* Hides over the lead form and the footer, on every viewport. */}

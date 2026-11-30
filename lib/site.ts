@@ -84,11 +84,11 @@ export const EMAIL = "sales@careconnectth.org";
 
 export const FACEBOOK_URL: string | null = "https://www.facebook.com/bcareconnect";
 export const GOOGLE_BUSINESS_PROFILE_URL: string | null =
-  "https://maps.app.goo.gl/oHrjV8fQV5unRYXw6";
+  "https://www.google.com/maps/place/CareConnect+กายภาพบำบัดที่บ้าน/@13.8541897,100.5183642,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29bf6c9612547:0x32310f5bde206a18!8m2!3d13.8541897!4d100.5183642!16s%2Fg%2F11xf02yqmk";
 
 // Profiles that represent CareConnect elsewhere (JSON-LD `sameAs`).
-// TODO: replace the GBP short link with the full Google Maps place URL
-// (https://www.google.com/maps/place/...) once it is supplied.
+// The full Maps place URL, not the maps.app.goo.gl short link. The same
+// constant is the "อ่านรีวิวบน Google" href (REVIEW_LINKS.google).
 export const SAME_AS: string[] = [
   FACEBOOK_URL,
   GOOGLE_BUSINESS_PROFILE_URL,

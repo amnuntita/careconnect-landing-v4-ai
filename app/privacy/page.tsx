@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { LegalPage } from "@/components/LegalPage";
 import { POLICY_BLOCKS, POLICY_META, type PolicyBlock } from "@/lib/privacy-policy";
-import { DEFAULT_OG_IMAGE } from "@/lib/page-schema";
+import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { EMAIL, SITE_NAME, TELEPHONE_DISPLAY } from "@/lib/site";
 
 // Customer privacy policy, approved by legal. Content is in
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
+  robots: INDEXABLE_ROBOTS,
 };
 
 // Make the phone number and email in the contact lines clickable.

@@ -8,7 +8,7 @@ import { BlogPostingJsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { PortableTextBody } from "@/components/PortableTextBody";
 import { formatThaiDate } from "@/lib/format";
-import { DEFAULT_OG_IMAGE } from "@/lib/page-schema";
+import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { MEDICAL_DISCLAIMER, SITE_NAME } from "@/lib/site";
 import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -47,9 +47,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return {};
+  if (!post) notFound();
 
-  const title = post.seo?.metaTitle || post.title;
+  // The layout template is "%s | CareConnect". Several metaTitles already end
+  // with the brand, so an absolute title keeps it from being added twice.
+  // og:title and twitter:title carry the brand once either way.
+  const rawTitle = post.seo?.metaTitle || post.title;
+  const hasBrand = rawTitle.includes(SITE_NAME);
+  const socialTitle = hasBrand ? rawTitle : `${rawTitle} | ${SITE_NAME}`;
   const description = post.seo?.metaDescription || post.excerpt;
   const ogSource = post.seo?.ogImage ?? post.coverImage;
   const ogImage = ogSource?.asset
@@ -57,14 +62,15 @@ export async function generateMetadata({
     : undefined;
 
   return {
-    title,
+    title: hasBrand ? { absolute: rawTitle } : rawTitle,
     description,
+    robots: INDEXABLE_ROBOTS,
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       type: "article",
       url: `/blog/${slug}`,
       siteName: SITE_NAME,
-      title,
+      title: socialTitle,
       description,
       locale: "th_TH",
       publishedTime: post.publishedAt,
@@ -75,7 +81,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: ogImage ? [ogImage] : [DEFAULT_OG_IMAGE],
     },
@@ -100,12 +106,11 @@ export default async function PostPage({
     <>
       <BlogPostingJsonLd
         title={post.title}
-        description={post.excerpt}
+        description={post.seo?.metaDescription || post.excerpt}
         slug={post.slug}
         datePublished={post.publishedAt}
         dateModified={post._updatedAt}
         imageUrl={ogImage}
-        author={post.author}
         reviewedBy={post.reviewedBy}
         reviewedAt={post.reviewedAt}
       />
