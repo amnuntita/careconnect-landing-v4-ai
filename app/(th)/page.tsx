@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 
 import { BlogHighlights } from "@/components/BlogHighlights";
-import { ConcernCards } from "@/components/ConcernCards";
-import { Closing } from "@/components/Closing";
+// import { ConcernCards } from "@/components/ConcernCards";
 import { ConditionLinks } from "@/components/ConditionLinks";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -13,10 +12,10 @@ import { Navbar } from "@/components/Navbar";
 import { Inclusions } from "@/components/Inclusions";
 import { ProcessDiagram } from "@/components/ProcessDiagram";
 import { Programmes } from "@/components/Programmes";
+import { ReviewStrip } from "@/components/ReviewStrip";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
-import { TrustStrip } from "@/components/TrustStrip";
-import { fillPrices, HERO, HOME_FAQS, HOME_META } from "@/lib/homepage-content";
+import { fillPrices, HERO, HERO_OFFER, HOME_FAQS, HOME_META } from "@/lib/homepage-content";
 import { pageAlternates } from "@/lib/i18n/paths";
 import { LINE_URL, SITE_NAME } from "@/lib/site";
 
@@ -56,8 +55,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <TrustStrip />
-        <ConcernCards />
+        <ReviewStrip />
+        {/* Hidden for now; restore by uncommenting (and its import). */}
+        {/* <ConcernCards /> */}
         <ProcessDiagram />
         <Programmes />
         <Inclusions />
@@ -65,13 +65,12 @@ export default function Home() {
         <Team />
         <HomeFaq />
         <BlogHighlights />
-        <Closing />
         <LeadForm />
       </main>
       <Footer />
       {/* Hides over the lead form and the footer, on every viewport. */}
       <StickyCTABar
-        primaryLabel={HERO.ctaPrimary}
+        primaryLabel={`${HERO.ctaPrimary} ${fillPrices(HERO_OFFER.ctaPrice)}`}
         lineLabel={HERO.ctaLine}
         lineHref={LINE_URL}
       />

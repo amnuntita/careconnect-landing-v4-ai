@@ -130,7 +130,7 @@ export async function Footer({ locale = "th" }: { locale?: Locale } = {}) {
           <p>
             {en
               ? EN_FOOTER.licence(CLINIC_NAME, FACILITY_REGISTRATION_NUMBER)
-              : `${CLINIC_NAME} ใบอนุญาตประกอบกิจการสถานพยาบาลเลขที่ ${FACILITY_REGISTRATION_NUMBER}`}
+              : `สถานพยาบาลขึ้นทะเบียนกับกระทรวงสาธารณสุข ภายใต้${CLINIC_NAME} ใบอนุญาตประกอบกิจการสถานพยาบาลเลขที่ ${FACILITY_REGISTRATION_NUMBER}`}
           </p>
         </div>
       </div>

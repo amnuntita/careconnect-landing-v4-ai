@@ -24,10 +24,12 @@ export function HomeFaq({ locale = "th" }: { locale?: Locale } = {}) {
   const faqs = locale === "en" ? HOME_FAQS_EN : HOME_FAQS;
   return (
     <section id="faq">
-      <div className="wrap post-wrap">
-        <h2 className="h2" style={{ marginBottom: 20 }}>
-          {heading}
-        </h2>
+      {/* Full-width wrap like the other sections, so the heading lines up with
+          them; the list itself is capped in CSS (#faq .faq-list). */}
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="h2">{heading}</h2>
+        </div>
         <div className="faq-list">
           {faqs.map((faq) => (
             <details key={faq.q} className="faq-item">

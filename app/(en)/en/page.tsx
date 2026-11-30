@@ -11,9 +11,9 @@ import { Navbar } from "@/components/Navbar";
 import { Inclusions } from "@/components/Inclusions";
 import { ProcessDiagram } from "@/components/ProcessDiagram";
 import { Programmes } from "@/components/Programmes";
+import { ReviewStrip } from "@/components/ReviewStrip";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
-import { TrustStrip } from "@/components/TrustStrip";
 import { HOME_FAQS_EN, HOME_META_EN, HERO_EN } from "@/lib/i18n/en/home";
 import { pageAlternates } from "@/lib/i18n/paths";
 import { fillPrices } from "@/lib/homepage-content";
@@ -62,10 +62,10 @@ export default function EnglishHome() {
       <Navbar locale="en" />
       <main>
         <Hero locale="en" />
-        <TrustStrip locale="en" />
+        <ReviewStrip locale="en" />
         <ProcessDiagram locale="en" />
-        <Programmes locale="en" hideTraining />
-        <Inclusions locale="en" variant="live" />
+        <Programmes locale="en" />
+        <Inclusions locale="en" />
         <ConditionLinks locale="en" />
         <Team locale="en" />
         <HomeFaq locale="en" />

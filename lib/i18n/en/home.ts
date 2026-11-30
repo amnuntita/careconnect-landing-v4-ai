@@ -331,6 +331,39 @@ export const INCLUSIONS_EN = {
     "CareConnect is a private service. Universal Coverage, Social Security and civil-servant benefits generally do not cover home physiotherapy from a private provider. Families who want to use a benefit should ask their hospital first. For private health insurance, the team can explain which documents are used for a claim before the service starts.",
 };
 
+// Homepage block matches the live short course summary, not the full groups.
+export const INCLUSIONS_HOME_EN = {
+  heading: "Course details and fees",
+  includedLabel: "Included in the programme",
+  summary: [
+    "A rehabilitation doctor plans, reviews and assesses through the programme",
+    "A therapist visits the home 10 times, 60 minutes each",
+    "Medical equipment used during training, at no extra charge",
+    "A home programme, and the family is shown how to help",
+    "Payment can be split, you can change therapist, and unused sessions are not forfeited",
+  ],
+  priceLabel: "Fees",
+  priceRows: [
+    {
+      label: "First visit: physician assessment + home session",
+      note: "No commitment to buy a programme afterwards",
+      amount: "{DEPOSIT}",
+    },
+    {
+      label: "If training continues: 9 more sessions",
+      note: "Can be split into 3 payments of {INSTALMENT} THB",
+      amount: "{BALANCE}",
+    },
+  ],
+  priceTotal: { label: "Full programme, 10 sessions", amount: "{PRICE}" },
+  priceIncludes: "Travel and equipment are included. There is no other charge.",
+  pricingLink: {
+    text: "See the fees",
+    rest: ", payment and refunds",
+    href: "/en/pricing",
+  },
+};
+
 export const CONDITION_LINKS_EN = {
   heading: "People we see",
   items: [
@@ -402,34 +435,28 @@ export const FAQ_SECTION_EN = {
 
 export const HOME_FAQS_EN: { q: string; a: string[]; link?: { text: string; href: string } }[] = [
   {
-    q: "How do we arrange a physiotherapist to come to the home?",
-    a: [
-      "CareConnect provides physiotherapy at home, or at another place the person is staying, in 22 provinces. Start by sending the form to request a first session. The team replies within 24 hours to take payment and confirm the booking. A rehabilitation doctor then assesses by telemedicine and chooses a programme with the family, before the physiotherapist comes for the first assessment and session at home.",
-    ],
-  },
-  {
-    q: "How much does home physiotherapy cost?",
-    a: [
-      "The physician's assessment and the first home session are {DEPOSIT} THB. If it is a fit, training continues to a 10-session programme. The full programme is {PRICE} THB, which includes the physician's assessment, the physiotherapist's travel, and the medical equipment used during training. Details are on the fees page.",
-    ],
-    link: { text: "fees page", href: "/en/pricing" },
-  },
-  {
-    q: "Which areas do you visit?",
-    a: [
-      "CareConnect currently visits 22 provinces, including Bangkok and nearby provinces. A therapist's area can differ from one period to the next. You can send the subdistrict or district on LINE and the team will check before a visit is booked.",
-    ],
-  },
-  {
     q: "How soon can we start?",
     a: [
       "A first assessment can usually be arranged within 24 hours of contacting the team, depending on the area and the therapists' schedule at the time.",
     ],
   },
   {
-    q: "How do we know which programme to choose?",
+    q: "After training, how will we know it has actually helped?",
     a: [
-      "The family does not have to choose alone. A rehabilitation medicine physician assesses the person and chooses the programme that matches the goals, together with the family, at the first assessment. The plan can be adjusted during the programme as ability changes.",
+      "Every case starts with goals set with a rehabilitation medicine physician. The goals are things the family can point to in daily life, such as getting out of bed without help, walking to the bathroom without help, or sitting steadily enough to eat. It is not only about completing 10 sessions. The physician chooses the programme that matches those goals, together with the family, and reviews the result again near the end of the programme.",
+    ],
+  },
+  {
+    q: "Who comes to the home, and can we trust them?",
+    a: [
+      "Every physiotherapist and occupational therapist holds a professional licence. We send someone whose experience matches the person's condition, and we can include both a physiotherapist and an occupational therapist in one programme if the person needs both.",
+      "The quality-oversight physician also reviews the clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces.",
+    ],
+  },
+  {
+    q: "What if a health problem comes up during training?",
+    a: [
+      "The physiotherapist checks blood pressure, pulse and blood oxygen before every session, and brings medical equipment to the home. If a medical problem comes up during the programme, a physician gives an opinion and the training plan is adjusted.",
     ],
   },
   {
@@ -465,7 +492,8 @@ export const HOME_FAQS_EN: { q: string; a: string[]; link?: { text: string; href
 ];
 
 export const BLOG_SECTION_EN = {
-  heading: "Articles for families (Thai)",
+  heading: "Articles",
+  subtitle: "By Dr. Suvinai, the company's physician",
   all: "All articles (Thai)",
 };
 

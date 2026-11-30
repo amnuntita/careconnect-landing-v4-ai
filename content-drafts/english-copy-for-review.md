@@ -6,7 +6,7 @@ Not ready to merge. Reviewer: นพ.สุวินัย จิระบุญ
 
 The live site at https://www.careconnectth.org/ is this repository, deployed from branch `landing-page-refresh` at commit `a1411fe` (Desktop layout fixes). It is not Sanity. Sanity project `6dsm17yx`, dataset `production`, contains only `post` and `sanity.imageAsset` documents. There is no homepage or page document overriding the code.
 
-The homepage strings in `lib/homepage-content.ts` on `main` are still the October draft. The live page renders later additions on `landing-page-refresh`: `HERO_POINTS`, `HERO_OFFER` and `PROCESS_STEP_SUMMARIES`. Those are what the English home and the condition-page steps now follow. This branch does not merge `landing-page-refresh`, so the Thai routes in this branch still show the older draft until that branch is deployed from here.
+The homepage strings in `lib/homepage-content.ts` on `main` are still the October draft. The live page renders later additions on `landing-page-refresh`: `HERO_POINTS`, `HERO_OFFER` and `PROCESS_STEP_SUMMARIES`. `english-version` now merges `landing-page-refresh`, so the Thai routes in this branch are the live ones, and the English home and condition-page steps follow those same strings.
 
 English pages do not read Sanity for their copy. The English text lives in `lib/i18n/en/*`. Options if the live Thai later moves into Sanity: (1) keep English in code and re-translate when Thai changes, which is what this PR does; (2) add locale fields on Sanity documents and render both languages from them, which needs a new schema and a decision before anyone adds it. No new Sanity schema is added here.
 
@@ -226,44 +226,27 @@ A rehabilitation doctor sets the goals for every case
 They review and adjust the plan with the physiotherapist through the programme 
 The team reports progress during the programme, so the family can see changes they can point to 
 We visit homes in 22 provinces, including Bangkok and nearby provinces. 
-Let a physician assess before you decide. There is no commitment to buy a programme afterwards. Book a first session Message the team on LINE 
-
-A medical facility registered with the Ministry of Public Health 
-Under เวชการคลีนิกเวชกรรม, licence no. 12101007245 
-
-A rehabilitation doctor plans every case 
-
-Every physiotherapist and occupational therapist is licensed 
-
+Let a physician assess before you decide. There is no commitment to buy a programme afterwards. Book a first session 1,500 THB Message the team on LINE 
 More than 400 families cared for over 3 years 
-อ่านรีวิวบน Google อ่านรีวิวบน Facebook 
+Read reviews on Google 
+Read reviews on Facebook 
 How the service works 
 A physician plans, a physiotherapist trains at home, and they review the result together through the programme. 
-Physician 
-Physiotherapist 
-Occupational therapist 
-Assessment and first session 1,500 THB 
-Step 1 Physician By telemedicine 
+Video call with a physician 
+A physiotherapist comes to the home 
+1 2 3 4 5 
 Assess and choose a programme 
 The physician talks with the family by video call, and you set goals together. 
-Step 2 Physiotherapist At home 
 Assessment and first session at home 
-{DEPOSIT} THB, then the family decides whether to continue. 
-Step 3 Physician 
+1,500 THB, then the family decides whether to continue. 
 Review and adjust the plan 
 The physician adjusts the plan from what the therapist found at home. 
-Step 4 Therapist At home 
 Ongoing training 
-Training follows the goals, and the family is shown how to keep practising. The physician can adjust the plan 
-Step 5 Physician By video call 
+Training follows the goals, and the family is shown how to keep practising. 
 Review near the end of the programme 
 The physician looks at how far the person has come toward the goals, and suggests the next step. 
-The family decides here whether to continue 
 Home physiotherapy programmes by goal 
-There is not one course for everyone. People are at different points in recovery, so there are 5 programmes built around goals. Every programme is 10 sessions. A rehabilitation medicine physician helps the family choose the programme that fits, and the plan is adjusted through the programme as the person is reassessed. 
-
 1 ) Starting rehabilitation 
-Build strength and ease stiff joints 
 A fit for 
 People who are bed-bound or move very little, and are at risk of stiff joints and muscle wasting 
 People with weak muscles or muscles that are tight 
@@ -271,14 +254,12 @@ People with Parkinson's disease
 People who need to keep joint flexibility and the ability to do basic daily tasks 
 
 2 ) Basic self-care 
-Getting up, sitting, transferring, and basic daily tasks 
 A fit for 
 People who cannot yet fully transfer from bed to chair, or sit up, on their own 
 People who can sit, but still need help to eat, dress, or move 
 People whose arm or hand is weak enough to affect self-care 
 
 3 ) Walking at home 
-Standing, balance, and walking in the real home 
 A fit for 
 People who are starting to stand or take steps, but still need someone to hold them, have poor balance, or are at risk of falling 
 People whose walking has changed, such as dragging a leg, a knee that locks back, or uneven weight 
@@ -286,7 +267,6 @@ People who need to practise a walking aid, such as a cane or a walker
 People who need to practise walking in the real home, including stairs 
 
 4 ) Further self-care 
-Getting back to daily tasks with more ease 
 A fit for 
 People who can already do basic tasks, but slowly, or still with help 
 People who are limited in using the arm and hand, such as gripping, using a spoon, or fastening buttons 
@@ -294,23 +274,27 @@ People who want to practise tasks at home, such as simple food preparation, orga
 People who want more confidence and less reliance on a carer 
 
 5 ) Thinking skills for daily life 
-Memory, attention and planning 
 A fit for 
 People after a stroke who have trouble with memory and thinking, such as forgetting easily, shorter attention, slower thinking, or difficulty planning daily tasks 
 Older adults who are starting to forget, lose attention, or become confused more easily 
 Older adults who want to keep practising memory, attention and thinking 
 Not sure which programme fits? The physician helps assess and choose, together with the family, at the first assessment. Book a first session 
 Course details and fees 
-What the programme includes 
+Included in the programme 
 A rehabilitation doctor plans, reviews and assesses through the programme 
-A physiotherapist visits the home 10 times, 60 minutes each 
+A therapist visits the home 10 times, 60 minutes each 
 Medical equipment used during training, at no extra charge 
-A programme to continue at home, and the family is shown how to help 
-Payment can be split, you can change physiotherapist, and unused sessions are not forfeited 
+A home programme, and the family is shown how to help 
+Payment can be split, you can change therapist, and unused sessions are not forfeited 
 Fees 
-First visit: the physician's assessment plus training at home. No commitment to buy a programme. 1,500 THB. 
-If you continue: 9 more sessions, which can be split into 3 payments of 4,800 THB. 14,400 THB. 
-The full programme, 10 sessions: 15,900 THB. 
+First visit: physician assessment + home session 
+No commitment to buy a programme afterwards 
+1,500 THB 
+If training continues: 9 more sessions 
+Can be split into 3 payments of 4,800 THB 
+14,400 THB 
+Full programme, 10 sessions 
+15,900 THB 
 Travel and equipment are included. There is no other charge. 
 See the fees , payment and refunds. 
 People we see 
@@ -351,16 +335,15 @@ Nakhon Ratchasima
 Chonburi 
 CareConnect physiotherapists and occupational therapists are reviewed regularly by the Care Quality Assurance team. 
 Common questions about home physiotherapy 
-How do we arrange a physiotherapist to come to the home? 
-CareConnect provides physiotherapy at home, or at another place the person is staying, in 22 provinces. Start by sending the form to request a first session. The team replies within 24 hours to take payment and confirm the booking. A rehabilitation doctor then assesses by telemedicine and chooses a programme with the family, before the physiotherapist comes for the first assessment and session at home. 
-How much does home physiotherapy cost? 
-The physician's assessment and the first home session are 1,500 THB. If it is a fit, training continues to a 10-session programme. The full programme is 15,900 THB, which includes the physician's assessment, the physiotherapist's travel, and the medical equipment used during training. Details are on the fees page . 
-Which areas do you visit? 
-CareConnect currently visits 22 provinces, including Bangkok and nearby provinces. A therapist's area can differ from one period to the next. You can send the subdistrict or district on LINE and the team will check before a visit is booked. 
 How soon can we start? 
 A first assessment can usually be arranged within 24 hours of contacting the team, depending on the area and the therapists' schedule at the time. 
-How do we know which programme to choose? 
-The family does not have to choose alone. A rehabilitation medicine physician assesses the person and chooses the programme that matches the goals, together with the family, at the first assessment. The plan can be adjusted during the programme as ability changes. 
+After training, how will we know it has actually helped? 
+Every case starts with goals set with a rehabilitation medicine physician. The goals are things the family can point to in daily life, such as getting out of bed without help, walking to the bathroom without help, or sitting steadily enough to eat. It is not only about completing 10 sessions. The physician chooses the programme that matches those goals, together with the family, and reviews the result again near the end of the programme. 
+Who comes to the home, and can we trust them? 
+Every physiotherapist and occupational therapist holds a professional licence. We send someone whose experience matches the person's condition, and we can include both a physiotherapist and an occupational therapist in one programme if the person needs both. 
+The quality-oversight physician also reviews the clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces. 
+What if a health problem comes up during training? 
+The physiotherapist checks blood pressure, pulse and blood oxygen before every session, and brings medical equipment to the home. If a medical problem comes up during the programme, a physician gives an opinion and the training plan is adjusted. 
 What happens at the first session? 
 Before the service starts, the team explains the steps and the person, or someone acting for them, signs a consent form. The physiotherapist then assesses for about 10–15 minutes and trains for another 60 minutes. Because paperwork is done at the first visit, the family should allow about an hour and a half. Later visits take 1 hour. 
 What should we prepare at home? 
@@ -373,8 +356,8 @@ Can we use Universal Coverage or Social Security?
 They generally do not cover home physiotherapy from a private provider. Families who want to use a benefit should ask their hospital first. Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received.
 
 
@@ -977,8 +960,8 @@ Or move to another form of rehabilitation that fits better
 The goal is not to fill the time or to add sessions for their own sake. It is to choose a form of rehabilitation that fits the person and that can actually be kept up. Start with an assessment and first session, 1,500 THB Send your details and the team will call back Message us on LINE Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received. 
 Medical references 
 NICE Guideline NG236 — Stroke rehabilitation in adults (2023). Guidance covering rehabilitation by several professions, training intensity, goal setting, family involvement, and planning after leaving hospital. 
@@ -1089,26 +1072,19 @@ Most people who are bed-bound have several other conditions. Training has to tak
 The physiotherapist checks blood pressure, pulse and blood oxygen before every session. 
 Steps and fees 
 A physician plans, a physiotherapist trains at home, and they review the result together through the programme. 
-Physician 
-Physiotherapist 
-Occupational therapist 
-Assessment and first session 1,500 THB 
-Step 1 Physician By telemedicine 
+Video call with a physician 
+A physiotherapist comes to the home 
+1 2 3 4 5 
 Assess and choose a programme 
 The physician talks with the family by video call, and you set goals together. 
-Step 2 Physiotherapist At home 
 Assessment and first session at home 
-{DEPOSIT} THB, then the family decides whether to continue. 
-Step 3 Physician 
+1,500 THB, then the family decides whether to continue. 
 Review and adjust the plan 
 The physician adjusts the plan from what the therapist found at home. 
-Step 4 Therapist At home 
 Ongoing training 
-Training follows the goals, and the family is shown how to keep practising. The physician can adjust the plan 
-Step 5 Physician By video call 
+Training follows the goals, and the family is shown how to keep practising. 
 Review near the end of the programme 
 The physician looks at how far the person has come toward the goals, and suggests the next step. 
-The family decides here whether to continue 
 The assessment and first session are 1,500 THB. If it is a fit, training continues to a 10-session programme. The full programme is 15,900 THB, including travel and medical equipment. Details are on the fees page . 
 Common questions 
 They have been bed-bound for a long time. Can they still train? 
@@ -1123,8 +1099,8 @@ How many times a week?
 Usually 3–5 times a week, depending on the person's condition and what suits the family. Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received. 
 This page is general information. It cannot replace an individual assessment by a clinician.
 
@@ -1238,26 +1214,19 @@ Pain that increases suddenly, or a leg that looks out of shape
 Breathlessness or chest pain: go to hospital immediately 
 Steps and fees 
 A physician plans, a physiotherapist trains at home, and they review the result together through the programme. 
-Physician 
-Physiotherapist 
-Occupational therapist 
-Assessment and first session 1,500 THB 
-Step 1 Physician By telemedicine 
+Video call with a physician 
+A physiotherapist comes to the home 
+1 2 3 4 5 
 Assess and choose a programme 
 The physician talks with the family by video call, and you set goals together. 
-Step 2 Physiotherapist At home 
 Assessment and first session at home 
-{DEPOSIT} THB, then the family decides whether to continue. 
-Step 3 Physician 
+1,500 THB, then the family decides whether to continue. 
 Review and adjust the plan 
 The physician adjusts the plan from what the therapist found at home. 
-Step 4 Therapist At home 
 Ongoing training 
-Training follows the goals, and the family is shown how to keep practising. The physician can adjust the plan 
-Step 5 Physician By video call 
+Training follows the goals, and the family is shown how to keep practising. 
 Review near the end of the programme 
 The physician looks at how far the person has come toward the goals, and suggests the next step. 
-The family decides here whether to continue 
 Most people in this group use the walking-at-home programme. The assessment and first session are 1,500 THB. A 10-session programme is 15,900 THB, including travel and equipment. 
 See the fees 
 Common questions 
@@ -1269,8 +1238,8 @@ What should we do on days the physiotherapist does not come?
 The physiotherapist sets exercises to continue at home, and shows the family how to check they are being done as shown. Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received. 
 This page is general information. It cannot replace the surgeon's advice.
 
@@ -1356,26 +1325,19 @@ Planning around the time medication is working
 Parkinson's symptoms rise and fall with the timing of medication. The rehabilitation medicine physician reviews the medication schedule and helps choose a training time when the person moves more easily that day. The family should have the current medicines, and the times they are taken, ready for the physician. 
 Steps and fees 
 A physician plans, a physiotherapist trains at home, and they review the result together through the programme. 
-Physician 
-Physiotherapist 
-Occupational therapist 
-Assessment and first session 1,500 THB 
-Step 1 Physician By telemedicine 
+Video call with a physician 
+A physiotherapist comes to the home 
+1 2 3 4 5 
 Assess and choose a programme 
 The physician talks with the family by video call, and you set goals together. 
-Step 2 Physiotherapist At home 
 Assessment and first session at home 
-{DEPOSIT} THB, then the family decides whether to continue. 
-Step 3 Physician 
+1,500 THB, then the family decides whether to continue. 
 Review and adjust the plan 
 The physician adjusts the plan from what the therapist found at home. 
-Step 4 Therapist At home 
 Ongoing training 
-Training follows the goals, and the family is shown how to keep practising. The physician can adjust the plan 
-Step 5 Physician By video call 
+Training follows the goals, and the family is shown how to keep practising. 
 Review near the end of the programme 
 The physician looks at how far the person has come toward the goals, and suggests the next step. 
-The family decides here whether to continue 
 The assessment and first session are 1,500 THB. A 10-session programme is 15,900 THB, including travel and equipment. 
 See the fees 
 Common questions 
@@ -1387,8 +1349,8 @@ They also have trouble swallowing. What then?
 Some people with Parkinson's also have trouble swallowing. Details are on swallowing therapy at home . Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received. 
 This page is general information. It cannot replace an individual assessment by a clinician.
 
@@ -1486,26 +1448,19 @@ This programme is not a diagnosis or a treatment for dementia. If memory or thin
 If confusion starts suddenly, together with unclear speech, a drooping face, or weakness in an arm or leg, that may be a stroke. Call 1669 immediately. 
 Steps and fees 
 A physician plans, a physiotherapist trains at home, and they review the result together through the programme. 
-Physician 
-Physiotherapist 
-Occupational therapist 
-Assessment and first session 1,500 THB 
-Step 1 Physician By telemedicine 
+Video call with a physician 
+A physiotherapist comes to the home 
+1 2 3 4 5 
 Assess and choose a programme 
 The physician talks with the family by video call, and you set goals together. 
-Step 2 Physiotherapist At home 
 Assessment and first session at home 
-{DEPOSIT} THB, then the family decides whether to continue. 
-Step 3 Physician 
+1,500 THB, then the family decides whether to continue. 
 Review and adjust the plan 
 The physician adjusts the plan from what the therapist found at home. 
-Step 4 Therapist At home 
 Ongoing training 
-Training follows the goals, and the family is shown how to keep practising. The physician can adjust the plan 
-Step 5 Physician By video call 
+Training follows the goals, and the family is shown how to keep practising. 
 Review near the end of the programme 
 The physician looks at how far the person has come toward the goals, and suggests the next step. 
-The family decides here whether to continue 
 The assessment and first session are 1,500 THB. A 10-session programme is 15,900 THB, including travel and equipment. 
 See the fees 
 Common questions 
@@ -1517,8 +1472,8 @@ Can this be combined with physiotherapy?
 Yes. The physician can include both a physiotherapist and an occupational therapist in one programme if the person needs both. Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received. 
 This page is general information. It cannot replace an individual assessment by a clinician.
 
@@ -1618,26 +1573,19 @@ Choking with difficulty breathing, a cough that will not stop, or blue lips: cal
 Fever, breathlessness, or phlegm that has changed colour: see a physician promptly 
 Steps and fees 
 A physician plans, a physiotherapist trains at home, and they review the result together through the programme. 
-Physician 
-Physiotherapist 
-Occupational therapist 
-Assessment and first session 1,500 THB 
-Step 1 Physician By telemedicine 
+Video call with a physician 
+An occupational therapist comes to the home 
+1 2 3 4 5 
 Assess and choose a programme 
 The physician talks with the family by video call, and you set goals together. 
-Step 2 Occupational therapist At home 
 Assessment and first session at home 
-{DEPOSIT} THB, then the family decides whether to continue. 
-Step 3 Physician 
+1,500 THB, then the family decides whether to continue. 
 Review and adjust the plan 
 The physician adjusts the plan from what the therapist found at home. 
-Step 4 Therapist At home 
 Ongoing training 
-Training follows the goals, and the family is shown how to keep practising. The physician can adjust the plan 
-Step 5 Physician By video call 
+Training follows the goals, and the family is shown how to keep practising. 
 Review near the end of the programme 
 The physician looks at how far the person has come toward the goals, and suggests the next step. 
-The family decides here whether to continue 
 The swallowing course uses the same price as the other programmes. The assessment and first session are 1,500 THB. A 10-session programme is 15,900 THB, including travel and equipment. 
 See the fees 
 Common questions 
@@ -1649,8 +1597,8 @@ Can this be combined with physiotherapy?
 Yes. The physician can include both an occupational therapist and a physiotherapist in one programme if the person needs both. Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received. 
 This page is general information. It cannot replace an individual assessment by a clinician.
 
@@ -1807,8 +1755,8 @@ No. It can be used until the 10 sessions are done. We still recommend keeping th
 Still have a question about cost? Message the team on LINE, or start with the first assessment. Book a first session Message us on LINE Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received.
 
 
@@ -1974,8 +1922,8 @@ No. The rehabilitation medicine physician assesses and follows up by telemedicin
 Not sure whether your home is in the area we visit? Send us a message. Book a first session Message us on LINE Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received.
 
 
@@ -2123,8 +2071,8 @@ Every service is at the person's home. The office is not open for walk-in sessio
 Let a physician assess first, then decide Book a first session Message us on LINE Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received.
 
 
@@ -2192,7 +2140,7 @@ How long until we can start?
 A first assessment can usually be arranged within 24 hours of contacting the team. The first training day can be chosen from the day after tomorrow onward. Book an assessment and first session 
 Book a first session 
 An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. 
-Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
-The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number How should we call you back? (optional) Phone LINE Anything else about the condition (optional) Company Request a first session 
+Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else 2. Place and day of the first session Province — Choose a province — กทม. นนทบุรี ปทุมธานี นครปฐม สมุทรปราการ ราชบุรี นครนายก ชลบุรี อยุธยา ฉะเชิงเทรา ขอนแก่น สมุทรสาคร สระบุรี ปราจีนบุรี มหาสารคาม สมุทรสงคราม นครราชสีมา ลพบุรี เชียงใหม่ นครศรีธรรมราช ชัยภูมิ ลำพูน จังหวัดอื่น District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) 
+The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number Company Request a first session 
 No payment now. The team will contact you within 24 hours with how to pay. The booking is confirmed once payment is received.
 

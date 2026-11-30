@@ -50,7 +50,12 @@ export async function BlogHighlights({ locale = "th" }: { locale?: Locale } = {}
     <section id="blog" className="cream">
       <div className="wrap">
         <div className="section-head">
-          <h2 className="h2">{locale === "en" ? BLOG_SECTION_EN.heading : BLOG_SECTION.heading}</h2>
+          <div>
+            <h2 className="h2">{locale === "en" ? BLOG_SECTION_EN.heading : BLOG_SECTION.heading}</h2>
+            <p className="section-sub">
+              {locale === "en" ? BLOG_SECTION_EN.subtitle : BLOG_SECTION.subtitle}
+            </p>
+          </div>
           <Link href="/blog" className="btn ghost">
             {locale === "en" ? BLOG_SECTION_EN.all : "ดูบทความทั้งหมด"}
           </Link>
