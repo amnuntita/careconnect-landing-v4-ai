@@ -6,9 +6,9 @@ import type { ContentPage } from "@/lib/content-blocks";
 
 export const ABOUT_PAGE_EN: ContentPage = {
   path: "/en/about",
-  title: "About us | CareConnect home physiotherapy",
+  title: "About CareConnect",
   description:
-    "CareConnect provides home physiotherapy and occupational therapy, planned by a rehabilitation medicine physician. The service operates under the licensed facility {CLINIC_NAME}, licence no. {FACILITY_NO}. Visits include Bangkok and Chiang Mai.",
+    "CareConnect provides home physiotherapy and occupational therapy in Bangkok, planned by a rehabilitation doctor. The service operates under the licensed facility {CLINIC_NAME}, licence no. {FACILITY_NO}.",
   h1: "About CareConnect",
   parents: [],
   hasPlaceholder: false,
@@ -50,12 +50,12 @@ export const ABOUT_PAGE_EN: ContentPage = {
     },
     {
       t: "p",
-      segs: ["นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri), licence ว.78040"],
+      segs: ["Medical reviewer: Dr. Suvinai Jiraboonsri — นพ.สุวินัย จิระบุญศรี, licence ว.78040"],
       style: "signature",
     },
     {
       t: "p",
-      segs: ["Physician responsible for quality of care, and founder of CareConnect"],
+      segs: ["Founder of CareConnect"],
       style: "signature",
     },
     { t: "h2", text: "What we hold to" },
@@ -92,7 +92,7 @@ export const ABOUT_PAGE_EN: ContentPage = {
     {
       t: "p",
       segs: [
-        "The physician responsible for quality of care reviews clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces.",
+        "The medical reviewer reviews clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces.",
       ],
     },
     {

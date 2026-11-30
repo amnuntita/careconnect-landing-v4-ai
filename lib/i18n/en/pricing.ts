@@ -5,9 +5,9 @@ import type { ContentPage } from "@/lib/content-blocks";
 
 export const PRICING_PAGE_EN: ContentPage = {
   path: "/en/pricing",
-  title: "Home physiotherapy fees in Bangkok | CareConnect",
+  title: "Home Physiotherapy Cost in Bangkok",
   description:
-    "Home physiotherapy fees. A physician's assessment and the first session are {DEPOSIT} THB. A 10-session programme is {PRICE} THB, including travel and equipment. Payment can be split. Refund terms are on this page.",
+    "Doctor assessment and first home session: 1,500 THB. 10-session programme: 15,900 THB, with travel and equipment included. Instalments available.",
   h1: "Home physiotherapy fees",
   parents: [],
   hasPlaceholder: false,

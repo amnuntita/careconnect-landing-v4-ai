@@ -1,40 +1,42 @@
 # English copy for medical review
 
-CareConnect Thailand. Thai remains the default. This file is the English health copy as rendered on the draft site, with the Thai page text beside it.
+CareConnect Thailand. Thai remains the default. This file is the English copy as rendered on the draft site, with the Thai page beside it.
 
-Reviewer: นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri). Do not merge until this copy is signed off. Am approves and deploys.
+Reviewer: นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri). He is shown as **Medical reviewer: Dr. Suvinai Jiraboonsri**. He is not described as a rehabilitation or physical-medicine specialist. Do not merge until this copy is signed off. Am approves and deploys.
 
-Prices on the English pages are 1,500 THB for the assessment and first session, and 15,900 THB for the 10-session programme (balance 14,400 THB, three instalments of 4,800 THB). A short-notice cancellation charge of 500 THB is stated where the Thai page states it.
+Prices are only those on the Thai site: 1,500 THB for the assessment and first session, and 15,900 THB for the 10-session programme (balance 14,400 THB, three instalments of 4,800 THB). A short-notice travel charge of 500 THB is stated where the Thai page states it.
 
-Where the Thai uses a superlative or the phrase about the early period after hospital, the English avoids slogans and guarantees. Those spots are listed under Wording notes at the end.
+English titles and descriptions follow the SEO keyword map (primary term in the title; the layout adds " | CareConnect"). hreflang `th` / `en` / `x-default` is only on the nine paired pages. About, Bangkok and Nonthaburi have English pages but no hreflang. Privacy, terms and the blog are not translated and have no hreflang. The EN switch on those pages goes to `/en`.
 
-Blog posts, the privacy policy and the terms are not in this file. They are not translated.
+No page claims English-speaking staff. Swallowing therapy is described as training by an occupational therapist, not speech therapy.
 
 ## Pages
 
-| English URL | Thai source URL | Thai source file |
-| --- | --- | --- |
-| https://www.careconnectth.org/en | https://www.careconnectth.org | `app/(th)/page.tsx` |
-| https://www.careconnectth.org/en/stroke-rehab-at-home | https://www.careconnectth.org/stroke-rehab-at-home | `app/(th)/stroke-rehab-at-home/page.tsx` |
-| https://www.careconnectth.org/en/bedbound-rehab-at-home | https://www.careconnectth.org/bedbound-rehab-at-home | `lib/service-pages.ts` |
-| https://www.careconnectth.org/en/post-surgery-rehab-at-home | https://www.careconnectth.org/post-surgery-rehab-at-home | `lib/service-pages.ts` |
-| https://www.careconnectth.org/en/parkinsons-rehab-at-home | https://www.careconnectth.org/parkinsons-rehab-at-home | `lib/service-pages.ts` |
-| https://www.careconnectth.org/en/cognitive-rehab-at-home | https://www.careconnectth.org/cognitive-rehab-at-home | `lib/service-pages.ts` |
-| https://www.careconnectth.org/en/swallowing-therapy-at-home | https://www.careconnectth.org/swallowing-therapy-at-home | `lib/service-pages.ts` |
-| https://www.careconnectth.org/en/pricing | https://www.careconnectth.org/pricing | `lib/pricing-page.ts` |
-| https://www.careconnectth.org/en/service-area | https://www.careconnectth.org/service-area | `lib/service-areas.ts` |
-| https://www.careconnectth.org/en/service-area/bangkok | https://www.careconnectth.org/service-area/bangkok | `lib/service-areas.ts` |
-| https://www.careconnectth.org/en/service-area/nonthaburi | https://www.careconnectth.org/service-area/nonthaburi | `lib/service-areas.ts` |
-| https://www.careconnectth.org/en/about | https://www.careconnectth.org/about | `lib/about-page.ts` |
+| English URL | Thai source | hreflang | Review status |
+| --- | --- | --- | --- |
+| https://www.careconnectth.org/en | https://www.careconnectth.org | yes | EN needs medical reviewer sign-off |
+| https://www.careconnectth.org/en/stroke-rehab-at-home | https://www.careconnectth.org/stroke-rehab-at-home | yes | lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off |
+| https://www.careconnectth.org/en/bedbound-rehab-at-home | https://www.careconnectth.org/bedbound-rehab-at-home | yes | lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off |
+| https://www.careconnectth.org/en/post-surgery-rehab-at-home | https://www.careconnectth.org/post-surgery-rehab-at-home | yes | lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off |
+| https://www.careconnectth.org/en/parkinsons-rehab-at-home | https://www.careconnectth.org/parkinsons-rehab-at-home | yes | lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off |
+| https://www.careconnectth.org/en/cognitive-rehab-at-home | https://www.careconnectth.org/cognitive-rehab-at-home | yes | lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off |
+| https://www.careconnectth.org/en/swallowing-therapy-at-home | https://www.careconnectth.org/swallowing-therapy-at-home | yes | lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off |
+| https://www.careconnectth.org/en/pricing | https://www.careconnectth.org/pricing | yes | lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off |
+| https://www.careconnectth.org/en/service-area | https://www.careconnectth.org/service-area | yes | EN needs medical reviewer sign-off |
+| https://www.careconnectth.org/en/service-area/bangkok | https://www.careconnectth.org/service-area/bangkok | no | EN needs medical reviewer sign-off |
+| https://www.careconnectth.org/en/service-area/nonthaburi | https://www.careconnectth.org/service-area/nonthaburi | no | EN needs medical reviewer sign-off |
+| https://www.careconnectth.org/en/about | https://www.careconnectth.org/about | no | EN needs medical reviewer sign-off |
 
-Shared chrome (header, footer, booking form) is at the end. It is the same on every English page.
+Privacy (`/privacy`) and terms (`/terms`) are lawyer-approved Thai documents and are **not translated**. English pages link to them. **lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off** if an English version is made later.
 
 
 ## Home
 
+**EN needs medical reviewer sign-off**
+
 - English: `https://www.careconnectth.org/en`
 - Thai source: `https://www.careconnectth.org`
-- Thai copy file: `app/(th)/page.tsx`
+- Thai copy file: `lib/homepage-content.ts`
 
 ### Thai source (rendered)
 
@@ -452,20 +454,20 @@ CareConnect ให้บริการกายภาพบำบัดถึ�
 
 ### English
 
-Home physiotherapy, planned by a rehabilitation medicine physician 
+Home physiotherapy in Bangkok, planned by a rehabilitation doctor 
 
-For every person, a rehabilitation medicine physician sets the goals, reviews them, and adjusts the plan with the physiotherapist through the programme. The family knows what the training is for, and can see how far the person has come toward those goals. 
+For every person, a rehabilitation doctor sets the goals, reviews them, and adjusts the plan with the physiotherapist through the programme. The family knows what the training is for, and can see how far the person has come toward those goals. 
 
 A physician assesses the person before you decide. The assessment and first session are 1,500 THB, with no commitment to buy a programme afterwards. 
 
-Home visits in 22 provinces, including Bangkok and nearby provinces, and Chiang Mai. 
+A physiotherapist home visit is available in 22 provinces, including physical therapy at home in Bangkok and nearby provinces. 
 Book a first session Message the team on LINE 
 
 A medical facility registered with the Ministry of Public Health 
 
 Under เวชการคลีนิกเวชกรรม, licence no. 12101007245 
 
-A rehabilitation medicine physician plans every case 
+A rehabilitation doctor plans every case 
 
 Every physiotherapist and occupational therapist is licensed 
 
@@ -491,7 +493,7 @@ After the first session, the physician reviews the physiotherapist's notes, to s
 
 Every physiotherapist and occupational therapist holds a professional licence. We send someone whose experience matches the person's condition, and we can include both a physiotherapist and an occupational therapist in one programme if the person needs both. 
 
-A physician responsible for quality of care also reviews the clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces. 
+The medical reviewer also reviews the clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces. 
 
 "What if a health problem comes up during training?" 
 
@@ -773,7 +775,7 @@ Currently works at Queen Savang Vadhana Memorial Hospital, Si Racha
 
 นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri) ( Licence ว.78040 ) 
 
-Physician responsible for quality of care 
+Medical reviewer: Dr. Suvinai Jiraboonsri 
 
 Available Monday–Friday, 9:00–19:00 
 
@@ -811,7 +813,7 @@ Common questions about home physiotherapy
 
 How do we arrange a physiotherapist to come to the home? 
 
-CareConnect provides physiotherapy at home, or at another place the person is staying, in 22 provinces. Start by sending the form to request a first session. The team replies within 24 hours to take payment and confirm the booking. A rehabilitation medicine physician then assesses by telemedicine and chooses a programme with the family, before the physiotherapist comes for the first assessment and session at home. 
+CareConnect provides physiotherapy at home, or at another place the person is staying, in 22 provinces, including physiotherapy for older adults at home. Start by sending the form to request a first session. The team replies within 24 hours to take payment and confirm the booking. A rehabilitation doctor then assesses by telemedicine and chooses a programme with the family, before the physiotherapist comes for the first assessment and session at home. 
 
 How much does home physiotherapy cost? 
 
@@ -819,7 +821,7 @@ The physician's assessment and the first home session are 1,500 THB. If it is a 
 
 Which areas do you visit? 
 
-CareConnect currently visits 22 provinces, including Bangkok, nearby provinces, and Chiang Mai among the other provinces. A therapist's area can differ from one period to the next. You can send the subdistrict or district on LINE and the team will check before a visit is booked. 
+CareConnect currently visits 22 provinces, including Bangkok and nearby provinces. A therapist's area can differ from one period to the next. You can send the subdistrict or district on LINE and the team will check before a visit is booked. 
 
 How soon can we start? 
 
@@ -867,9 +869,11 @@ No payment now. The team will contact you within 24 hours with how to pay. The b
 
 ## Stroke rehabilitation
 
+**lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off**
+
 - English: `https://www.careconnectth.org/en/stroke-rehab-at-home`
 - Thai source: `https://www.careconnectth.org/stroke-rehab-at-home`
-- Thai copy file: `app/(th)/stroke-rehab-at-home/page.tsx`
+- Thai copy file: `lib/stroke-page.ts`
 
 ### Thai source (rendered)
 
@@ -1914,7 +1918,7 @@ Currently works at Queen Savang Vadhana Memorial Hospital, Si Racha
 
 นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri) ( Licence ว.78040 ) 
 
-Physician responsible for quality of care 
+Medical reviewer: Dr. Suvinai Jiraboonsri 
 
 Available Monday–Friday, 9:00–19:00 
 
@@ -2030,7 +2034,7 @@ The family then understands what to help with, what to let the person try, and w
 
 Which areas do you visit? 
 
-CareConnect currently visits 22 provinces, including Bangkok, nearby provinces, and Chiang Mai among the other provinces. 
+CareConnect currently visits 22 provinces, including Bangkok and nearby provinces. 
 
 A therapist's area can differ from one period to the next. You can send the subdistrict or district on LINE and the team will check before a visit is booked. 
 
@@ -2102,7 +2106,9 @@ This page is general information about rehabilitation after a stroke. It cannot 
 
 
 
-## Bed-bound
+## Bedridden patients
+
+**lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off**
 
 - English: `https://www.careconnectth.org/en/bedbound-rehab-at-home`
 - Thai source: `https://www.careconnectth.org/bedbound-rehab-at-home`
@@ -2235,9 +2241,9 @@ CareConnect ส่งนักกายภาพบำบัดและนั�
 
 Home 
 
-Home physiotherapy for people who are bed-bound 
+Physiotherapy for bedridden patients at home 
 
-Home physiotherapy for people who are bed-bound 
+Physiotherapy for bedridden patients at home 
 
 Many families ask whether someone who is bed-bound can still do physiotherapy, and what that would involve. They can, and the training does more than many families expect. It is not only a little movement. It is there to limit stiff joints, lower the chance of pressure sores, and practise sitting and transferring, which makes the day easier for the person and for the people caring for them. 
 
@@ -2356,6 +2362,8 @@ This page is general information. It cannot replace an individual assessment by 
 
 
 ## After knee or hip surgery
+
+**lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off**
 
 - English: `https://www.careconnectth.org/en/post-surgery-rehab-at-home`
 - Thai source: `https://www.careconnectth.org/post-surgery-rehab-at-home`
@@ -2622,6 +2630,8 @@ This page is general information. It cannot replace the surgeon's advice.
 
 ## Parkinson's
 
+**lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off**
+
 - English: `https://www.careconnectth.org/en/parkinsons-rehab-at-home`
 - Thai source: `https://www.careconnectth.org/parkinsons-rehab-at-home`
 - Thai copy file: `lib/service-pages.ts`
@@ -2731,9 +2741,9 @@ This page is general information. It cannot replace the surgeon's advice.
 
 Home 
 
-Home physiotherapy for Parkinson's disease 
+Parkinson's physiotherapy at home 
 
-Home physiotherapy for Parkinson's disease 
+Parkinson's physiotherapy at home 
 
 Parkinson's disease gradually makes movement, walking and balance harder. Physiotherapy does not cure it. It can help the person keep daily activities for longer, and lower the chance of a fall. 
 
@@ -2829,7 +2839,9 @@ This page is general information. It cannot replace an individual assessment by 
 
 
 
-## Memory and thinking
+## Cognitive rehabilitation
+
+**lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off**
 
 - English: `https://www.careconnectth.org/en/cognitive-rehab-at-home`
 - Thai source: `https://www.careconnectth.org/cognitive-rehab-at-home`
@@ -2952,9 +2964,9 @@ CareConnect มีโปรแกรมฟื้นทักษะสมอง�
 
 Home 
 
-Memory and thinking skills at home 
+Cognitive rehabilitation at home 
 
-Memory and thinking skills at home 
+Cognitive rehabilitation at home 
 
 After a stroke, or as people get older, some start to forget more easily, lose attention, think more slowly, or find tasks with several steps harder. These problems affect daily life as much as trouble with movement. 
 
@@ -3062,7 +3074,9 @@ This page is general information. It cannot replace an individual assessment by 
 
 
 
-## Swallowing
+## Swallowing therapy
+
+**lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off**
 
 - English: `https://www.careconnectth.org/en/swallowing-therapy-at-home`
 - Thai source: `https://www.careconnectth.org/swallowing-therapy-at-home`
@@ -3299,11 +3313,15 @@ This page is general information. It cannot replace an individual assessment by 
 
 
 
-## Fees
+## Pricing
+
+**lawyer-approved Thai source; EN needs reviewer and possibly lawyer sign-off**
 
 - English: `https://www.careconnectth.org/en/pricing`
 - Thai source: `https://www.careconnectth.org/pricing`
 - Thai copy file: `lib/pricing-page.ts`
+
+> **Unconfirmed, needs reviewer check:** the line "A medical certificate can be issued, at no extra charge." It is a faithful translation of the Thai pricing page (ออกใบรับรองแพทย์ได้ โดยไม่มีค่าใช้จ่ายเพิ่ม). Confirm it before this English line is treated as approved.
 
 ### Thai source (rendered)
 
@@ -3578,6 +3596,8 @@ No payment now. The team will contact you within 24 hours with how to pay. The b
 
 ## Service area
 
+**EN needs medical reviewer sign-off**
+
 - English: `https://www.careconnectth.org/en/service-area`
 - Thai source: `https://www.careconnectth.org/service-area`
 - Thai copy file: `lib/service-areas.ts`
@@ -3743,7 +3763,7 @@ Chaiyaphum
 
 Lamphun 
 
-In these provinces, including Chiang Mai, there may be fewer therapist slots than in Bangkok and the nearby provinces. The team always tells you the earliest start date before the booking is confirmed, so the family can plan. 
+Home physiotherapy in Chiang Mai is among these provinces. There may be fewer therapist slots than in Bangkok and the nearby provinces. The team always tells you the earliest start date before the booking is confirmed, so the family can plan. 
 
 Common questions about the area 
 
@@ -3774,6 +3794,8 @@ No payment now. The team will contact you within 24 hours with how to pay. The b
 
 
 ## Bangkok
+
+**EN needs medical reviewer sign-off**
 
 - English: `https://www.careconnectth.org/en/service-area/bangkok`
 - Thai source: `https://www.careconnectth.org/service-area/bangkok`
@@ -4116,6 +4138,8 @@ No payment now. The team will contact you within 24 hours with how to pay. The b
 
 ## Nonthaburi
 
+**EN needs medical reviewer sign-off**
+
 - English: `https://www.careconnectth.org/en/service-area/nonthaburi`
 - Thai source: `https://www.careconnectth.org/service-area/nonthaburi`
 - Thai copy file: `lib/service-areas.ts`
@@ -4236,6 +4260,8 @@ No payment now. The team will contact you within 24 hours with how to pay. The b
 
 
 ## About
+
+**EN needs medical reviewer sign-off**
 
 - English: `https://www.careconnectth.org/en/about`
 - Thai source: `https://www.careconnectth.org/about`
@@ -4398,9 +4424,9 @@ I believe recovery goes better in a place the person knows, and home is that pla
 
 CareConnect started from a simple aim: to take careful rehabilitation to the person's home. 
 
-นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri), licence ว.78040 
+Medical reviewer: Dr. Suvinai Jiraboonsri — นพ.สุวินัย จิระบุญศรี, licence ว.78040 
 
-Physician responsible for quality of care, and founder of CareConnect 
+Founder of CareConnect 
 
 What we hold to 
 
@@ -4436,7 +4462,7 @@ Currently works at Queen Savang Vadhana Memorial Hospital, Si Racha
 
 นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri) ( Licence ว.78040 ) 
 
-Physician responsible for quality of care 
+Medical reviewer: Dr. Suvinai Jiraboonsri 
 
 Available Monday–Friday, 9:00–19:00 
 
@@ -4474,7 +4500,7 @@ How quality is looked after
 
 A rehabilitation medicine physician reviews the physiotherapist's notes after the first session, adjusts the plan when needed, and reviews the result near the end of the programme. 
 
-The physician responsible for quality of care reviews clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces. 
+The medical reviewer reviews clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces. 
 
 The physiotherapist checks blood pressure, pulse and blood oxygen before every session. 
 
@@ -4512,30 +4538,18 @@ No payment now. The team will contact you within 24 hours with how to pay. The b
 
 
 
-## Wording notes for the reviewer
+## Wording notes
 
-- About page, founder's letter. Thai says the early period after leaving hospital is the most important time, that the body has the greatest chance to recover, and calls it นาทีทอง. English says the early period is an important time, when the body has a greater chance to regain ability than it does later. The slogan is not used.
+- Dr. Suvinai is labelled **Medical reviewer: Dr. Suvinai Jiraboonsri**. He is not given a rehabilitation title. On the stroke page the Thai byline is kept: he is the writer, and พญ.จิราภรณ์ ตั้งกฤษณขจร is the medical reviewer of that article.
 
-- Stroke page, opening. Thai says recovery should come back as close to normal as possible (ใกล้เคียงปกติมากที่สุด). English says as far as is possible for that person.
+- About letter: นาทีทอง is not translated as a slogan. The English says the early period after leaving hospital is an important time, when the body has a greater chance to regain ability than it does later.
 
-- Stroke page, choosing a setting. Thai says the point is not to find which option is the best, but the one that fits that person's limits the most. English says the point is not to rank the options, and to choose the one that fits that person's limits.
+- Stroke opening: "as far as is possible for that person", not a promise of returning to normal.
 
-- Stroke page, frequency. Thai says doing it more often is better, but there is no fixed frequency. English says practising more often can help, but there is no single frequency for every person.
+- Parkinson's: physiotherapy does not cure the disease, and there is still no cure. Kept from the Thai.
 
-- Parkinson's. Thai says physiotherapy does not cure the disease (ไม่ได้ทำให้โรคหายขาด) and that there is still no cure. English keeps both statements.
+- Swallowing is delivered by an occupational therapist. The page does not call it speech therapy.
 
-- Physician title. Thai แพทย์เฉพาะทางเวชศาสตร์ฟื้นฟู is rendered as rehabilitation medicine physician, naming the field, without the word specialist.
+- Sukhumvit (including Asok to On Nut in the service-area description) and Chiang Mai are the location terms on the service-area page. Home targets Bangkok. Hua Hin is not mentioned.
 
-- นพ.สุวินัย จิระบุญศรี is shown as นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri) where the Thai page attributes the founder letter and the stroke byline.
-
-- Sukhumvit is named on the English homepage, service-area page and Bangkok page because the Bangkok page already covers all 50 districts, including Khlong Toei, Watthana and Phra Khanong. It is not a separate area. Hua Hin is not mentioned.
-
-- Romanisation that still needs a check: Dr. Jiraporn Tangkritsanakajon; physiotherapists Siriporn Somboon, Mean Phrommontri, Jirawat Duang-in, Chaianan Bangchan; hospital name Queen Savang Vadhana Memorial Hospital; company name left in Thai on the page (บริษัท บางกอกดิจิทัลเฮลท์ จำกัด).
-
-
-## Header, footer and booking form (English)
-
-The booking form is on the homepage and on the service pages. Option values sent to the team stay in Thai (the same values as the Thai form). The labels below are what the family sees.
-
-Book an assessment and first session Book a first session An assessment by a rehabilitation medicine physician and a first session at home, 1,500 THB. No commitment to buy a programme afterwards. Choose a day and time. The team will call back to take payment and confirm the booking. 1. About the person What is the person's condition? — Choose — Stroke (weakness or paralysis) Older adult with weakness or a risk of falls After hip or knee surgery Parkinson's disease Person who is bed-bound Swallowing difficulty or choking Memory or attention Something else How much can they move at the moment? (optional) Stays in bed Can sit, but cannot transfer without help Can stand or walk a little, with someone holding on Walks without help, but not yet steadily Not sure How long has this been going on? (optional) Less than 1 month 1–6 months More than 6 months Not sure 2. Place and day of the first session Province — Choose a province — Bangkok Nonthaburi Pathum Thani Nakhon Pathom Samut Prakan Ratchaburi Nakhon Nayok Chonburi Ayutthaya Chachoengsao Khon Kaen Samut Sakhon Saraburi Prachin Buri Maha Sarakham Samut Songkhram Nakhon Ratchasima Lopburi Chiang Mai Nakhon Si Thammarat Chaiyaphum Lamphun Another province District Preferred day for the first session Time of day Morning (8:00–12:00) Afternoon (12:00–16:00) Evening (16:00–19:00) The team will contact you to take payment, confirm the day, and arrange the physician's assessment before the first session. 3. Contact details Contact name Phone number <legend class="field
-
+- Romanisation still to confirm: Dr. Jiraporn Tangkritsanakajon; Siriporn Somboon; Mean Phrommontri; Jirawat Duang-in; Chaianan Bangchan; Queen Savang Vadhana Memorial Hospital. The company name stays in Thai.

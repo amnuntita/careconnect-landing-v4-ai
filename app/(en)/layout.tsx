@@ -20,14 +20,14 @@ const sarabun = Sarabun({
   display: "swap",
 });
 
-const SITE_TAGLINE = "CareConnect — Home physiotherapy in Bangkok";
+const SITE_TAGLINE = "Home Physiotherapy in Bangkok, Doctor-Planned";
 const SITE_DESCRIPTION =
-  "Home physiotherapy and occupational therapy in Bangkok, including Sukhumvit, and in Chiang Mai and other provinces CareConnect visits. Planned by a rehabilitation medicine physician.";
+  "Physiotherapy at home in Bangkok for older adults, after surgery, bedridden patients and stroke. Planned by a rehabilitation doctor. First step 1,500 THB.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_TAGLINE,
+    default: `${SITE_TAGLINE} | ${SITE_NAME}`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

@@ -5,17 +5,17 @@ import type { Programme } from "@/lib/programmes";
 import type { ProcessStep } from "@/lib/process-steps";
 
 export const HOME_META_EN = {
-  title: "Home physiotherapy in Bangkok, planned by a rehabilitation medicine physician | CareConnect",
+  title: "Home Physiotherapy in Bangkok, Doctor-Planned",
   description:
-    "Home physiotherapy in Bangkok, including Sukhumvit, for older adults, people after surgery, people who are bed-bound, and people after a stroke. Also in Chiang Mai and other provinces we visit. Planned by a rehabilitation medicine physician. Assessment and first session {DEPOSIT} THB.",
+    "Physiotherapy at home in Bangkok for older adults, after surgery, bedridden patients and stroke. Planned by a rehabilitation doctor. First step 1,500 THB.",
 };
 
 export const HERO_EN = {
-  h1: "Home physiotherapy, planned by a rehabilitation medicine physician",
+  h1: "Home physiotherapy in Bangkok, planned by a rehabilitation doctor",
   body: [
-    "For every person, a rehabilitation medicine physician sets the goals, reviews them, and adjusts the plan with the physiotherapist through the programme. The family knows what the training is for, and can see how far the person has come toward those goals.",
+    "For every person, a rehabilitation doctor sets the goals, reviews them, and adjusts the plan with the physiotherapist through the programme. The family knows what the training is for, and can see how far the person has come toward those goals.",
     "A physician assesses the person before you decide. The assessment and first session are {DEPOSIT} THB, with no commitment to buy a programme afterwards.",
-    "Home visits in 22 provinces, including Bangkok and nearby provinces, and Chiang Mai.",
+    "A physiotherapist home visit is available in 22 provinces, including physical therapy at home in Bangkok and nearby provinces.",
   ],
   ctaPrimary: "Book a first session",
   ctaLine: "Message the team on LINE",
@@ -29,7 +29,7 @@ export const TRUST_EN = {
       "A medical facility registered with the Ministry of Public Health",
       "Under เวชการคลีนิกเวชกรรม, licence no. 12101007245",
     ],
-    ["A rehabilitation medicine physician plans every case"],
+    ["A rehabilitation doctor plans every case"],
     ["Every physiotherapist and occupational therapist is licensed"],
     ["More than 400 families cared for over 3 years"],
   ],
@@ -65,7 +65,7 @@ export const CONCERNS_EN = {
       q: '"Who is coming to the house, and can we trust them?"',
       a: [
         "Every physiotherapist and occupational therapist holds a professional licence. We send someone whose experience matches the person's condition, and we can include both a physiotherapist and an occupational therapist in one programme if the person needs both.",
-        "A physician responsible for quality of care also reviews the clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces.",
+        "The medical reviewer also reviews the clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces.",
       ],
     },
     {
@@ -366,9 +366,9 @@ export const TEAM_COPY_EN = {
     },
     "dr-suvinai": {
       name: "นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri)",
-      title: "Physician responsible for quality of care",
+      title: "Medical reviewer: Dr. Suvinai Jiraboonsri",
       hours: "Monday–Friday, 9:00–19:00",
-      jobTitle: "Physician responsible for quality of care",
+      jobTitle: "Medical reviewer",
       details: [] as string[],
     },
   },
@@ -400,7 +400,7 @@ export const HOME_FAQS_EN: { q: string; a: string[]; link?: { text: string; href
   {
     q: "How do we arrange a physiotherapist to come to the home?",
     a: [
-      "CareConnect provides physiotherapy at home, or at another place the person is staying, in 22 provinces. Start by sending the form to request a first session. The team replies within 24 hours to take payment and confirm the booking. A rehabilitation medicine physician then assesses by telemedicine and chooses a programme with the family, before the physiotherapist comes for the first assessment and session at home.",
+      "CareConnect provides physiotherapy at home, or at another place the person is staying, in 22 provinces, including physiotherapy for older adults at home. Start by sending the form to request a first session. The team replies within 24 hours to take payment and confirm the booking. A rehabilitation doctor then assesses by telemedicine and chooses a programme with the family, before the physiotherapist comes for the first assessment and session at home.",
     ],
   },
   {
@@ -413,7 +413,7 @@ export const HOME_FAQS_EN: { q: string; a: string[]; link?: { text: string; href
   {
     q: "Which areas do you visit?",
     a: [
-      "CareConnect currently visits 22 provinces, including Bangkok, nearby provinces, and Chiang Mai among the other provinces. A therapist's area can differ from one period to the next. You can send the subdistrict or district on LINE and the team will check before a visit is booked.",
+      "CareConnect currently visits 22 provinces, including Bangkok and nearby provinces. A therapist's area can differ from one period to the next. You can send the subdistrict or district on LINE and the team will check before a visit is booked.",
     ],
   },
   {

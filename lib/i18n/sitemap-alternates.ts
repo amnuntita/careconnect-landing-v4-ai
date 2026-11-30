@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { englishPath, hasEnglishPage, thaiPathFrom } from "@/lib/i18n/paths";
+import { englishPath, hasEnglishPage, hasHreflangPair, thaiPathFrom } from "@/lib/i18n/paths";
 import { SITE_URL } from "@/lib/site";
 
 function absolute(path: string): string {
@@ -27,7 +27,7 @@ export function withSitemapLanguages(
 ): MetadataRoute.Sitemap {
   const linked: MetadataRoute.Sitemap = entries.map((entry) => {
     const path = thaiPathFrom(entry.url.replace(SITE_URL, "") || "/");
-    if (!hasEnglishPage(path)) return entry;
+    if (!hasHreflangPair(path)) return entry;
     return { ...entry, alternates: languagesFor(path) };
   });
 
@@ -36,13 +36,11 @@ export function withSitemapLanguages(
     if (!hasEnglishPage(path)) return [];
     // Only expand the Thai URL, not an entry that is already /en.
     if (entry.url.includes("/en")) return [];
-    return [
-      {
-        ...entry,
-        url: absolute(englishPath(path)),
-        alternates: languagesFor(path),
-      },
-    ];
+    const enUrl = absolute(englishPath(path));
+    if (!hasHreflangPair(path)) {
+      return [{ ...entry, url: enUrl }];
+    }
+    return [{ ...entry, url: enUrl, alternates: languagesFor(path) }];
   });
 
   return [...linked, ...english];

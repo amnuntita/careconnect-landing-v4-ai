@@ -19,10 +19,32 @@ export const TRANSLATED_PATHS = [
   "/swallowing-therapy-at-home",
 ] as const;
 
+/**
+ * Pages that emit th / en / x-default hreflang.
+ * About, Bangkok, Nonthaburi, privacy, terms and the blog have no pair:
+ * the keyword map keeps those Thai URLs without an en alternate.
+ */
+export const HREFLANG_PATHS = [
+  "/",
+  "/pricing",
+  "/service-area",
+  "/stroke-rehab-at-home",
+  "/bedbound-rehab-at-home",
+  "/post-surgery-rehab-at-home",
+  "/parkinsons-rehab-at-home",
+  "/cognitive-rehab-at-home",
+  "/swallowing-therapy-at-home",
+] as const;
+
 const TRANSLATED = new Set<string>(TRANSLATED_PATHS);
+const HREFLANG = new Set<string>(HREFLANG_PATHS);
 
 export function hasEnglishPage(thaiPath: string): boolean {
   return TRANSLATED.has(thaiPath);
+}
+
+export function hasHreflangPair(thaiPath: string): boolean {
+  return HREFLANG.has(thaiPath);
 }
 
 export function englishPath(thaiPath: string): string {
@@ -58,10 +80,10 @@ type Alternates = {
   languages?: Record<string, string>;
 };
 
-/** Self-referencing canonical, plus th / en / x-default when an English page exists. */
+/** Self-referencing canonical. hreflang only on the nine paired pages. */
 export function pageAlternates(thaiPath: string, locale: Locale): Alternates {
   const canonical = locale === "en" ? englishPath(thaiPath) : thaiPath;
-  if (!hasEnglishPage(thaiPath)) return { canonical };
+  if (!hasHreflangPair(thaiPath)) return { canonical };
   return {
     canonical,
     languages: {

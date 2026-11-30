@@ -8,10 +8,10 @@ const DISCLAIMER =
 
 export const BEDBOUND_PAGE_EN: ContentPage = {
   path: "/en/bedbound-rehab-at-home",
-  title: "Home physiotherapy for people who are bed-bound, planned by a physician | CareConnect",
+  title: "Physiotherapy for Bedridden Patients at Home",
   description:
-    "Home physiotherapy for people who are bed-bound in Bangkok and nearby provinces. Practice sitting and transferring, and limit stiff joints and pressure sores, with the family shown how to help. Planned by a rehabilitation medicine physician. Assessment and first session {DEPOSIT} THB.",
-  h1: "Home physiotherapy for people who are bed-bound",
+    "Home physiotherapy for bedridden patients in Bangkok: sitting up, transfers, helping prevent stiff joints and pressure sores, and training the family.",
+  h1: "Physiotherapy for bedridden patients at home",
   parents: [],
   hasPlaceholder: false,
   blocks: [
@@ -131,9 +131,9 @@ export const BEDBOUND_PAGE_EN: ContentPage = {
 
 export const POST_SURGERY_PAGE_EN: ContentPage = {
   path: "/en/post-surgery-rehab-at-home",
-  title: "Home physiotherapy after knee or hip surgery | CareConnect",
+  title: "Physio After Knee or Hip Replacement at Home",
   description:
-    "Home physiotherapy in Bangkok after knee replacement, hip replacement, or surgery for a broken hip. A physiotherapist trains at home. A rehabilitation medicine physician plans in line with the surgeon's advice.",
+    "Physiotherapy at home after knee or hip replacement, or hip fracture surgery, in Bangkok. Follows your surgeon's advice; planned by a rehabilitation doctor.",
   h1: "Home physiotherapy after knee and hip surgery",
   parents: [],
   hasPlaceholder: false,
@@ -252,10 +252,10 @@ export const POST_SURGERY_PAGE_EN: ContentPage = {
 
 export const PARKINSONS_PAGE_EN: ContentPage = {
   path: "/en/parkinsons-rehab-at-home",
-  title: "Home physiotherapy for Parkinson's disease | CareConnect",
+  title: "Parkinson's Physiotherapy at Home in Bangkok",
   description:
-    "Home physiotherapy in Bangkok for Parkinson's disease. Practice for walking, balance, standing up, and lowering the chance of a fall. Planned by a rehabilitation medicine physician. Assessment and first session {DEPOSIT} THB.",
-  h1: "Home physiotherapy for Parkinson's disease",
+    "Home physiotherapy for Parkinson's in Bangkok: walking, balance, getting up from a chair and fall prevention. Planned by a rehabilitation doctor.",
+  h1: "Parkinson's physiotherapy at home",
   parents: [],
   hasPlaceholder: false,
   blocks: [
@@ -334,10 +334,10 @@ export const PARKINSONS_PAGE_EN: ContentPage = {
 
 export const COGNITIVE_PAGE_EN: ContentPage = {
   path: "/en/cognitive-rehab-at-home",
-  title: "Memory and thinking-skills practice at home | CareConnect",
+  title: "Cognitive Rehabilitation at Home in Bangkok",
   description:
-    "Thinking-skills practice at home in Bangkok for memory, attention and planning, after a stroke and for older adults. An occupational therapist visits. Planned by a rehabilitation medicine physician.",
-  h1: "Memory and thinking skills at home",
+    "Occupational therapy at home in Bangkok for memory, attention and planning, after a stroke or for older adults. Planned by a rehabilitation doctor.",
+  h1: "Cognitive rehabilitation at home",
   parents: [],
   hasPlaceholder: false,
   blocks: [
@@ -435,9 +435,9 @@ export const COGNITIVE_PAGE_EN: ContentPage = {
 
 export const SWALLOWING_PAGE_EN: ContentPage = {
   path: "/en/swallowing-therapy-at-home",
-  title: "Swallowing therapy at home for stroke and older adults | CareConnect",
+  title: "Swallowing Therapy at Home After a Stroke",
   description:
-    "A home course for swallowing and clearing phlegm, with an occupational therapist, for people after a stroke, people with Parkinson's disease, and older adults who have trouble swallowing or choke often. Planned by a rehabilitation medicine physician. In Bangkok and other provinces we visit.",
+    "Swallowing and secretion-clearance training at home by an occupational therapist, after stroke, with Parkinson's, or for older adults who often choke.",
   h1: "Swallowing therapy at home",
   parents: [],
   hasPlaceholder: false,

@@ -35,21 +35,21 @@ const LINE_HREF = LINE_URL;
 const LAST_REVIEWED: string | null = null;
 
 export const metadata: Metadata = {
-  title: { absolute: STROKE_META_EN.title },
+  title: STROKE_META_EN.title,
   description: STROKE_META_EN.description,
   alternates: pageAlternates("/stroke-rehab-at-home", "en"),
   openGraph: {
     type: "article",
     url: PATH,
     siteName: SITE_NAME,
-    title: STROKE_META_EN.title,
+    title: `${STROKE_META_EN.title} | ${SITE_NAME}`,
     description: STROKE_META_EN.description,
     locale: "en_US",
     images: [ogImage("en")],
   },
   twitter: {
     card: "summary_large_image",
-    title: STROKE_META_EN.title,
+    title: `${STROKE_META_EN.title} | ${SITE_NAME}`,
     description: STROKE_META_EN.description,
     images: [ogImage("en")],
   },

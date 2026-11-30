@@ -5,9 +5,9 @@ import type { ContentPage } from "@/lib/content-blocks";
 
 export const SERVICE_AREA_PAGE_EN: ContentPage = {
   path: "/en/service-area",
-  title: "Home physiotherapy service area, 22 provinces | CareConnect",
+  title: "Home Physiotherapy in Chiang Mai and Sukhumvit",
   description:
-    "CareConnect home physiotherapy visits 22 provinces, including all 50 districts of Bangkok (Sukhumvit included), Nonthaburi, Pathum Thani, Nakhon Pathom, Samut Prakan, and Chiang Mai among the other provinces.",
+    "Therapists visit homes in all 50 Bangkok districts, including Sukhumvit (Asok to On Nut), and in Chiang Mai. Travel is included. Start date confirmed first.",
   h1: "Where we visit for home physiotherapy",
   parents: [],
   hasPlaceholder: false,
@@ -67,7 +67,7 @@ export const SERVICE_AREA_PAGE_EN: ContentPage = {
     {
       t: "p",
       segs: [
-        "In these provinces, including Chiang Mai, there may be fewer therapist slots than in Bangkok and the nearby provinces. The team always tells you the earliest start date before the booking is confirmed, so the family can plan.",
+        "Home physiotherapy in Chiang Mai is among these provinces. There may be fewer therapist slots than in Bangkok and the nearby provinces. The team always tells you the earliest start date before the booking is confirmed, so the family can plan.",
       ],
     },
     {
@@ -104,9 +104,9 @@ export const SERVICE_AREA_PAGE_EN: ContentPage = {
 
 export const BANGKOK_PAGE_EN: ContentPage = {
   path: "/en/service-area/bangkok",
-  title: "Home physiotherapy in Bangkok, all 50 districts | CareConnect",
+  title: "Home physiotherapy in Bangkok, all 50 districts",
   description:
-    "Home physiotherapy in Bangkok, all 50 districts, including Sukhumvit. A physiotherapist comes to the home. Planned by a rehabilitation medicine physician. Travel is included. Assessment and first session {DEPOSIT} THB.",
+    "Home physiotherapy in all 50 districts of Bangkok. A physiotherapist visits the home. A rehabilitation doctor plans every case. Travel is included. First session {DEPOSIT} THB.",
   h1: "Home physiotherapy in Bangkok",
   parents: [{ label: "Service area", href: "/en/service-area" }],
   hasPlaceholder: false,
@@ -164,7 +164,7 @@ export const BANGKOK_PAGE_EN: ContentPage = {
 
 export const NONTHABURI_PAGE_EN: ContentPage = {
   path: "/en/service-area/nonthaburi",
-  title: "Home physiotherapy in Nonthaburi | CareConnect",
+  title: "Home physiotherapy in Nonthaburi",
   description:
     "Home physiotherapy in Nonthaburi: Mueang Nonthaburi, Pak Kret, Bang Kruai, Bang Yai and Bang Bua Thong. A physiotherapist comes to the home. Planned by a rehabilitation medicine physician.",
   h1: "Home physiotherapy in Nonthaburi",

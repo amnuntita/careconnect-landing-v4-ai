@@ -22,25 +22,26 @@ import { fillPrices } from "@/lib/homepage-content";
 import { ogImage } from "@/lib/page-schema";
 import { LINE_URL, SITE_NAME } from "@/lib/site";
 
-const TITLE = fillPrices(HOME_META_EN.title);
-const DESCRIPTION = fillPrices(HOME_META_EN.description);
+const TITLE = HOME_META_EN.title;
+const DESCRIPTION = HOME_META_EN.description;
+const OG_TITLE = `${TITLE} | ${SITE_NAME}`;
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: TITLE,
   description: DESCRIPTION,
   alternates: pageAlternates("/", "en"),
   openGraph: {
     type: "website",
     url: "/en",
     siteName: SITE_NAME,
-    title: TITLE,
+    title: OG_TITLE,
     description: DESCRIPTION,
     locale: "en_US",
     images: [ogImage("en")],
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: OG_TITLE,
     description: DESCRIPTION,
     images: [ogImage("en")],
   },

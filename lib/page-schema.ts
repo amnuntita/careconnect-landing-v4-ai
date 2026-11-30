@@ -43,20 +43,23 @@ export function contentPageMetadata(
   const title = fillTokens(page.title);
   const description = fillTokens(page.description);
   const image = ogImage(locale);
+  // English titles omit the brand. The English layout template appends
+  // " | CareConnect". Open Graph repeats the rendered title.
+  const ogTitle = locale === "en" ? `${title} | ${SITE_NAME}` : title;
   return {
-    title: { absolute: title },
+    title: locale === "en" ? title : { absolute: title },
     description,
     alternates: pageAlternates(thaiPathFrom(page.path), locale),
     openGraph: {
       type: "website",
       url: page.path,
       siteName: SITE_NAME,
-      title,
+      title: ogTitle,
       description,
       locale: locale === "en" ? "en_US" : "th_TH",
       images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    twitter: { card: "summary_large_image", title: ogTitle, description, images: [image] },
     ...(page.hasPlaceholder || forceNoindex ? { robots: { index: false, follow: true } } : {}),
   };
 }

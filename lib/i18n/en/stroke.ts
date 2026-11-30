@@ -4,9 +4,9 @@
 import type { StrokeBlock, StrokeFaq } from "@/lib/stroke-page";
 
 export const STROKE_META_EN = {
-  title: "Stroke rehabilitation at home in Bangkok, after leaving hospital | CareConnect",
+  title: "Stroke Rehabilitation at Home in Bangkok",
   description:
-    "Home physiotherapy in Bangkok after a stroke, for weakness or paralysis, once the person has left hospital. Compares home, hospital, clinic and a rehabilitation centre, and how to choose what fits each person.",
+    "Stroke rehab at home after hospital discharge in Bangkok: walking, arm use and daily tasks. A rehabilitation doctor plans it; a physiotherapist visits.",
   h1: "Stroke rehabilitation at home",
 };
 
@@ -671,7 +671,7 @@ export const STROKE_FAQS_EN: StrokeFaq[] = [
   {
     q: "Which areas do you visit?",
     a: [
-      "CareConnect currently visits 22 provinces, including Bangkok, nearby provinces, and Chiang Mai among the other provinces.",
+      "CareConnect currently visits 22 provinces, including Bangkok and nearby provinces.",
       "A therapist's area can differ from one period to the next. You can send the subdistrict or district on LINE and the team will check before a visit is booked.",
     ],
   },
