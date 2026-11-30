@@ -17,7 +17,13 @@ const ICONS: Record<ProgrammeIcon, ComponentType<SVGProps<SVGSVGElement>>> = {
 
 // §5 goal-based programmes. No price on the cards (it's once, in §6), and no
 // per-programme Offer: all share the single package in lib/packages.ts.
-export function Programmes({ locale = "th" }: { locale?: Locale } = {}) {
+export function Programmes({
+  locale = "th",
+  hideTraining = false,
+}: {
+  locale?: Locale;
+  hideTraining?: boolean;
+} = {}) {
   const s = locale === "en" ? PROGRAMMES_SECTION_EN : PROGRAMMES_SECTION;
   const programmes = locale === "en" ? PROGRAMMES_EN : PROGRAMMES;
   return (
@@ -55,6 +61,7 @@ export function Programmes({ locale = "th" }: { locale?: Locale } = {}) {
                   ))}
                 </ul>
                 {/* Collapsed by default; the list is in the server HTML. */}
+                {hideTraining ? null : (
                 <details className="programme-more">
                   <summary>{s.trainLabel}</summary>
                   <ul className="programme-list">
@@ -63,6 +70,7 @@ export function Programmes({ locale = "th" }: { locale?: Locale } = {}) {
                     ))}
                   </ul>
                 </details>
+                )}
               </li>
             );
           })}

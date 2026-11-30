@@ -157,11 +157,13 @@ function FullWidthBlock({
   custom,
   index,
   locale,
+  pagePath,
 }: {
   block: Block;
   custom?: CustomRender;
   index: number;
   locale: Locale;
+  pagePath: string;
 }) {
   const own = custom?.(block, index);
   if (own !== undefined) return <>{own}</>;
@@ -171,7 +173,17 @@ function FullWidthBlock({
     case "form":
       return <LeadForm locale={locale} />;
     case "process":
-      return <ProcessDiagram heading={fillTokens(block.heading)} locale={locale} />;
+      return (
+        <ProcessDiagram
+          heading={fillTokens(block.heading)}
+          locale={locale}
+          secondStepRole={
+            locale === "en" && pagePath.endsWith("/swallowing-therapy-at-home")
+              ? "Occupational therapist"
+              : undefined
+          }
+        />
+      );
     case "closing":
       return (
         <section className="content-closing">
@@ -230,6 +242,7 @@ export function ContentPageView({
                   custom={custom}
                   index={indexOf.get(chunk)!}
                   locale={locale}
+                  pagePath={page.path}
                 />
               );
             }

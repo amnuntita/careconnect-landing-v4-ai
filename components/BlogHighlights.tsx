@@ -58,7 +58,7 @@ export async function BlogHighlights({ locale = "th" }: { locale?: Locale } = {}
 
         <ul className="post-grid">
           {posts.map((post) => (
-            <PostCard key={post._id} post={post} />
+            <PostCard key={post._id} post={post} locale={locale} />
           ))}
         </ul>
       </div>

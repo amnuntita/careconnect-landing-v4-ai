@@ -52,7 +52,38 @@ export function InclusionGroups({ locale = "th" }: { locale?: Locale } = {}) {
 // §6. The inclusion cards are the prominent element; the price is a normal
 // sentence read from lib/packages.ts (via fillPrices), not a headline number,
 // and there is no per-session price.
-export function Inclusions({ locale = "th" }: { locale?: Locale } = {}) {
+export function Inclusions({
+  locale = "th",
+  variant = "full",
+}: {
+  locale?: Locale;
+  variant?: "full" | "live";
+} = {}) {
+  if (locale === "en" && variant === "live") {
+    return (
+      <section id="pricing" className="cream">
+        <div className="wrap">
+          <h2 className="h2">Course details and fees</h2>
+          <h3 className="h3">What the programme includes</h3>
+          <ul>
+            <li>A rehabilitation doctor plans, reviews and assesses through the programme</li>
+            <li>A physiotherapist visits the home 10 times, 60 minutes each</li>
+            <li>Medical equipment used during training, at no extra charge</li>
+            <li>A programme to continue at home, and the family is shown how to help</li>
+            <li>Payment can be split, you can change physiotherapist, and unused sessions are not forfeited</li>
+          </ul>
+          <h3 className="h3">Fees</h3>
+          <p>First visit: the physician&apos;s assessment plus training at home. No commitment to buy a programme. 1,500 THB.</p>
+          <p>If you continue: 9 more sessions, which can be split into 3 payments of 4,800 THB. 14,400 THB.</p>
+          <p>The full programme, 10 sessions: 15,900 THB.</p>
+          <p>Travel and equipment are included. There is no other charge.</p>
+          <p>
+            <Link href="/en/pricing">See the fees</Link>, payment and refunds.
+          </p>
+        </div>
+      </section>
+    );
+  }
   const s = locale === "en" ? INCLUSIONS_EN : INCLUSIONS;
   return (
     <section id="pricing" className="cream">

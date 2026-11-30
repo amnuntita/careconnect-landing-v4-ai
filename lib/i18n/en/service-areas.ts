@@ -7,7 +7,7 @@ export const SERVICE_AREA_PAGE_EN: ContentPage = {
   path: "/en/service-area",
   title: "Home Physiotherapy in Chiang Mai and Sukhumvit",
   description:
-    "Therapists visit homes in all 50 Bangkok districts, including Sukhumvit (Asok to On Nut), and in Chiang Mai. Travel is included. Start date confirmed first.",
+    "Therapists visit homes in all 50 Bangkok districts, including the Sukhumvit area, and in Chiang Mai. Travel is included. Start date confirmed first.",
   h1: "Where we visit for home physiotherapy",
   parents: [],
   hasPlaceholder: false,
@@ -67,7 +67,16 @@ export const SERVICE_AREA_PAGE_EN: ContentPage = {
     {
       t: "p",
       segs: [
-        "Home physiotherapy in Chiang Mai is among these provinces. There may be fewer therapist slots than in Bangkok and the nearby provinces. The team always tells you the earliest start date before the booking is confirmed, so the family can plan.",
+        "Chiang Mai is one of these provinces. There may be fewer therapist slots than in Bangkok and the nearby provinces. The team always tells you the earliest start date before the booking is confirmed, so the family can plan.",
+      ],
+    },
+    { t: "h2", text: "Districts we visit in Bangkok" },
+    { t: "districts" },
+    { t: "h2", text: "Choosing a time that works with travel in Bangkok" },
+    {
+      t: "p",
+      segs: [
+        "There are three time windows: morning (8:00–12:00), afternoon (12:00–16:00) and evening (16:00–19:00). The team assigns a therapist who takes cases in your zone, so they can arrive on time and use the full hour.",
       ],
     },
     {
@@ -86,6 +95,16 @@ export const SERVICE_AREA_PAGE_EN: ContentPage = {
           a: [["No. The therapist's travel is included in the fee in every area."]],
         },
         {
+          q: "We are in an outer district, such as Nong Chok or Bang Khun Thian. Is there an extra travel charge?",
+          a: [["No. Travel is included in the fee in every district."]],
+        },
+        {
+          q: "We live in a condominium. Can training happen in the room?",
+          a: [[
+            "Yes. The physiotherapist adapts the training to the room, and uses the corridor or a shared area when that is suitable and the building allows it.",
+          ]],
+        },
+        {
           q: "Does the physician have to come to the house?",
           a: [[
             "No. The rehabilitation medicine physician assesses and follows up by telemedicine. The family talks with the physician from home. The home visits are by a physiotherapist or an occupational therapist.",
@@ -98,66 +117,6 @@ export const SERVICE_AREA_PAGE_EN: ContentPage = {
       segs: ["Not sure whether your home is in the area we visit? Send us a message."],
     },
     { t: "cta", items: ["form", "line"] },
-    { t: "form" },
-  ],
-};
-
-export const BANGKOK_PAGE_EN: ContentPage = {
-  path: "/en/service-area/bangkok",
-  title: "Home physiotherapy in Bangkok, all 50 districts",
-  description:
-    "Home physiotherapy in all 50 districts of Bangkok. A physiotherapist visits the home. A rehabilitation doctor plans every case. Travel is included. First session {DEPOSIT} THB.",
-  h1: "Home physiotherapy in Bangkok",
-  parents: [{ label: "Service area", href: "/en/service-area" }],
-  hasPlaceholder: false,
-  blocks: [
-    {
-      t: "p",
-      segs: [
-        "CareConnect visits all 50 districts of Bangkok for physiotherapy and occupational therapy at home, including neighbourhoods along Sukhumvit. Therapists take cases in every zone, and a rehabilitation medicine physician plans every case.",
-      ],
-    },
-    {
-      t: "p",
-      segs: [
-        "For families in Bangkok, taking someone through traffic to hospital several times a week is often why training stops. Training at home makes it easier to keep to the plan.",
-      ],
-    },
-    { t: "cta", items: ["form", "line"] },
-    { t: "h2", text: "Districts we visit" },
-    { t: "districts" },
-    { t: "h2", text: "Choosing a time that works with travel in Bangkok" },
-    {
-      t: "p",
-      segs: [
-        "There are three time windows: morning (8:00–12:00), afternoon (12:00–16:00) and evening (16:00–19:00). The team assigns a therapist who takes cases in your zone, so they can arrive on time and use the full hour.",
-      ],
-    },
-    { t: "h2", text: "Services in Bangkok" },
-    { t: "services" },
-    {
-      t: "faq",
-      heading: "Common questions",
-      id: "faq",
-      items: [
-        {
-          q: "We are in an outer district, such as Nong Chok or Bang Khun Thian. Is there an extra travel charge?",
-          a: [["No. Travel is included in the fee in every district."]],
-        },
-        {
-          q: "How long until we can start?",
-          a: [[
-            "A first assessment can usually be arranged within 24 hours of contacting the team. The first training day can be chosen from the day after tomorrow onward.",
-          ]],
-        },
-        {
-          q: "We live in a condominium. Can training happen in the room?",
-          a: [[
-            "Yes. The physiotherapist adapts the training to the room, and uses the corridor or a shared area when that is suitable and the building allows it.",
-          ]],
-        },
-      ],
-    },
     { t: "form" },
   ],
 };

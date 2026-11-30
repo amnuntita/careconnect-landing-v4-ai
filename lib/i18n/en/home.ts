@@ -12,10 +12,16 @@ export const HOME_META_EN = {
 
 export const HERO_EN = {
   h1: "Home physiotherapy in Bangkok, planned by a rehabilitation doctor",
+  // Live Thai hero is three points, then the area line, then the offer.
+  points: [
+    "A rehabilitation doctor sets the goals for every case",
+    "They review and adjust the plan with the physiotherapist through the programme",
+    "The team reports progress during the programme, so the family can see changes they can point to",
+  ],
   body: [
-    "For every person, a rehabilitation doctor sets the goals, reviews them, and adjusts the plan with the physiotherapist through the programme. The family knows what the training is for, and can see how far the person has come toward those goals.",
-    "A physician assesses the person before you decide. The assessment and first session are {DEPOSIT} THB, with no commitment to buy a programme afterwards.",
-    "A physiotherapist home visit is available in 22 provinces, including physical therapy at home in Bangkok and nearby provinces.",
+    "We visit homes in 22 provinces, including Bangkok and nearby provinces.",
+    "Let a physician assess before you decide. There is no commitment to buy a programme afterwards.",
+    "",
   ],
   ctaPrimary: "Book a first session",
   ctaLine: "Message the team on LINE",
@@ -65,7 +71,7 @@ export const CONCERNS_EN = {
       q: '"Who is coming to the house, and can we trust them?"',
       a: [
         "Every physiotherapist and occupational therapist holds a professional licence. We send someone whose experience matches the person's condition, and we can include both a physiotherapist and an occupational therapist in one programme if the person needs both.",
-        "The medical reviewer also reviews the clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces.",
+        "The quality-oversight physician also reviews the clinical records, and makes occasional spot-check home visits in Bangkok and nearby provinces.",
       ],
     },
     {
@@ -86,7 +92,9 @@ export const CONCERNS_EN = {
 };
 
 export const PROCESS_EN = {
-  heading: "How home physiotherapy with CareConnect works",
+  heading: "How the service works",
+  subtitle:
+    "A physician plans, a physiotherapist trains at home, and they review the result together through the programme.",
   bracket: "Assessment and first session {DEPOSIT} THB",
   decision: "The family decides here whether to continue",
   legendAria: "Colour by profession",
@@ -105,17 +113,15 @@ export const PROCESS_STEPS_EN: ProcessStep[] = [
     roleLabel: "Physician",
     location: "By telemedicine",
     title: "Assess and choose a programme",
-    description:
-      "A rehabilitation medicine physician takes the history, listens to the problems in daily life, sets goals, and chooses a suitable programme together with the family.",
+    description: "The physician talks with the family by video call, and you set goals together.",
   },
   {
     label: "Step 2",
     role: "therapist",
     roleLabel: "Physiotherapist",
     location: "At home",
-    title: "Assessment and first session",
-    description:
-      "The physiotherapist assesses the real home for 10–15 minutes, then trains for another 60 minutes, following the physician's plan.",
+    title: "Assessment and first session at home",
+    description: "{DEPOSIT} THB, then the family decides whether to continue.",
   },
   {
     label: "Step 3",
@@ -123,27 +129,25 @@ export const PROCESS_STEPS_EN: ProcessStep[] = [
     roleLabel: "Physician",
     location: null,
     title: "Review and adjust the plan",
-    description:
-      "The physician reviews the notes from the visit and adjusts the plan if what was found differs from the assessment.",
+    description: "The physician adjusts the plan from what the therapist found at home.",
   },
   {
     label: "Step 4",
     role: "therapist",
-    roleLabel: "Physiotherapist / occupational therapist",
+    roleLabel: "Therapist",
     location: "At home",
     title: "Ongoing training",
-    description:
-      "Training follows the goals. The family is shown what to do, and a home programme is set for the days between visits. The physician adjusts the plan if progress is not as expected or a medical problem comes up.",
+    description: "Training follows the goals, and the family is shown how to keep practising.",
     loop: true,
   },
   {
     label: "Step 5",
     role: "doctor",
     roleLabel: "Physician",
-    location: "By telemedicine",
+    location: "By video call",
     title: "Review near the end of the programme",
     description:
-      "The physician looks at how far the person has come toward the goals, and suggests what to do next.",
+      "The physician looks at how far the person has come toward the goals, and suggests the next step.",
   },
 ];
 
@@ -366,9 +370,9 @@ export const TEAM_COPY_EN = {
     },
     "dr-suvinai": {
       name: "นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri)",
-      title: "Medical reviewer: Dr. Suvinai Jiraboonsri",
+      title: "Quality-oversight physician: Dr. Suvinai Jiraboonsri",
       hours: "Monday–Friday, 9:00–19:00",
-      jobTitle: "Medical reviewer",
+      jobTitle: "Quality-oversight physician",
       details: [] as string[],
     },
   },
@@ -400,7 +404,7 @@ export const HOME_FAQS_EN: { q: string; a: string[]; link?: { text: string; href
   {
     q: "How do we arrange a physiotherapist to come to the home?",
     a: [
-      "CareConnect provides physiotherapy at home, or at another place the person is staying, in 22 provinces, including physiotherapy for older adults at home. Start by sending the form to request a first session. The team replies within 24 hours to take payment and confirm the booking. A rehabilitation doctor then assesses by telemedicine and chooses a programme with the family, before the physiotherapist comes for the first assessment and session at home.",
+      "CareConnect provides physiotherapy at home, or at another place the person is staying, in 22 provinces. Start by sending the form to request a first session. The team replies within 24 hours to take payment and confirm the booking. A rehabilitation doctor then assesses by telemedicine and chooses a programme with the family, before the physiotherapist comes for the first assessment and session at home.",
     ],
   },
   {

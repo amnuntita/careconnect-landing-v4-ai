@@ -60,7 +60,20 @@ export function contentPageMetadata(
       images: [image],
     },
     twitter: { card: "summary_large_image", title: ogTitle, description, images: [image] },
-    ...(page.hasPlaceholder || forceNoindex ? { robots: { index: false, follow: true } } : {}),
+    ...(locale === "en"
+      ? {
+          robots:
+            page.hasPlaceholder || forceNoindex
+              ? { index: false, follow: true }
+              : {
+                  index: true,
+                  follow: true,
+                  googleBot: { index: true, follow: true, "max-image-preview": "large" as const },
+                },
+        }
+      : page.hasPlaceholder || forceNoindex
+        ? { robots: { index: false, follow: true } }
+        : {}),
   };
 }
 

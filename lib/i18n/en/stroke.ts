@@ -266,7 +266,7 @@ export const STROKE_BLOCKS_EN: StrokeBlock[] = [
   },
   {
     t: "p",
-    text: "Talking with a rehabilitation medicine physician before treatment helps rehabilitation stay organised, with results that can be looked at, and with training across the areas the person's medical needs call for. At CareConnect, every person is assessed, and a plan is made for them, by a rehabilitation medicine physician before physiotherapy and occupational therapy, so training follows that person's own capacity.",
+    text: "Talking with a rehabilitation medicine physician before treatment helps rehabilitation stay organised, with results that can actually be measured, and with training across every area the person's medical needs call for. At CareConnect, every person is assessed, and a plan is made for them, by a rehabilitation medicine physician, before physiotherapy and occupational therapy, so the person can train in both to the full extent of their own capacity.",
   },
   { t: "h3", text: "Do acupuncture or massage help after a stroke?" },
   { t: "h4", text: "Acupuncture" },
@@ -466,7 +466,7 @@ export const STROKE_BLOCKS_EN: StrokeBlock[] = [
     t: "p",
     text: "CareConnect physiotherapists hold a licence from the Physical Therapy Council. Occupational therapists are registered as art-of-healing practitioners in occupational therapy with the Bureau of Sanatorium and Art of Healing, Ministry of Public Health. Everyone is reviewed regularly by the Care Quality Assurance team.",
   },
-  { t: "h2", id: "start", text: "You can start without buying a programme immediately" },
+  { t: "h2", id: "start", text: "You can start before deciding on a programme" },
   {
     t: "p",
     text: "We know that many families have not used home physiotherapy before, and may not yet be sure it fits the person or the family.",

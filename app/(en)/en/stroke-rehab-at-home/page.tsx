@@ -53,6 +53,11 @@ export const metadata: Metadata = {
     description: STROKE_META_EN.description,
     images: [ogImage("en")],
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
 };
 
 // The guide post lives in Sanity. Link to it only once it's published, so the
@@ -280,8 +285,14 @@ function renderBlock(block: StrokeBlock, key: number, blogTitle: string | null) 
 }
 
 function pageJsonLd() {
-  const author = physicianJsonLd(DR_SUVINAI);
-  const reviewer = physicianJsonLd(DR_JIRAPORN);
+  const author = {
+    ...physicianJsonLd(DR_SUVINAI),
+    jobTitle: "Quality-oversight physician",
+  };
+  const reviewer = {
+    ...physicianJsonLd(DR_JIRAPORN),
+    jobTitle: "Rehabilitation medicine physician",
+  };
   const webpage = {
     "@type": "MedicalWebPage",
     "@id": `${PAGE_URL}#webpage`,

@@ -18,8 +18,14 @@ const PAGE = { ...ABOUT_PAGE_EN, blocks: [...ABOUT_PAGE_EN.blocks, { t: "form" a
 export const metadata: Metadata = contentPageMetadata(PAGE, { locale: "en" });
 
 function jsonLd() {
-  const founder = physicianJsonLd(DR_SUVINAI);
-  const physician = physicianJsonLd(DR_JIRAPORN);
+  const founder = {
+    ...physicianJsonLd(DR_SUVINAI),
+    jobTitle: "Quality-oversight physician",
+  };
+  const physician = {
+    ...physicianJsonLd(DR_JIRAPORN),
+    jobTitle: "Rehabilitation medicine physician at CareConnect",
+  };
   return graph(
     webPageNode(
       PAGE,

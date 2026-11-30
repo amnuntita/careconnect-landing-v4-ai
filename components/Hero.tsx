@@ -10,17 +10,30 @@ import { HeroSlideshow } from "./HeroSlideshow";
 export function Hero({ locale = "th" }: { locale?: Locale } = {}) {
   const hero = locale === "en" ? HERO_EN : HERO;
   const [lede, offer, area] = hero.body.map(fillPrices);
+  const points = locale === "en" ? HERO_EN.points : null;
   return (
     <section className="hero" id="top">
       <div className="wrap hero-split">
         <div className="hero-copy">
           <h1 className="h1">{fillPrices(hero.h1)}</h1>
 
-          <p className="lede">{lede}</p>
-
-          <p className="hero-subhead">{offer}</p>
-
-          <p className="hero-area">{area}</p>
+          {points ? (
+            <>
+              <ul className="hero-points">
+                {points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <p className="hero-area">{lede}</p>
+              <p className="hero-offer-line">{offer}</p>
+            </>
+          ) : (
+            <>
+              <p className="lede">{lede}</p>
+              <p className="hero-subhead">{offer}</p>
+              <p className="hero-area">{area}</p>
+            </>
+          )}
 
           {/* The sticky CTA bar stays hidden while these buttons are on screen. */}
           <div className="hero-cta-row" data-sticky-hide>

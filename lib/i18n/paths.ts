@@ -9,7 +9,6 @@ export const TRANSLATED_PATHS = [
   "/about",
   "/pricing",
   "/service-area",
-  "/service-area/bangkok",
   "/service-area/nonthaburi",
   "/stroke-rehab-at-home",
   "/bedbound-rehab-at-home",
@@ -19,13 +18,18 @@ export const TRANSLATED_PATHS = [
   "/swallowing-therapy-at-home",
 ] as const;
 
+/** English pages that stay out of the sitemap and are noindex. */
+export const NOINDEX_EN_PATHS = ["/service-area/nonthaburi"] as const;
+
 /**
  * Pages that emit th / en / x-default hreflang.
- * About, Bangkok, Nonthaburi, privacy, terms and the blog have no pair:
+ * Nonthaburi is noindex and has no pair. Bangkok has no English page.
+ * Privacy, terms and the blog have no pair.
  * the keyword map keeps those Thai URLs without an en alternate.
  */
 export const HREFLANG_PATHS = [
   "/",
+  "/about",
   "/pricing",
   "/service-area",
   "/stroke-rehab-at-home",
@@ -69,6 +73,10 @@ export function isEnglishPath(path: string): boolean {
 export function switcherHrefs(pathname: string): { th: string; en: string } {
   const path = pathname || "/";
   const thai = isEnglishPath(path) ? thaiPathFrom(path) : path;
+  // The Bangkok area page has no English twin. Its switch goes to the English hub.
+  if (thai === "/service-area/bangkok") {
+    return { th: "/service-area/bangkok", en: "/en/service-area" };
+  }
   return {
     th: thai,
     en: hasEnglishPage(thai) ? englishPath(thai) : "/en",

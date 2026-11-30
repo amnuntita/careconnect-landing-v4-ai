@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 
 import { BlogHighlights } from "@/components/BlogHighlights";
-import { ConcernCards } from "@/components/ConcernCards";
-import { Closing } from "@/components/Closing";
 import { ConditionLinks } from "@/components/ConditionLinks";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -45,6 +43,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [ogImage("en")],
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
 };
 
 export default function EnglishHome() {
@@ -60,15 +63,13 @@ export default function EnglishHome() {
       <main>
         <Hero locale="en" />
         <TrustStrip locale="en" />
-        <ConcernCards locale="en" />
         <ProcessDiagram locale="en" />
-        <Programmes locale="en" />
-        <Inclusions locale="en" />
+        <Programmes locale="en" hideTraining />
+        <Inclusions locale="en" variant="live" />
         <ConditionLinks locale="en" />
         <Team locale="en" />
         <HomeFaq locale="en" />
         <BlogHighlights locale="en" />
-        <Closing locale="en" />
         <LeadForm locale="en" />
       </main>
       <Footer locale="en" />

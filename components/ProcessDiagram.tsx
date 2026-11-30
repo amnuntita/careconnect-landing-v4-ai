@@ -48,19 +48,25 @@ export function ProcessDiagram({
   id = "process",
   heading,
   locale = "th",
+  secondStepRole,
 }: {
   id?: string;
   heading?: string;
   locale?: Locale;
+  // Swallowing visits are by an occupational therapist. Other pages keep the default label.
+  secondStepRole?: string;
 }) {
   const copy = locale === "en" ? PROCESS_EN : PROCESS;
-  const steps = locale === "en" ? PROCESS_STEPS_EN : PROCESS_STEPS;
+  const steps = (locale === "en" ? PROCESS_STEPS_EN : PROCESS_STEPS).map((step, index) =>
+    index === 1 && secondStepRole ? { ...step, roleLabel: secondStepRole } : step,
+  );
   const legend = locale === "en" ? LEGEND_EN : LEGEND;
   return (
     <section id={id} className="process-section">
       <div className="wrap">
         <div className="section-head">
           <h2 className="h2">{heading ?? copy.heading}</h2>
+          {"subtitle" in copy && typeof copy.subtitle === "string" ? <p>{copy.subtitle}</p> : null}
         </div>
 
         <ul className="process-legend" aria-label={locale === "en" ? PROCESS_EN.legendAria : "สีตามผู้ให้บริการ"}>
