@@ -5,6 +5,8 @@ import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 
 import { fillPrices, PROCESS } from "@/lib/homepage-content";
+import { PROCESS_EN, PROCESS_STEPS_EN } from "@/lib/i18n/en/home";
+import type { Locale } from "@/lib/i18n/paths";
 import { PROCESS_STEP_SUMMARIES } from "@/lib/process-steps";
 
 import type { ComponentType, SVGProps } from "react";
@@ -132,14 +134,34 @@ function StepArt({ art }: { art: Art }) {
 // `heading` overrides the homepage §4 heading (service pages use their own H2).
 export function ProcessDiagram({
   id = "process",
-  heading = PROCESS.heading,
+  heading,
+  subtitle,
+  locale = "th",
+  secondStepRole,
 }: {
   id?: string;
   heading?: string;
+  subtitle?: string;
+  locale?: Locale;
+  secondStepRole?: string;
 }) {
+  const en = locale === "en";
+  const title = heading ?? (en ? PROCESS_EN.heading : PROCESS.heading);
+  const line = subtitle ?? (en ? PROCESS_EN.subtitle : PROCESS.subtitle);
+  const summaries = en
+    ? PROCESS_STEPS_EN.map((step) => ({ title: step.title, subtitle: step.description }))
+    : PROCESS_STEP_SUMMARIES;
+  const chips = en
+    ? [
+        "Video call with a physician",
+        secondStepRole
+          ? "An occupational therapist comes to the home"
+          : "A physiotherapist comes to the home",
+      ]
+    : ["วิดีโอคอลกับแพทย์", "นักกายภาพมาที่บ้าน"];
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
   const [selected, setSelected] = useState(0);
-  const last = PROCESS_STEP_SUMMARIES.length - 1;
+  const last = summaries.length - 1;
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -154,15 +176,21 @@ export function ProcessDiagram({
     <section id={id} className="process-section">
       <div className="wrap">
         <header className="process-head">
-          <h2 className="h2">{heading}</h2>
-          <p className="process-sub">{PROCESS.subtitle}</p>
+          <h2 className="h2">{title}</h2>
+          <p className="process-sub">{line}</p>
         </header>
 
         <div className="process-viewport" ref={emblaRef}>
           <ol className="process-track">
-            {PROCESS_STEP_SUMMARIES.map((step, i) => (
+            {summaries.map((step, i) => (
               <li className="process-slide" key={step.title}>
-                <StepArt art={ART[i]} />
+                <StepArt
+                  art={
+                    ART[i].chip
+                      ? { ...ART[i], chip: { ...ART[i].chip!, text: chips[i] ?? ART[i].chip!.text } }
+                      : ART[i]
+                  }
+                />
               </li>
             ))}
           </ol>
@@ -174,17 +202,17 @@ export function ProcessDiagram({
             className="process-arrow process-arrow--prev"
             onClick={() => emblaApi?.scrollPrev()}
             disabled={selected === 0}
-            aria-label="ขั้นก่อนหน้า"
+            aria-label={en ? "Previous step" : "ขั้นก่อนหน้า"}
           >
             <ArrowIcon />
           </button>
-          {PROCESS_STEP_SUMMARIES.map((step, i) => (
+          {summaries.map((step, i) => (
             <button
               type="button"
               key={step.title}
               className="process-num"
               aria-current={i === selected ? "step" : undefined}
-              aria-label={`ขั้นที่ ${i + 1}: ${step.title}`}
+              aria-label={en ? `Step ${i + 1}: ${step.title}` : `ขั้นที่ ${i + 1}: ${step.title}`}
               onClick={() => emblaApi?.scrollTo(i)}
             >
               {i + 1}
@@ -195,14 +223,14 @@ export function ProcessDiagram({
             className="process-arrow"
             onClick={() => emblaApi?.scrollNext()}
             disabled={selected === last}
-            aria-label="ขั้นถัดไป"
+            aria-label={en ? "Next step" : "ขั้นถัดไป"}
           >
             <ArrowIcon />
           </button>
         </div>
 
         <ol className="process-captions" aria-live="polite">
-          {PROCESS_STEP_SUMMARIES.map((step, i) => (
+          {summaries.map((step, i) => (
             <li
               key={step.title}
               className={`process-caption${i === selected ? " is-active" : ""}`}

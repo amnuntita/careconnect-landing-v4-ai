@@ -1,6 +1,6 @@
 import { NextStudio } from "next-sanity/studio";
 
-import config from "../../../sanity.config";
+import config from "../../../../sanity.config";
 
 // The Studio is a static asset shell; content loads client-side from Sanity.
 export const dynamic = "force-static";

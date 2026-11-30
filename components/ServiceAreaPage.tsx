@@ -12,6 +12,9 @@ import {
   siteStubs,
   webPageNode,
 } from "@/lib/page-schema";
+import { EN_SERVICE_MENU } from "@/lib/i18n/en/ui";
+import { EN_BANGKOK_DISTRICT_ZONES, EN_PROVINCE_NAME } from "@/lib/i18n/en/places";
+import type { Locale } from "@/lib/i18n/paths";
 import { getServiceLinks, SERVICE_LINKS } from "@/lib/service-links";
 import { AREA_SERVICE_LABELS, BANGKOK_DISTRICT_ZONES } from "@/lib/service-areas";
 import { PROVINCES_SERVED } from "@/lib/site";
@@ -33,30 +36,37 @@ if (new Set(BANGKOK_DISTRICT_ZONES.flatMap((z) => z.districts)).size !== 50) {
 export async function ServiceAreaPage({
   page,
   provinces,
+  locale = "th",
 }: {
   page: ContentPage;
   provinces?: string[];
+  locale?: Locale;
 }) {
   const services = await getServiceLinks();
+  const areaNames = (provinces ?? PROVINCES_SERVED.map((p) => p.name)).map((name) =>
+    locale === "en" ? (EN_PROVINCE_NAME[name] ?? name) : name,
+  );
+  const zones = locale === "en" ? EN_BANGKOK_DISTRICT_ZONES : BANGKOK_DISTRICT_ZONES;
 
   const jsonLd = graph(
-    webPageNode(page, "WebPage", { about: { "@id": `${pageUrl(page)}#service` } }),
-    serviceNode(page, provinces),
-    faqPageNode(page),
-    breadcrumbNode(page),
+    webPageNode(page, "WebPage", { about: { "@id": `${pageUrl(page)}#service` } }, locale),
+    serviceNode(page, areaNames, locale),
+    faqPageNode(page, locale),
+    breadcrumbNode(page, locale),
     ...siteStubs(),
   );
 
   return (
     <ContentPageView
       page={page}
+      locale={locale}
       jsonLd={<JsonLdScript data={jsonLd} />}
       custom={(block) => {
         if (block.t === "provinces") {
           return (
             <ul className="chip-list">
               {PROVINCES_SERVED.filter((p) => !block.exclude.includes(p.name)).map((p) => (
-                <li key={p.name}>{p.name}</li>
+                <li key={p.name}>{locale === "en" ? EN_PROVINCE_NAME[p.name] ?? p.name : p.name}</li>
               ))}
             </ul>
           );
@@ -64,7 +74,7 @@ export async function ServiceAreaPage({
         if (block.t === "districts") {
           return (
             <>
-              {BANGKOK_DISTRICT_ZONES.map((zone) => (
+              {zones.map((zone) => (
                 <div key={zone.zone}>
                   <h3 className="h3">{zone.zone}</h3>
                   <ul className="chip-list">
@@ -80,12 +90,17 @@ export async function ServiceAreaPage({
         if (block.t === "services") {
           return (
             <ul className="chip-list chip-list--links">
-              {services.map((s) => (
-                <li key={s.href}>
-                  {/* A blog post that isn't published yet stays plain text. */}
-                  {s.live ? <Link href={s.href}>{s.areaLabel ?? s.label}</Link> : s.areaLabel ?? s.label}
-                </li>
-              ))}
+              {services.map((s) => {
+                const en = locale === "en" ? EN_SERVICE_MENU[s.href] : undefined;
+                const label = en?.areaLabel ?? en?.label ?? s.areaLabel ?? s.label;
+                const href = en?.href ?? s.href;
+                return (
+                  <li key={s.href}>
+                    {/* A blog post that isn't published yet stays plain text. */}
+                    {s.live ? <Link href={href}>{label}</Link> : label}
+                  </li>
+                );
+              })}
             </ul>
           );
         }

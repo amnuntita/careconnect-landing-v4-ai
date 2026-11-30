@@ -1,11 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { formatThaiDate } from "@/lib/format";
 import { urlFor } from "@/sanity/lib/image";
 import type { PostCardData } from "@/sanity/lib/types";
 
-export function PostCard({ post }: { post: PostCardData }) {
+function formatCardDate(iso: string, locale: "th" | "en"): string {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "th-TH", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(new Date(iso));
+}
+
+export function PostCard({
+  post,
+  locale = "th",
+}: {
+  post: PostCardData;
+  locale?: "th" | "en";
+}) {
   return (
     <li className="post-card">
       <Link href={`/blog/${post.slug}`} className="post-card-link">
@@ -36,7 +49,7 @@ export function PostCard({ post }: { post: PostCardData }) {
               <span className="pill">{post.category}</span>
             ) : null}
             <time dateTime={post.publishedAt} className="small">
-              {formatThaiDate(post.publishedAt)}
+              {formatCardDate(post.publishedAt, locale)}
             </time>
           </div>
           <h3 className="post-card-title">{post.title}</h3>

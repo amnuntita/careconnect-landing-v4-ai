@@ -15,6 +15,7 @@ import {
   POST_SURGERY_PAGE,
   SWALLOWING_PAGE,
 } from "@/lib/service-pages";
+import { withSitemapLanguages } from "@/lib/i18n/sitemap-alternates";
 import { SITE_URL } from "@/lib/site";
 
 // Draft-generated pages. Publish gate: a page that still has an unresolved
@@ -59,7 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
-  return [
+  return withSitemapLanguages([
     {
       url: SITE_URL,
       lastModified: new Date(),
@@ -93,5 +94,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
     ...postEntries,
-  ];
+  ]);
 }

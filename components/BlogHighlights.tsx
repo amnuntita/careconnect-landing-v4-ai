@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { PostCard } from "@/components/PostCard";
 import { BLOG_SECTION } from "@/lib/homepage-content";
+import { BLOG_SECTION_EN } from "@/lib/i18n/en/home";
+import type { Locale } from "@/lib/i18n/paths";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { HIGHLIGHTS_QUERY, PINNED_POSTS_QUERY } from "@/sanity/lib/queries";
 import type { PostCardData } from "@/sanity/lib/types";
@@ -17,7 +19,7 @@ const PINNED_SLUGS = [
 ];
 const SLOTS = 4;
 
-export async function BlogHighlights() {
+export async function BlogHighlights({ locale = "th" }: { locale?: Locale } = {}) {
   let posts: PostCardData[] = [];
   try {
     const pinned = await sanityFetch<PostCardData[]>({
@@ -49,17 +51,19 @@ export async function BlogHighlights() {
       <div className="wrap">
         <div className="section-head">
           <div>
-            <h2 className="h2">{BLOG_SECTION.heading}</h2>
-            <p className="section-sub">{BLOG_SECTION.subtitle}</p>
+            <h2 className="h2">{locale === "en" ? BLOG_SECTION_EN.heading : BLOG_SECTION.heading}</h2>
+            <p className="section-sub">
+              {locale === "en" ? BLOG_SECTION_EN.subtitle : BLOG_SECTION.subtitle}
+            </p>
           </div>
           <Link href="/blog" className="btn ghost">
-            ดูบทความทั้งหมด
+            {locale === "en" ? BLOG_SECTION_EN.all : "ดูบทความทั้งหมด"}
           </Link>
         </div>
 
         <ul className="post-grid">
           {posts.map((post) => (
-            <PostCard key={post._id} post={post} />
+            <PostCard key={post._id} post={post} locale={locale} />
           ))}
         </ul>
       </div>

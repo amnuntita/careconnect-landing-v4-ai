@@ -12,6 +12,8 @@ import {
   PROVINCE_OPTIONS,
   TIME_OPTIONS,
 } from "@/lib/lead-options";
+import { EN_CONDITION, EN_TIME, LEAD_EN } from "@/lib/i18n/en/lead";
+import type { Locale } from "@/lib/i18n/paths";
 import { DEPOSIT, formatPrice } from "@/lib/packages";
 import { LINE_ID, LINE_URL, TELEPHONE_DISPLAY } from "@/lib/public-facts";
 
@@ -69,28 +71,41 @@ function readSource(): LeadSource {
   };
 }
 
-function validate(values: LeadValues, minDate: string): FieldErrors {
+function formatEnglishDate(isoDate: string): string {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+function validate(values: LeadValues, minDate: string, locale: Locale = "th"): FieldErrors {
+  const en = locale === "en";
   const errors: FieldErrors = {};
 
-  if (!values.condition) errors.condition = "กรุณาเลือกอาการหรือภาวะของคนไข้";
-  if (!values.province) errors.province = "กรุณาเลือกจังหวัด";
-  if (!values.district.trim()) errors.district = "กรุณากรอกเขต / อำเภอ";
+  if (!values.condition) errors.condition = en ? LEAD_EN.errCondition : "กรุณาเลือกอาการหรือภาวะของคนไข้";
+  if (!values.province) errors.province = en ? LEAD_EN.errProvince : "กรุณาเลือกจังหวัด";
+  if (!values.district.trim()) errors.district = en ? LEAD_EN.errDistrict : "กรุณากรอกเขต / อำเภอ";
   if (!values.firstSessionDate) {
-    errors.firstSessionDate = "กรุณาเลือกวันที่ต้องการฝึกครั้งแรก";
+    errors.firstSessionDate = en ? LEAD_EN.errDate : "กรุณาเลือกวันที่ต้องการฝึกครั้งแรก";
   } else if (
     !isIsoDate(values.firstSessionDate) ||
     values.firstSessionDate < minDate
   ) {
-    errors.firstSessionDate = `กรุณาเลือกวันที่ตั้งแต่${formatThaiFullDate(minDate)}เป็นต้นไป`;
+    errors.firstSessionDate = en
+      ? LEAD_EN.errDateMin(formatEnglishDate(minDate))
+      : `กรุณาเลือกวันที่ตั้งแต่${formatThaiFullDate(minDate)}เป็นต้นไป`;
   }
-  if (!values.firstSessionTime) errors.firstSessionTime = "กรุณาเลือกช่วงเวลา";
-  if (!values.name.trim()) errors.name = "กรุณากรอกชื่อผู้ติดต่อ";
+  if (!values.firstSessionTime) errors.firstSessionTime = en ? LEAD_EN.errTime : "กรุณาเลือกช่วงเวลา";
+  if (!values.name.trim()) errors.name = en ? LEAD_EN.errName : "กรุณากรอกชื่อผู้ติดต่อ";
 
   const tel = values.tel.trim();
   if (!tel) {
-    errors.tel = "กรุณากรอกเบอร์โทรศัพท์";
+    errors.tel = en ? LEAD_EN.errTel : "กรุณากรอกเบอร์โทรศัพท์";
   } else if (!isValidThaiPhone(tel)) {
-    errors.tel = "เบอร์โทรศัพท์ไม่ถูกต้อง (เช่น 08X-XXX-XXXX)";
+    errors.tel = en ? LEAD_EN.errTelBad : "เบอร์โทรศัพท์ไม่ถูกต้อง (เช่น 08X-XXX-XXXX)";
   }
 
   return errors;
@@ -121,7 +136,7 @@ function ChipGroup({
 }: {
   name: string;
   legend: string;
-  options: readonly string[];
+  options: readonly (string | { value: string; label: string })[];
   value?: string;
   onChange?: (value: string) => void;
   error?: string;
@@ -138,20 +153,24 @@ function ChipGroup({
     >
       <legend className="field-legend">{legend}</legend>
       <div className="chips">
-        {options.map((option) => (
-          <label className="chip" key={option}>
+        {options.map((option) => {
+          const optionValue = typeof option === "string" ? option : option.value;
+          const optionLabel = typeof option === "string" ? option : option.label;
+          return (
+          <label className="chip" key={optionValue}>
             <input
               type="radio"
               name={name}
-              value={option}
+              value={optionValue}
               required={required}
               {...(onChange
-                ? { checked: value === option, onChange: () => onChange(option) }
+                ? { checked: value === optionValue, onChange: () => onChange(optionValue) }
                 : {})}
             />
-            <span>{option}</span>
+            <span>{optionLabel}</span>
           </label>
-        ))}
+          );
+        })}
       </div>
       {errorId ? <FieldError id={errorId} message={error} /> : null}
     </fieldset>
@@ -168,29 +187,33 @@ function BookingSummary({
   district,
   province,
   live,
+  locale = "th",
 }: {
   date: string;
   time: string;
   district: string;
   province: string;
   live?: boolean;
+  locale?: Locale;
 }) {
+  const en = locale === "en";
+  const when = en ? formatEnglishDate(date) : formatThaiFullDate(date);
+  const timeLabel = en ? (EN_TIME[time as keyof typeof EN_TIME] ?? time) : time;
   return (
     <div className="booking-summary" aria-live={live ? "polite" : undefined}>
-      <p className="booking-summary-title">สรุปคำขอจอง</p>
+      <p className="booking-summary-title">{en ? LEAD_EN.summaryTitle : "สรุปคำขอจอง"}</p>
       <p>
-        ฝึกครั้งแรก: {formatThaiFullDate(date)} ช่วง{time}
+        {en ? LEAD_EN.summaryWhen(when, timeLabel) : `ฝึกครั้งแรก: ${when} ช่วง${timeLabel}`}
       </p>
       {district && province ? (
-        <p>
-          สถานที่: {district}, {province}
-        </p>
+        <p>{en ? LEAD_EN.summaryWhere(district, province) : `สถานที่: ${district}, ${province}`}</p>
       ) : null}
     </div>
   );
 }
 
-export function LeadForm() {
+export function LeadForm({ locale = "th" }: { locale?: Locale } = {}) {
+  const en = locale === "en";
   // The request as sent, for the success screen's summary (null = form shown).
   const [submitted, setSubmitted] = useState<LeadValues | null>(null);
   const [systemError, setSystemError] = useState(false);
@@ -234,14 +257,17 @@ export function LeadForm() {
       <div className="wrap">
         <div className="form-shell">
           <div className="form-head">
-            <span className="eyebrow">จองการประเมินและฝึกครั้งแรก</span>
-            <h2 className="h2">จองวันทดลองทำกายภาพ</h2>
+            <span className="eyebrow">{en ? LEAD_EN.eyebrow : "จองการประเมินและฝึกครั้งแรก"}</span>
+            <h2 className="h2">{en ? LEAD_EN.heading : "จองวันทดลองทำกายภาพ"}</h2>
             <p className="lede form-lede">
-              ประเมินโดยแพทย์เวชศาสตร์ฟื้นฟูและฝึกครั้งแรกที่บ้าน {formatPrice(DEPOSIT)} บาท
-              ไม่มีข้อผูกมัดในการซื้อคอร์สต่อ
+              {en
+                ? LEAD_EN.lede(formatPrice(DEPOSIT))
+                : `ประเมินโดยแพทย์เวชศาสตร์ฟื้นฟูและฝึกครั้งแรกที่บ้าน ${formatPrice(DEPOSIT)} บาท ไม่มีข้อผูกมัดในการซื้อคอร์สต่อ`}
             </p>
             <p className="form-desc">
-              เลือกวันและเวลาที่สะดวก ทีมงานจะติดต่อกลับเพื่อชำระเงินและยืนยันการจอง
+              {en
+                ? LEAD_EN.desc
+                : "เลือกวันและเวลาที่สะดวก ทีมงานจะติดต่อกลับเพื่อชำระเงินและยืนยันการจอง"}
             </p>
           </div>
 
@@ -272,10 +298,10 @@ export function LeadForm() {
                   note: "",
                 };
 
-                const errors = validate(payload, minDate || minFirstSessionDate());
+                const errors = validate(payload, minDate || minFirstSessionDate(), locale);
                 if (Object.keys(errors).length > 0) {
                   setFieldErrors(errors);
-                  setError("กรุณาตรวจสอบข้อมูลที่กรอกให้ครบถ้วนและถูกต้อง");
+                  setError(en ? LEAD_EN.check : "กรุณาตรวจสอบข้อมูลที่กรอกให้ครบถ้วนและถูกต้อง");
                   // First invalid control; for a chip group, its first radio.
                   const first = form.querySelector<HTMLElement>(
                     "[aria-invalid='true']",
@@ -320,10 +346,10 @@ export function LeadForm() {
             >
               {/* Step 1 */}
               <fieldset className="form-step">
-                <legend className="form-step-title">1. ข้อมูลคนไข้</legend>
+                <legend className="form-step-title">{en ? LEAD_EN.step1 : "1. ข้อมูลคนไข้"}</legend>
 
                 <div className="field">
-                  <label htmlFor={condId}>คนไข้มีอาการหรือภาวะใด</label>
+                  <label htmlFor={condId}>{en ? LEAD_EN.condition : "คนไข้มีอาการหรือภาวะใด"}</label>
                   <select
                     id={condId}
                     name="condition"
@@ -337,9 +363,11 @@ export function LeadForm() {
                     aria-describedby={fieldErrors.condition ? `${condId}-err` : undefined}
                     required
                   >
-                    <option value="">— เลือก —</option>
+                    <option value="">{en ? LEAD_EN.choose : "— เลือก —"}</option>
                     {CONDITION_OPTIONS.map((o) => (
-                      <option key={o}>{o}</option>
+                      <option key={o} value={o}>
+                        {en ? EN_CONDITION[o] : o}
+                      </option>
                     ))}
                   </select>
                   <FieldError id={`${condId}-err`} message={fieldErrors.condition} />
@@ -350,12 +378,12 @@ export function LeadForm() {
               {/* Step 2 */}
               <fieldset className="form-step">
                 <legend className="form-step-title">
-                  2. สถานที่และวันนัดฝึกครั้งแรก
+                  {en ? LEAD_EN.step2 : "2. สถานที่และวันนัดฝึกครั้งแรก"}
                 </legend>
 
                 <div className="field-row">
                   <div className="field">
-                    <label htmlFor={provId}>จังหวัด</label>
+                    <label htmlFor={provId}>{en ? LEAD_EN.province : "จังหวัด"}</label>
                     <select
                       id={provId}
                       name="province"
@@ -376,26 +404,28 @@ export function LeadForm() {
                       }
                       required
                     >
-                      <option value="">— เลือกจังหวัด —</option>
+                      <option value="">{en ? LEAD_EN.chooseProvince : "— เลือกจังหวัด —"}</option>
                       {PROVINCE_OPTIONS.map((o) => (
                         <option key={o}>{o}</option>
                       ))}
                     </select>
                     {province === OTHER_PROVINCE ? (
                       <p className="form-help" id={`${provId}-help`}>
-                        ทีมงานจะแจ้งให้ทราบว่าสามารถให้บริการในพื้นที่ของท่านได้หรือไม่
+                        {en
+                          ? LEAD_EN.otherHelp
+                          : "ทีมงานจะแจ้งให้ทราบว่าสามารถให้บริการในพื้นที่ของท่านได้หรือไม่"}
                       </p>
                     ) : null}
                     <FieldError id={`${provId}-err`} message={fieldErrors.province} />
                   </div>
                   <div className="field">
-                    <label htmlFor={distId}>เขต / อำเภอ</label>
+                    <label htmlFor={distId}>{en ? LEAD_EN.district : "เขต / อำเภอ"}</label>
                     <input
                       id={distId}
                       name="district"
                       type="text"
                       className={`ctrl${fieldErrors.district ? " invalid" : ""}`}
-                      placeholder="เช่น บางนา"
+                      placeholder={en ? LEAD_EN.districtPlaceholder : "เช่น บางนา"}
                       autoComplete="address-level2"
                       value={district}
                       onChange={(e) => {
@@ -411,7 +441,7 @@ export function LeadForm() {
                 </div>
 
                 <div className="field">
-                  <label htmlFor={dateId}>วันที่ต้องการฝึกครั้งแรก</label>
+                  <label htmlFor={dateId}>{en ? LEAD_EN.date : "วันที่ต้องการฝึกครั้งแรก"}</label>
                   <input
                     id={dateId}
                     name="firstSessionDate"
@@ -436,8 +466,12 @@ export function LeadForm() {
 
                 <ChipGroup
                   name="firstSessionTime"
-                  legend="ช่วงเวลา"
-                  options={TIME_OPTIONS}
+                  legend={en ? LEAD_EN.time : "ช่วงเวลา"}
+                  options={
+                    en
+                      ? TIME_OPTIONS.map((option) => ({ value: option, label: EN_TIME[option] }))
+                      : TIME_OPTIONS
+                  }
                   value={firstSessionTime}
                   onChange={(v) => {
                     setFirstSessionTime(v);
@@ -449,24 +483,25 @@ export function LeadForm() {
                   required
                 />
                 <p className="form-help" id={scheduleHelpId}>
-                  ทีมงานจะติดต่อเพื่อชำระเงิน ยืนยันวันนัด
-                  และนัดเวลาประเมินกับแพทย์เวชศาสตร์ฟื้นฟูก่อนวันฝึกครั้งแรก
+                  {en
+                    ? LEAD_EN.scheduleHelp
+                    : "ทีมงานจะติดต่อเพื่อชำระเงิน ยืนยันวันนัด และนัดเวลาประเมินกับแพทย์เวชศาสตร์ฟื้นฟูก่อนวันฝึกครั้งแรก"}
                 </p>
               </fieldset>
 
               {/* Step 3 */}
               <fieldset className="form-step">
-                <legend className="form-step-title">3. ข้อมูลผู้ติดต่อ</legend>
+                <legend className="form-step-title">{en ? LEAD_EN.step3 : "3. ข้อมูลผู้ติดต่อ"}</legend>
 
                 <div className="field-row">
                   <div className="field">
-                    <label htmlFor={nameId}>ชื่อผู้ติดต่อ</label>
+                    <label htmlFor={nameId}>{en ? LEAD_EN.name : "ชื่อผู้ติดต่อ"}</label>
                     <input
                       id={nameId}
                       name="name"
                       type="text"
                       className={`ctrl${fieldErrors.name ? " invalid" : ""}`}
-                      placeholder="เช่น คุณสมศรี"
+                      placeholder={en ? LEAD_EN.namePlaceholder : "เช่น คุณสมศรี"}
                       autoComplete="name"
                       onChange={() => clearFieldError("name")}
                       aria-invalid={fieldErrors.name ? true : undefined}
@@ -476,7 +511,7 @@ export function LeadForm() {
                     <FieldError id={`${nameId}-err`} message={fieldErrors.name} />
                   </div>
                   <div className="field">
-                    <label htmlFor={telId}>เบอร์โทรศัพท์</label>
+                    <label htmlFor={telId}>{en ? LEAD_EN.tel : "เบอร์โทรศัพท์"}</label>
                     <input
                       id={telId}
                       name="tel"
@@ -519,6 +554,7 @@ export function LeadForm() {
                   district={district.trim()}
                   province={province}
                   live
+                  locale={locale}
                 />
               ) : null}
 
@@ -527,9 +563,20 @@ export function LeadForm() {
                   <AlertIcon className="form-error-icon" />
                   {systemError ? (
                     <span>
-                      ระบบขัดข้องชั่วคราว กรุณาโทร{" "}
-                      <a href={`tel:${TELEPHONE_DISPLAY}`}>{TELEPHONE_DISPLAY}</a>{" "}
-                      หรือ<a href={LINE_URL}>ทักทาง LINE {LINE_ID}</a>
+                      {en ? (
+                        <>
+                          {LEAD_EN.system}{" "}
+                          <a href={`tel:${TELEPHONE_DISPLAY}`}>{TELEPHONE_DISPLAY}</a>{" "}
+                          {LEAD_EN.systemOr}{" "}
+                          <a href={LINE_URL}>{LEAD_EN.systemLine(LINE_ID)}</a>
+                        </>
+                      ) : (
+                        <>
+                          ระบบขัดข้องชั่วคราว กรุณาโทร{" "}
+                          <a href={`tel:${TELEPHONE_DISPLAY}`}>{TELEPHONE_DISPLAY}</a> หรือ
+                          <a href={LINE_URL}>ทักทาง LINE {LINE_ID}</a>
+                        </>
+                      )}
                     </span>
                   ) : (
                     <span>{error}</span>
@@ -544,16 +591,17 @@ export function LeadForm() {
                 disabled={submitting}
               >
                 {submitting ? (
-                  "กำลังส่ง…"
+                  en ? LEAD_EN.sending : "กำลังส่ง…"
                 ) : (
                   <>
-                    จองวันนัดฝึกครั้งแรก <ArrowIcon />
+                    {en ? LEAD_EN.submit : "จองวันนัดฝึกครั้งแรก"} <ArrowIcon />
                   </>
                 )}
               </button>
               <p className="form-submit-note">
-                ยังไม่ต้องชำระเงินตอนนี้ ทีมงานจะติดต่อภายใน 24 ชั่วโมงเพื่อแจ้งช่องทางชำระเงิน
-                การจองจะยืนยันเมื่อชำระเงินเรียบร้อย
+                {en
+                  ? LEAD_EN.notePay("24")
+                  : "ยังไม่ต้องชำระเงินตอนนี้ ทีมงานจะติดต่อภายใน 24 ชั่วโมงเพื่อแจ้งช่องทางชำระเงิน การจองจะยืนยันเมื่อชำระเงินเรียบร้อย"}
               </p>
             </form>
           ) : (
@@ -562,46 +610,53 @@ export function LeadForm() {
                 <CheckIcon />
               </span>
               <h3 className="h2 success-title" tabIndex={-1}>
-                ได้รับคำขอจองของคุณแล้ว
+                {en ? LEAD_EN.success : "ได้รับคำขอจองของคุณแล้ว"}
               </h3>
               <BookingSummary
                 date={submitted.firstSessionDate}
                 time={submitted.firstSessionTime}
                 district={submitted.district}
                 province={submitted.province}
+                locale={locale}
               />
               <p className="success-line">
-                ทีมงานจะติดต่อกลับภายใน 24 ชั่วโมง เพื่อแจ้งช่องทางชำระเงิน{" "}
-                {formatPrice(DEPOSIT)} บาท การจองจะยืนยันเมื่อชำระเงินเรียบร้อย
+                {en
+                  ? LEAD_EN.successLine(formatPrice(DEPOSIT))
+                  : `ทีมงานจะติดต่อกลับภายใน 24 ชั่วโมง เพื่อแจ้งช่องทางชำระเงิน ${formatPrice(DEPOSIT)} บาท การจองจะยืนยันเมื่อชำระเงินเรียบร้อย`}
               </p>
               <div className="success-next">
-                <h4 className="success-next-title">ขั้นตอนต่อไป</h4>
+                <h4 className="success-next-title">{en ? LEAD_EN.next : "ขั้นตอนต่อไป"}</h4>
                 <ol>
                   <li>
-                    ทีมงานติดต่อเพื่อชำระเงินค่าประเมินและฝึกครั้งแรก ยืนยันวันนัด
-                    และนัดเวลาประเมินกับแพทย์
+                    {en
+                      ? LEAD_EN.next1
+                      : "ทีมงานติดต่อเพื่อชำระเงินค่าประเมินและฝึกครั้งแรก ยืนยันวันนัด และนัดเวลาประเมินกับแพทย์"}
                   </li>
                   <li>
-                    แพทย์เวชศาสตร์ฟื้นฟูประเมินผ่าน telemedicine
-                    และเลือกโปรแกรมร่วมกับครอบครัว
+                    {en
+                      ? LEAD_EN.next2
+                      : "แพทย์เวชศาสตร์ฟื้นฟูประเมินผ่าน telemedicine และเลือกโปรแกรมร่วมกับครอบครัว"}
                   </li>
-                  <li>นักกายภาพเข้าประเมินและฝึกครั้งแรกที่บ้านตามวันนัด</li>
+                  <li>
+                    {en ? LEAD_EN.next3 : "นักกายภาพเข้าประเมินและฝึกครั้งแรกที่บ้านตามวันนัด"}
+                  </li>
                 </ol>
                 <p>
-                  ระหว่างรอ ถ้ามี ให้เตรียมใบสรุปการรักษาจากโรงพยาบาล และรายการยาที่ใช้อยู่
-                  เพื่อให้แพทย์ประเมินได้ละเอียดขึ้น
+                  {en
+                    ? LEAD_EN.prepare
+                    : "ระหว่างรอ ถ้ามี ให้เตรียมใบสรุปการรักษาจากโรงพยาบาล และรายการยาที่ใช้อยู่ เพื่อให้แพทย์ประเมินได้ละเอียดขึ้น"}
                 </p>
               </div>
               {/* Ghost style: white on LINE green (#06C755) is only 2.26:1. */}
               <a href={LINE_URL} className="btn lg ghost form-full-btn">
-                <LineIcon /> แอด LINE เพื่อติดตามสถานะ
+                <LineIcon /> {en ? LEAD_EN.lineFollow : "แอด LINE เพื่อติดตามสถานะ"}
               </a>
               <button
                 type="button"
                 className="btn ghost form-back-btn"
                 onClick={() => setSubmitted(null)}
               >
-                กรอกใหม่อีกครั้ง
+                {en ? LEAD_EN.again : "กรอกใหม่อีกครั้ง"}
               </button>
             </div>
           )}
