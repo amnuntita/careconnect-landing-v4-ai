@@ -1,17 +1,20 @@
 import { fillPrices, HERO } from "@/lib/homepage-content";
+import { HERO_EN } from "@/lib/i18n/en/home";
+import type { Locale } from "@/lib/i18n/paths";
 import { LINE_URL } from "@/lib/site";
 
 import { ArrowIcon, LineIcon } from "./Icons";
 import { HeroSlideshow } from "./HeroSlideshow";
 
 // §1 of the BOFU homepage draft. The only <h1> on the homepage.
-export function Hero() {
-  const [lede, offer, area] = HERO.body.map(fillPrices);
+export function Hero({ locale = "th" }: { locale?: Locale } = {}) {
+  const hero = locale === "en" ? HERO_EN : HERO;
+  const [lede, offer, area] = hero.body.map(fillPrices);
   return (
     <section className="hero" id="top">
       <div className="wrap hero-split">
         <div className="hero-copy">
-          <h1 className="h1">{fillPrices(HERO.h1)}</h1>
+          <h1 className="h1">{fillPrices(hero.h1)}</h1>
 
           <p className="lede">{lede}</p>
 
@@ -22,11 +25,11 @@ export function Hero() {
           {/* The sticky CTA bar stays hidden while these buttons are on screen. */}
           <div className="hero-cta-row" data-sticky-hide>
             <a className="btn" href="#form">
-              {HERO.ctaPrimary} <ArrowIcon />
+              {hero.ctaPrimary} <ArrowIcon />
             </a>
             <a className="btn ghost" href={LINE_URL}>
               <LineIcon />
-              {HERO.ctaLine}
+              {hero.ctaLine}
             </a>
           </div>
         </div>

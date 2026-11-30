@@ -1,3 +1,6 @@
+import { HOME_SERVICE_EN } from "@/lib/i18n/en/home";
+import { EN_PROVINCE_NAME } from "@/lib/i18n/en/places";
+import type { Locale } from "@/lib/i18n/paths";
 import { formatPrice, PACKAGES } from "@/lib/packages";
 import {
   ADDRESS,
@@ -45,12 +48,23 @@ export function SiteJsonLd({
   pageName,
   pageDescription,
   faqs = [],
+  locale = "th",
 }: {
   pageName: string;
   pageDescription: string;
   // Rendered FAQ items (same array the accordion renders), already filled.
   faqs?: { q: string; a: string[] }[];
+  locale?: Locale;
 }) {
+  const en = locale === "en";
+  const pageUrl = en ? `${SITE_URL}/en` : `${SITE_URL}/`;
+  const serviceDescription = en ? pageDescription : SERVICE_DESCRIPTION;
+  const areas = en
+    ? PROVINCES_SERVED.map((p) => ({
+        "@type": "AdministrativeArea",
+        name: EN_PROVINCE_NAME[p.name] ?? p.name,
+      }))
+    : areaServed;
   const identifier = [
     {
       "@type": "PropertyValue",
@@ -77,7 +91,7 @@ export function SiteJsonLd({
     url: SITE_URL,
     logo: LOGO_URL,
     image: LOGO_URL,
-    description: SERVICE_DESCRIPTION,
+    description: serviceDescription,
     telephone: TELEPHONE,
     email: EMAIL,
     // Registered office (HQ). The service area is areaServed, not this.
@@ -89,7 +103,7 @@ export function SiteJsonLd({
       postalCode: ADDRESS.postalCode,
       addressCountry: "TH",
     },
-    areaServed,
+    areaServed: areas,
     identifier,
     ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
   };
@@ -99,17 +113,17 @@ export function SiteJsonLd({
     "@id": WEBSITE_ID,
     name: SITE_NAME,
     url: SITE_URL,
-    inLanguage: "th-TH",
+    inLanguage: en ? ["th-TH", "en"] : "th-TH",
     publisher: { "@id": ORGANIZATION_ID },
   };
 
   const webpage = {
     "@type": "WebPage",
-    "@id": `${SITE_URL}/#webpage`,
-    url: `${SITE_URL}/`,
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
     name: pageName,
     description: pageDescription,
-    inLanguage: "th-TH",
+    inLanguage: en ? "en" : "th-TH",
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORGANIZATION_ID },
   };
@@ -118,10 +132,12 @@ export function SiteJsonLd({
   // part of the package price, not a separate Offer.
   const offers = PACKAGES.map((p) => ({
     "@type": "Offer",
-    name: p.name,
+    name: en ? `${HOME_SERVICE_EN.name}, ${p.sessions} sessions` : p.name,
     // Whole-package price only; no per-session price anywhere.
-    description: `${p.name} · ${formatPrice(p.price)} บาท / ${p.sessions} ครั้ง`,
-    url: `${SITE_URL}/#pricing`,
+    description: en
+      ? `${HOME_SERVICE_EN.name}, ${p.sessions} ${HOME_SERVICE_EN.offerUnit} · ${formatPrice(p.price)} THB`
+      : `${p.name} · ${formatPrice(p.price)} บาท / ${p.sessions} ครั้ง`,
+    url: en ? `${SITE_URL}/en#pricing` : `${SITE_URL}/#pricing`,
     price: p.price,
     priceCurrency: "THB",
     priceSpecification: {
@@ -131,19 +147,20 @@ export function SiteJsonLd({
       referenceQuantity: {
         "@type": "QuantitativeValue",
         value: p.sessions,
-        unitText: "ครั้ง",
+        unitText: en ? HOME_SERVICE_EN.offerUnit : "ครั้ง",
       },
     },
   }));
 
   const service = {
     "@type": "Service",
-    "@id": `${SITE_URL}/#home-physiotherapy`,
-    name: "กายภาพบำบัดที่บ้าน",
-    serviceType: "กายภาพบำบัดที่บ้าน",
-    description: SERVICE_DESCRIPTION,
+    "@id": en ? `${SITE_URL}/en#home-physiotherapy` : `${SITE_URL}/#home-physiotherapy`,
+    name: en ? HOME_SERVICE_EN.name : "กายภาพบำบัดที่บ้าน",
+    serviceType: en ? HOME_SERVICE_EN.serviceType : "กายภาพบำบัดที่บ้าน",
+    ...(en ? { inLanguage: "en" } : {}),
+    description: serviceDescription,
     provider: { "@id": ORGANIZATION_ID },
-    areaServed,
+    areaServed: areas,
     offers,
   };
 
@@ -160,8 +177,9 @@ export function SiteJsonLd({
             ? [
                 {
                   "@type": "FAQPage",
-                  "@id": `${SITE_URL}/#faq`,
-                  isPartOf: { "@id": `${SITE_URL}/#webpage` },
+                  "@id": `${pageUrl}#faq`,
+                  ...(en ? { inLanguage: "en" } : {}),
+                  isPartOf: { "@id": `${pageUrl}#webpage` },
                   mainEntity: faqs.map((f) => ({
                     "@type": "Question",
                     name: f.q,

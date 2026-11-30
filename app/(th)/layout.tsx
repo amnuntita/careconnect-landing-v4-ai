@@ -4,7 +4,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 
 import { PROVINCES_SERVED, SITE_NAME, SITE_URL } from "@/lib/site";
 
-import "./globals.css";
+import "../globals.css";
 
 // TODO: brand font LINE Seed Sans TH (SIL OFL). Download the official files
 // from https://seed.line.me, drop the .woff2 files in app/fonts/line-seed-sans-th/

@@ -436,6 +436,31 @@ section:nth-of-type(even) .section-head .eyebrow {
   align-items: center;
   gap: 10px;
 }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+.lang-switch a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 6px;
+  border-radius: 8px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.lang-switch a[aria-current="page"] {
+  color: var(--primary-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lang-switch span {
+  color: var(--muted);
+}
 .icon-btn {
   height: 52px;
   padding: 0 22px;

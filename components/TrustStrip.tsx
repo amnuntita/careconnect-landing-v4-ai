@@ -1,6 +1,8 @@
 import type { ComponentType, SVGProps } from "react";
 
 import { TRUST } from "@/lib/homepage-content";
+import { TRUST_EN } from "@/lib/i18n/en/home";
+import type { Locale } from "@/lib/i18n/paths";
 import {
   CLINIC_NAME,
   FACILITY_REGISTRATION_NUMBER,
@@ -13,8 +15,9 @@ import { AwardIcon, HeartIcon, ShieldIcon, StethoscopeIcon } from "./Icons";
 
 // §2 trust strip. Copy is the draft's; the licence number and the families
 // figure come from lib/site.ts so they always match the rest of the site.
-export function TrustStrip() {
-  const [facility, doctor, licensed, families] = TRUST.items;
+export function TrustStrip({ locale = "th" }: { locale?: Locale } = {}) {
+  const trust = locale === "en" ? TRUST_EN : TRUST;
+  const [facility, doctor, licensed, families] = trust.items;
   const reviewLinks = [
     { href: REVIEW_LINKS.google, label: TRUST.reviewLinks[0] },
     { href: REVIEW_LINKS.facebook, label: TRUST.reviewLinks[1] },
@@ -28,13 +31,19 @@ export function TrustStrip() {
     {
       Icon: ShieldIcon,
       title: facility[0],
-      detail: `ภายใต้${CLINIC_NAME} ใบอนุญาตเลขที่ ${FACILITY_REGISTRATION_NUMBER}`,
+      detail:
+        locale === "en"
+          ? TRUST_EN.licence(CLINIC_NAME, FACILITY_REGISTRATION_NUMBER)
+          : `ภายใต้${CLINIC_NAME} ใบอนุญาตเลขที่ ${FACILITY_REGISTRATION_NUMBER}`,
     },
     { Icon: StethoscopeIcon, title: doctor[0] },
     { Icon: AwardIcon, title: licensed[0] },
     {
       Icon: HeartIcon,
-      title: `ดูแลครอบครัวมาแล้วกว่า ${FAMILIES_SERVED} ครอบครัวในช่วง ${YEARS_OF_OPERATION} ปี`,
+      title:
+        locale === "en"
+          ? TRUST_EN.families(FAMILIES_SERVED, YEARS_OF_OPERATION)
+          : `ดูแลครอบครัวมาแล้วกว่า ${FAMILIES_SERVED} ครอบครัวในช่วง ${YEARS_OF_OPERATION} ปี`,
       detail: reviewLinks.length ? (
         <span className="trust-links">
           {reviewLinks.map((l) => (
@@ -47,15 +56,15 @@ export function TrustStrip() {
     },
   ];
   // Guard against the draft and lib/site drifting apart (checked at build).
-  if (items[3].title !== families[0]) {
+  if (locale === "th" && items[3].title !== families[0]) {
     throw new Error(`TrustStrip families line differs from the draft: ${items[3].title}`);
   }
-  if (items[0].detail !== facility[1]) {
+  if (locale === "th" && items[0].detail !== facility[1]) {
     throw new Error(`TrustStrip licence line differs from the draft: ${String(items[0].detail)}`);
   }
 
   return (
-    <section className="trust-strip" aria-label="ข้อมูลความน่าเชื่อมั่น">
+    <section className="trust-strip" aria-label={locale === "en" ? TRUST_EN.aria : "ข้อมูลความน่าเชื่อมั่น"}>
       <div className="wrap">
         <ul className="trust-grid">
           {items.map(({ Icon, title, detail }) => (

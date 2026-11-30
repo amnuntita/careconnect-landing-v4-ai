@@ -11,6 +11,8 @@ import { ProcessDiagram } from "@/components/ProcessDiagram";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { fillTokens, type Block, type ContentPage } from "@/lib/content-blocks";
+import { EN_CTA } from "@/lib/i18n/en/ui";
+import type { Locale } from "@/lib/i18n/paths";
 import { LINE_URL } from "@/lib/site";
 
 // Renders the draft-generated content pages (lib/content-blocks.ts).
@@ -20,18 +22,29 @@ export const CTA_LABELS = {
   line: "สอบถามผ่าน LINE",
 } as const;
 
-export function CtaRow({ items }: { items: ("form" | "line")[] }) {
+function ctaLabels(locale: Locale) {
+  return locale === "en" ? EN_CTA : CTA_LABELS;
+}
+
+export function CtaRow({
+  items,
+  locale = "th",
+}: {
+  items: ("form" | "line")[];
+  locale?: Locale;
+}) {
+  const labels = ctaLabels(locale);
   return (
     <div className="hero-cta-row longform-cta" data-sticky-hide>
       {items.map((kind) =>
         kind === "line" ? (
           // Ghost style: white on LINE green (#06C755) is only 2.26:1.
           <a key={kind} className="btn ghost" href={LINE_URL}>
-            <LineIcon /> {CTA_LABELS.line}
+            <LineIcon /> {labels.line}
           </a>
         ) : (
           <a key={kind} className="btn" href="#form">
-            {CTA_LABELS.form} <ArrowIcon />
+            {labels.form} <ArrowIcon />
           </a>
         ),
       )}
@@ -49,12 +62,14 @@ function ProseBlock({
   published,
   custom,
   index,
+  locale,
 }: {
   block: Block;
   // Published blog posts among this page's blogLink slugs: slug → title.
   published: Map<string, string>;
   custom?: CustomRender;
   index: number;
+  locale: Locale;
 }) {
   const own = custom?.(block, index);
   if (own !== undefined) return <>{own}</>;
@@ -108,7 +123,7 @@ function ProseBlock({
         </dl>
       );
     case "cta":
-      return <CtaRow items={block.items} />;
+      return <CtaRow items={block.items} locale={locale} />;
     case "faq":
       return (
         <section aria-labelledby={`${block.id}-heading`}>
@@ -137,22 +152,32 @@ function ProseBlock({
   }
 }
 
-function FullWidthBlock({ block, custom, index }: { block: Block; custom?: CustomRender; index: number }) {
+function FullWidthBlock({
+  block,
+  custom,
+  index,
+  locale,
+}: {
+  block: Block;
+  custom?: CustomRender;
+  index: number;
+  locale: Locale;
+}) {
   const own = custom?.(block, index);
   if (own !== undefined) return <>{own}</>;
   switch (block.t) {
     case "team":
-      return <Team showHeading={false} />;
+      return <Team showHeading={false} locale={locale} />;
     case "form":
-      return <LeadForm />;
+      return <LeadForm locale={locale} />;
     case "process":
-      return <ProcessDiagram heading={fillTokens(block.heading)} />;
+      return <ProcessDiagram heading={fillTokens(block.heading)} locale={locale} />;
     case "closing":
       return (
         <section className="content-closing">
           <div className="wrap post-wrap">
             <h2 className="h2">{fillTokens(block.heading)}</h2>
-            <CtaRow items={block.cta} />
+            <CtaRow items={block.cta} locale={locale} />
           </div>
         </section>
       );
@@ -168,11 +193,13 @@ export function ContentPageView({
   published = new Map(),
   custom,
   jsonLd,
+  locale = "th",
 }: {
   page: ContentPage;
   published?: Map<string, string>;
   custom?: CustomRender;
   jsonLd?: ReactNode;
+  locale?: Locale;
 }) {
   // Split into prose chunks around the full-width sections.
   const chunks: (Block[] | Block)[] = [[]];
@@ -182,16 +209,29 @@ export function ContentPageView({
   });
   const indexOf = new Map(page.blocks.map((b, i) => [b, i]));
   const hasForm = page.blocks.some((b) => b.t === "form");
+  const labels = ctaLabels(locale);
+  const home =
+    locale === "en"
+      ? { label: "Home", href: "/en" }
+      : { label: "กลับหน้าแรก", href: "/" };
 
   return (
     <>
       {jsonLd}
-      <Navbar />
+      <Navbar locale={locale} />
       <main className="longform-page content-page">
         <article>
           {chunks.map((chunk, i) => {
             if (!Array.isArray(chunk)) {
-              return <FullWidthBlock key={i} block={chunk} custom={custom} index={indexOf.get(chunk)!} />;
+              return (
+                <FullWidthBlock
+                  key={i}
+                  block={chunk}
+                  custom={custom}
+                  index={indexOf.get(chunk)!}
+                  locale={locale}
+                />
+              );
             }
             if (i !== 0 && !chunk.length) return null;
             return (
@@ -199,11 +239,7 @@ export function ContentPageView({
                 {i === 0 ? (
                   <>
                     <Breadcrumb
-                      items={[
-                        { label: "กลับหน้าแรก", href: "/" },
-                        ...page.parents,
-                        { label: fillTokens(page.h1) },
-                      ]}
+                      items={[home, ...page.parents, { label: fillTokens(page.h1) }]}
                     />
                     <h1 className="h1">{fillTokens(page.h1)}</h1>
                   </>
@@ -215,6 +251,7 @@ export function ContentPageView({
                     published={published}
                     custom={custom}
                     index={indexOf.get(block)!}
+                    locale={locale}
                   />
                 ))}
               </div>
@@ -222,9 +259,9 @@ export function ContentPageView({
           })}
         </article>
       </main>
-      <Footer />
+      <Footer locale={locale} />
       {hasForm ? (
-        <StickyCTABar primaryLabel={CTA_LABELS.form} lineLabel={CTA_LABELS.line} lineHref={LINE_URL} />
+        <StickyCTABar primaryLabel={labels.form} lineLabel={labels.line} lineHref={LINE_URL} />
       ) : null}
     </>
   );
@@ -235,7 +272,7 @@ export function ProseBlocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
       {blocks.map((block, i) => (
-        <ProseBlock key={i} block={block} published={new Map()} index={i} />
+        <ProseBlock key={i} block={block} published={new Map()} index={i} locale="th" />
       ))}
     </>
   );

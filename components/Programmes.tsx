@@ -1,6 +1,8 @@
 import type { ComponentType, SVGProps } from "react";
 
 import { PROGRAMMES_SECTION } from "@/lib/homepage-content";
+import { PROGRAMMES_EN, PROGRAMMES_SECTION_EN } from "@/lib/i18n/en/home";
+import type { Locale } from "@/lib/i18n/paths";
 import { PROGRAMMES, type ProgrammeIcon } from "@/lib/programmes";
 
 import { ArrowIcon, BedIcon, BrainIcon, HandIcon, SitStandIcon, WalkerIcon } from "./Icons";
@@ -15,8 +17,9 @@ const ICONS: Record<ProgrammeIcon, ComponentType<SVGProps<SVGSVGElement>>> = {
 
 // §5 goal-based programmes. No price on the cards (it's once, in §6), and no
 // per-programme Offer: all share the single package in lib/packages.ts.
-export function Programmes() {
-  const s = PROGRAMMES_SECTION;
+export function Programmes({ locale = "th" }: { locale?: Locale } = {}) {
+  const s = locale === "en" ? PROGRAMMES_SECTION_EN : PROGRAMMES_SECTION;
+  const programmes = locale === "en" ? PROGRAMMES_EN : PROGRAMMES;
   return (
     <section id="programmes">
       <div className="wrap">
@@ -30,7 +33,7 @@ export function Programmes() {
         </div>
 
         <ul className="programme-grid">
-          {PROGRAMMES.map((p) => {
+          {programmes.map((p) => {
             const Icon = ICONS[p.icon];
             return (
               <li className="programme-card" key={p.name}>

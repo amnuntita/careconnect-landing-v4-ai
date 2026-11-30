@@ -17,6 +17,7 @@ import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { TrustStrip } from "@/components/TrustStrip";
 import { fillPrices, HERO, HOME_FAQS, HOME_META } from "@/lib/homepage-content";
+import { pageAlternates } from "@/lib/i18n/paths";
 import { LINE_URL, SITE_NAME } from "@/lib/site";
 
 // Meta title from the BOFU homepage draft (v4); description from batch-2 §B.
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   // `absolute` skips the layout's "%s | CareConnect" template (brand is already in the title).
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/" },
+  alternates: pageAlternates("/", "th"),
   // Metadata merges shallowly, so openGraph/twitter must be complete here.
   openGraph: {
     type: "website",

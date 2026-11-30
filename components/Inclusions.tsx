@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 
 import { fillPrices, INCLUSIONS } from "@/lib/homepage-content";
+import { INCLUSIONS_EN } from "@/lib/i18n/en/home";
+import type { Locale } from "@/lib/i18n/paths";
 
 import {
   ActivityIcon,
@@ -23,10 +25,11 @@ const GROUP_ICONS: ComponentType<SVGProps<SVGSVGElement>>[] = [
 
 // The five "what's included" groups. Shared by homepage §6 and /pricing, so
 // the copy exists once (INCLUSIONS in lib/homepage-content.ts).
-export function InclusionGroups() {
+export function InclusionGroups({ locale = "th" }: { locale?: Locale } = {}) {
+  const groups = locale === "en" ? INCLUSIONS_EN.groups : INCLUSIONS.groups;
   return (
     <ul className="inclusion-grid">
-      {INCLUSIONS.groups.map((g, i) => {
+      {groups.map((g, i) => {
         const Icon = GROUP_ICONS[i];
         return (
           <li className="inclusion-card" key={g.title}>
@@ -49,8 +52,8 @@ export function InclusionGroups() {
 // §6. The inclusion cards are the prominent element; the price is a normal
 // sentence read from lib/packages.ts (via fillPrices), not a headline number,
 // and there is no per-session price.
-export function Inclusions() {
-  const s = INCLUSIONS;
+export function Inclusions({ locale = "th" }: { locale?: Locale } = {}) {
+  const s = locale === "en" ? INCLUSIONS_EN : INCLUSIONS;
   return (
     <section id="pricing" className="cream">
       <div className="wrap">
@@ -63,7 +66,7 @@ export function Inclusions() {
           </div>
         </div>
 
-        <InclusionGroups />
+        <InclusionGroups locale={locale} />
 
         <p className="inclusion-callout">{s.callout}</p>
 

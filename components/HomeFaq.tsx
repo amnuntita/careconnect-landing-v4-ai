@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { FAQ_SECTION, fillPrices, HOME_FAQS } from "@/lib/homepage-content";
+import { FAQ_SECTION_EN, HOME_FAQS_EN } from "@/lib/i18n/en/home";
+import type { Locale } from "@/lib/i18n/paths";
 
 // Render an answer paragraph, linking `link.text` where it occurs.
 function answer(text: string, link?: { text: string; href: string }) {
@@ -17,15 +19,17 @@ function answer(text: string, link?: { text: string; href: string }) {
 
 // §9 FAQ. Native <details>: collapsed, but every answer is in the server
 // HTML. The FAQPage JSON-LD (SiteJsonLd) is built from the same HOME_FAQS.
-export function HomeFaq() {
+export function HomeFaq({ locale = "th" }: { locale?: Locale } = {}) {
+  const heading = locale === "en" ? FAQ_SECTION_EN.heading : FAQ_SECTION.heading;
+  const faqs = locale === "en" ? HOME_FAQS_EN : HOME_FAQS;
   return (
     <section id="faq">
       <div className="wrap post-wrap">
         <h2 className="h2" style={{ marginBottom: 20 }}>
-          {FAQ_SECTION.heading}
+          {heading}
         </h2>
         <div className="faq-list">
-          {HOME_FAQS.map((faq) => (
+          {faqs.map((faq) => (
             <details key={faq.q} className="faq-item">
               <summary>
                 <h3>{faq.q}</h3>

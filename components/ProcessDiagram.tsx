@@ -1,4 +1,6 @@
 import { fillPrices, PROCESS } from "@/lib/homepage-content";
+import { PROCESS_EN, PROCESS_STEPS_EN } from "@/lib/i18n/en/home";
+import type { Locale } from "@/lib/i18n/paths";
 import { PROCESS_STEPS, type ProcessStep } from "@/lib/process-steps";
 
 import {
@@ -21,13 +23,22 @@ const LEGEND = [
   { key: "therapist", label: "นักกิจกรรมบำบัด", Icon: HandIcon },
 ] as const;
 
+const LEGEND_EN = [
+  { key: "doctor" as const, label: "Physician", Icon: StethoscopeIcon },
+  { key: "therapist" as const, label: "Physiotherapist", Icon: WalkerIcon },
+  { key: "therapist" as const, label: "Occupational therapist", Icon: HandIcon },
+];
+
 function RoleIcons({ step }: { step: ProcessStep }) {
   if (step.role === "doctor") return <StethoscopeIcon />;
   // "นักกายภาพ/นักกิจกรรมบำบัด" shows both therapist icons.
   return (
     <>
       <WalkerIcon />
-      {step.roleLabel.includes("นักกิจกรรมบำบัด") ? <HandIcon /> : null}
+      {step.roleLabel.includes("นักกิจกรรมบำบัด") ||
+      step.roleLabel.toLowerCase().includes("occupational") ? (
+        <HandIcon />
+      ) : null}
     </>
   );
 }
@@ -35,20 +46,25 @@ function RoleIcons({ step }: { step: ProcessStep }) {
 // `heading` overrides the homepage §4 heading (service pages use their own H2).
 export function ProcessDiagram({
   id = "process",
-  heading = PROCESS.heading,
+  heading,
+  locale = "th",
 }: {
   id?: string;
   heading?: string;
+  locale?: Locale;
 }) {
+  const copy = locale === "en" ? PROCESS_EN : PROCESS;
+  const steps = locale === "en" ? PROCESS_STEPS_EN : PROCESS_STEPS;
+  const legend = locale === "en" ? LEGEND_EN : LEGEND;
   return (
     <section id={id} className="process-section">
       <div className="wrap">
         <div className="section-head">
-          <h2 className="h2">{heading}</h2>
+          <h2 className="h2">{heading ?? copy.heading}</h2>
         </div>
 
-        <ul className="process-legend" aria-label="สีตามผู้ให้บริการ">
-          {LEGEND.map(({ key, label, Icon }) => (
+        <ul className="process-legend" aria-label={locale === "en" ? PROCESS_EN.legendAria : "สีตามผู้ให้บริการ"}>
+          {legend.map(({ key, label, Icon }) => (
             <li key={label} className={`legend-item role-${key}`}>
               <span className="legend-swatch" aria-hidden="true">
                 <Icon />
@@ -59,9 +75,9 @@ export function ProcessDiagram({
         </ul>
 
         <div className="process-grid">
-          <p className="process-bracket">{fillPrices(PROCESS.bracket)}</p>
+          <p className="process-bracket">{fillPrices(copy.bracket)}</p>
           <ol className="process-steps">
-            {PROCESS_STEPS.map((step, i) => (
+            {steps.map((step, i) => (
               <li
                 key={step.label}
                 className={`process-step role-${step.role}${i < 2 ? " in-bracket" : ""}`}
@@ -87,13 +103,13 @@ export function ProcessDiagram({
                 {step.loop ? (
                   <span className="step-loop">
                     <RefreshIcon />
-                    แพทย์ปรับแผนได้
+                    {locale === "en" ? PROCESS_EN.loop : "แพทย์ปรับแผนได้"}
                   </span>
                 ) : null}
               </li>
             ))}
           </ol>
-          <p className="process-decision">{PROCESS.decision}</p>
+          <p className="process-decision">{copy.decision}</p>
         </div>
       </div>
     </section>

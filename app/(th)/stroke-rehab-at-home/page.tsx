@@ -10,6 +10,7 @@ import { Navbar } from "@/components/Navbar";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { ABOUT_PAGE } from "@/lib/about-page";
+import { pageAlternates } from "@/lib/i18n/paths";
 import { DEFAULT_OG_IMAGE } from "@/lib/page-schema";
 import { DR_JIRAPORN, DR_SUVINAI, physicianJsonLd } from "@/lib/physicians";
 import {
@@ -40,7 +41,7 @@ const LAST_REVIEWED: string | null = null;
 export const metadata: Metadata = {
   title: { absolute: STROKE_META.title },
   description: STROKE_META.description,
-  alternates: { canonical: PATH },
+  alternates: pageAlternates(PATH, "th"),
   openGraph: {
     type: "article",
     url: PATH,
