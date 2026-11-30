@@ -95,6 +95,9 @@ export const PROCESS_EN = {
   heading: "How the service works",
   subtitle:
     "A physician plans, a physiotherapist trains at home, and they review the result together through the programme.",
+  // Swallowing step 2 is an occupational therapist, so this page must not say physiotherapist.
+  swallowingSubtitle:
+    "A physician plans, a therapist trains at home, and they review the result together through the programme.",
   bracket: "Assessment and first session {DEPOSIT} THB",
   decision: "The family decides here whether to continue",
   legendAria: "Colour by profession",
@@ -356,7 +359,8 @@ export const INCLUSIONS_HOME_EN = {
     },
   ],
   priceTotal: { label: "Full programme, 10 sessions", amount: "{PRICE}" },
-  priceIncludes: "Travel and equipment are included. There is no other charge.",
+  priceIncludes:
+    "No other charges apply, apart from the short-notice fee explained on our pricing page.",
   pricingLink: {
     text: "See the fees",
     rest: ", payment and refunds",

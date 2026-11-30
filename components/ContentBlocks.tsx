@@ -11,6 +11,7 @@ import { ProcessDiagram } from "@/components/ProcessDiagram";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { fillTokens, type Block, type ContentPage } from "@/lib/content-blocks";
+import { PROCESS_EN } from "@/lib/i18n/en/home";
 import { EN_CTA } from "@/lib/i18n/en/ui";
 import type { Locale } from "@/lib/i18n/paths";
 import { LINE_URL } from "@/lib/site";
@@ -177,6 +178,11 @@ function FullWidthBlock({
         <ProcessDiagram
           heading={fillTokens(block.heading)}
           locale={locale}
+          subtitle={
+            locale === "en" && pagePath.endsWith("/swallowing-therapy-at-home")
+              ? PROCESS_EN.swallowingSubtitle
+              : undefined
+          }
           secondStepRole={
             locale === "en" && pagePath.endsWith("/swallowing-therapy-at-home")
               ? "Occupational therapist"

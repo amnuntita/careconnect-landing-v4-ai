@@ -266,7 +266,7 @@ export const STROKE_BLOCKS_EN: StrokeBlock[] = [
   },
   {
     t: "p",
-    text: "Talking with a rehabilitation medicine physician before treatment helps rehabilitation stay organised, with results that can actually be measured, and with training across every area the person's medical needs call for. At CareConnect, every person is assessed, and a plan is made for them, by a rehabilitation medicine physician, before physiotherapy and occupational therapy, so the person can train in both to the full extent of their own capacity.",
+    text: "Talking with a rehabilitation medicine physician before treatment helps rehabilitation stay organised. Progress is actually measured, across all the areas we assess, as far as each person's own capacity allows. At CareConnect, every person is assessed, and a plan is made for them, by a rehabilitation medicine physician, before physiotherapy and occupational therapy, so the person can train in both.",
   },
   { t: "h3", text: "Do acupuncture or massage help after a stroke?" },
   { t: "h4", text: "Acupuncture" },

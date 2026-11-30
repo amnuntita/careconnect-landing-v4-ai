@@ -2,6 +2,40 @@
 
 Not ready to merge. Reviewer: นพ.สุวินัย จิระบุญศรี (Dr. Suvinai Jiraboonsri). Am approves and deploys.
 
+## Sign-off list
+
+Nothing here is ready to publish until the person named below has signed.
+
+### (A) Dr. Suvinai only
+
+English pages whose Thai source is not in the lawyer-approved set: home, about, service area, and Nonthaburi.
+
+- Home fee line. English now says: "No other charges apply, apart from the short-notice fee explained on our pricing page." The live Thai still says there is no other charge (`ไม่มีค่าใช้จ่ายอื่นเพิ่มเติม`). That Thai line has the same problem: it does not mention the 500 THB short-notice travel charge.
+
+### (B) Dr. Suvinai and the lawyer
+
+Stroke, the five condition pages, and pricing. The Thai on these pages is the lawyer-approved source. The English still needs both signatures.
+
+- Stroke, the วัดผลได้จริง / ครบทุกด้าน sentence. English now says: "Progress is actually measured, across all the areas we assess, as far as each person's own capacity allows." This wording needs both signatures. "Every area" was dropped because it read as a claim that training covers every condition.
+
+- Swallowing, the whole steps block. The subtitle now says "a therapist trains at home", and step 2 says an occupational therapist comes to the home. The live Thai graphic is different: its subtitle and step-2 chip still say a physiotherapist (นักกายภาพ). Sign off the whole English block, including that difference.
+
+### (C) Price facts awaiting confirmation
+
+These are already on the live Thai site and are still unconfirmed in the handover. They stay in the English as a faithful translation until someone confirms them.
+
+- A medical certificate can be issued, at no extra charge.
+- Another 10 sessions are the same fee, 15,900 THB.
+- The swallowing course uses the same price as the other programmes.
+
+### English-only additions, for approval
+
+These words are not in the matching Thai sentence. Each one needs a yes before the English ships.
+
+- Bangkok in the home H1. The live Thai H1 does not name Bangkok. The home title and meta description also target Bangkok.
+- Sukhumvit, in the service-area title, the meta description, and the Bangkok bullet ("neighbourhoods along Sukhumvit"). The live Thai hub says all 50 Bangkok districts and does not name Sukhumvit.
+- Chiang Mai, in the service-area title and meta description. Chiang Mai is one of the 22 provinces on the page. The live Thai hub title does not name it.
+
 ## Where the live Thai text comes from
 
 The live site at https://www.careconnectth.org/ is this repository, deployed from branch `landing-page-refresh` at commit `a1411fe` (Desktop layout fixes). It is not Sanity. Sanity project `6dsm17yx`, dataset `production`, contains only `post` and `sanity.imageAsset` documents. There is no homepage or page document overriding the code.
@@ -295,7 +329,9 @@ Can be split into 3 payments of 4,800 THB
 14,400 THB 
 Full programme, 10 sessions 
 15,900 THB 
-Travel and equipment are included. There is no other charge. 
+No other charges apply, apart from the short-notice fee explained on our pricing page.
+
+**Sign-off (A), Dr. Suvinai.** The live Thai line still says there is no other charge. It has the same gap: it does not mention the 500 THB short-notice travel charge. 
 See the fees , payment and refunds. 
 People we see 
 People after a stroke 
@@ -766,7 +802,9 @@ Helping set rehabilitation goals
 Planning treatment with the team 
 Assessing complications such as stiffness or pain 
 Judging when the plan should change, or when to refer on 
-Talking with a rehabilitation medicine physician before treatment helps rehabilitation stay organised, with results that can actually be measured, and with training across every area the person's medical needs call for. At CareConnect, every person is assessed, and a plan is made for them, by a rehabilitation medicine physician, before physiotherapy and occupational therapy, so the person can train in both to the full extent of their own capacity. 
+Talking with a rehabilitation medicine physician before treatment helps rehabilitation stay organised. Progress is actually measured, across all the areas we assess, as far as each person's own capacity allows. At CareConnect, every person is assessed, and a plan is made for them, by a rehabilitation medicine physician, before physiotherapy and occupational therapy, so the person can train in both.
+
+**Sign-off (B), Dr. Suvinai and the lawyer.** This replaces "every area", which read as a claim that training covers every condition. The Thai source is การปรึกษาแพทย์เวชศาสตร์ฟื้นฟูก่อนการรักษาจะช่วยให้การฟื้นฟูทำได้อย่างเป็นระบบ วัดผลได้จริง และสามารถฝึกได้ครบทุกด้านตามความต้องการทางการแพทย์ของผู้ป่วย. 
 Do acupuncture or massage help after a stroke? Acupuncture 
 There is research on acupuncture as an added treatment after stroke. It should not replace rehabilitation that practises the abilities and activities the person wants to return to. 
 If acupuncture is used, it should be treated as an addition, and it should not reduce the rehabilitation training that is needed. Massage 
@@ -1571,8 +1609,11 @@ Swallowing problems vary a great deal. Some people need further tests at hospita
 When to go to hospital immediately 
 Choking with difficulty breathing, a cough that will not stop, or blue lips: call 1669 
 Fever, breathlessness, or phlegm that has changed colour: see a physician promptly 
-Steps and fees 
-A physician plans, a physiotherapist trains at home, and they review the result together through the programme. 
+Steps and fees
+
+**Sign-off (B), Dr. Suvinai and the lawyer. The whole block below.** The subtitle says "a therapist trains at home" so it does not clash with the occupational-therapist label on step 2. The live Thai graphic differs: its subtitle and the step-2 chip still say a physiotherapist (นักกายภาพ).
+
+A physician plans, a therapist trains at home, and they review the result together through the programme. 
 Video call with a physician 
 An occupational therapist comes to the home 
 1 2 3 4 5 
@@ -1825,7 +1866,7 @@ Where we visit for home physiotherapy
 Whether the person is in Bangkok or another province, CareConnect can send a physiotherapist and an occupational therapist to the home in 22 provinces. The rehabilitation medicine physician assesses and plans by telemedicine in every area. 
 A therapist's availability differs by area and by period. Before a visit is booked, the team checks the subdistrict or district, so we only confirm a visit when a therapist can actually come. 
 Bangkok and Nonthaburi 
-In Bangkok we visit all 50 districts, including neighbourhoods along Sukhumvit. Home physiotherapy in Bangkok 
+In Bangkok we visit all 50 districts, including neighbourhoods along Sukhumvit. Home physiotherapy in Bangkok (links to /en/service-area#bangkok-districts, the district list on this page. /en/service-area/bangkok does not exist.) 
 Nonthaburi, where our office is. Home physiotherapy in Nonthaburi 
 Pathum Thani 
 Therapists visit several districts, including Mueang Pathum Thani, Lam Luk Ka, Thanyaburi and Khlong Luang. If you are in another district, message the team on LINE. 

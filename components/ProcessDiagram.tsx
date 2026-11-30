@@ -135,17 +135,19 @@ function StepArt({ art }: { art: Art }) {
 export function ProcessDiagram({
   id = "process",
   heading,
+  subtitle,
   locale = "th",
   secondStepRole,
 }: {
   id?: string;
   heading?: string;
+  subtitle?: string;
   locale?: Locale;
   secondStepRole?: string;
 }) {
   const en = locale === "en";
   const title = heading ?? (en ? PROCESS_EN.heading : PROCESS.heading);
-  const subtitle = en ? PROCESS_EN.subtitle : PROCESS.subtitle;
+  const line = subtitle ?? (en ? PROCESS_EN.subtitle : PROCESS.subtitle);
   const summaries = en
     ? PROCESS_STEPS_EN.map((step) => ({ title: step.title, subtitle: step.description }))
     : PROCESS_STEP_SUMMARIES;
@@ -175,7 +177,7 @@ export function ProcessDiagram({
       <div className="wrap">
         <header className="process-head">
           <h2 className="h2">{title}</h2>
-          <p className="process-sub">{subtitle}</p>
+          <p className="process-sub">{line}</p>
         </header>
 
         <div className="process-viewport" ref={emblaRef}>

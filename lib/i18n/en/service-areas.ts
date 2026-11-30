@@ -30,7 +30,7 @@ export const SERVICE_AREA_PAGE_EN: ContentPage = {
       items: [
         [
           "In Bangkok we visit all 50 districts, including neighbourhoods along Sukhumvit. ",
-          { text: "Home physiotherapy in Bangkok", href: "/en/service-area/bangkok" },
+          { text: "Home physiotherapy in Bangkok", href: "/en/service-area#bangkok-districts" },
         ],
         [
           "Nonthaburi, where our office is. ",
@@ -70,7 +70,7 @@ export const SERVICE_AREA_PAGE_EN: ContentPage = {
         "Chiang Mai is one of these provinces. There may be fewer therapist slots than in Bangkok and the nearby provinces. The team always tells you the earliest start date before the booking is confirmed, so the family can plan.",
       ],
     },
-    { t: "h2", text: "Districts we visit in Bangkok" },
+    { t: "h2", text: "Districts we visit in Bangkok", id: "bangkok-districts" },
     { t: "districts" },
     { t: "h2", text: "Choosing a time that works with travel in Bangkok" },
     {
