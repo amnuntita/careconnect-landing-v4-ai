@@ -72,7 +72,7 @@ export default function RootLayout({
       lang="th"
       className={`${ibmPlexSansThai.variable} ${sarabun.variable}`}
     >
-      <GoogleTagManager gtmId="GTM-PK9DP4KB" />
+      <GoogleTagManager gtmId="GTM-T99F9GMH" />
       <body>{children}</body>
     </html>
   );
