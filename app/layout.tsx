@@ -51,11 +51,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+  // No robots here. 404 responses render inside this layout, and a root
+  // `index, follow` was emitted next to the 404 `noindex`. Indexable pages
+  // set INDEXABLE_ROBOTS themselves; app/not-found.tsx is noindex only.
 };
 
 export const viewport: Viewport = {
@@ -74,7 +72,7 @@ export default function RootLayout({
       lang="th"
       className={`${ibmPlexSansThai.variable} ${sarabun.variable}`}
     >
-      <GoogleTagManager gtmId="GTM-PK9DP4KB" />
+      <GoogleTagManager gtmId="GTM-T99F9GMH" />
       <body>{children}</body>
     </html>
   );
