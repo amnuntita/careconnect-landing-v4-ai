@@ -1,13 +1,36 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { WIX_REDIRECTS } from "@/lib/redirects";
+import { SITE_URL } from "@/lib/site";
 
 // 308 = permanent. Search engines treat it the same as 301 (ranking signals
 // pass to the target); unlike 301 it also preserves the request method.
 const PERMANENT = 308;
 
+const STROKE_HOST = "stroke.careconnectth.org";
+
+// Exact paths on the old stroke subdomain. Checked before the www rules.
+// Any other stroke. path (except /post/*, still pending a target) goes to the
+// stroke service page, not the homepage. /blog stays the blog index.
+const STROKE_EXACT: Record<string, string> = {
+  "/": "/stroke-rehab-at-home",
+  "/blog": "/blog",
+  "/coming-soon-03": "/stroke-rehab-at-home",
+  "/เสียงจากผู้ใช้จริง": "/blog/stroke-case-review-1",
+  "/บริการ": "/stroke-rehab-at-home",
+};
+
 function stripTrailingSlash(path: string): string {
   return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+}
+
+function hostnames(req: NextRequest): string[] {
+  return [req.headers.get("x-forwarded-host"), req.headers.get("host"), req.nextUrl.host].flatMap(
+    (value) => {
+      if (!value) return [];
+      return value.split(",").map((part) => part.trim().replace(/:\d+$/, "").toLowerCase());
+    },
+  );
 }
 
 export function proxy(req: NextRequest) {
@@ -20,6 +43,18 @@ export function proxy(req: NextRequest) {
     decoded = decodeURIComponent(pathname);
   } catch {
     // keep the raw pathname
+  }
+
+  // Stroke subdomain: one hop onto the canonical www URL. A relative redirect
+  // would stay on stroke. and loop. /post/* keeps today's destination (/blog)
+  // until those two targets are chosen.
+  if (hostnames(req).includes(STROKE_HOST)) {
+    const target = STROKE_EXACT[pathname] ?? STROKE_EXACT[decoded];
+    if (target) return NextResponse.redirect(new URL(target, SITE_URL), PERMANENT);
+    if (pathname.startsWith("/post/") || decoded.startsWith("/post/")) {
+      return NextResponse.redirect(new URL("/blog", SITE_URL), PERMANENT);
+    }
+    return NextResponse.redirect(new URL("/stroke-rehab-at-home", SITE_URL), PERMANENT);
   }
 
   // 1. Exact old -> new mappings (check raw + decoded)

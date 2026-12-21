@@ -17,20 +17,29 @@ import {
 } from "@/lib/service-pages";
 import { SITE_URL } from "@/lib/site";
 
+// Last meaningful content edit. Not `new Date()`: a build-time stamp made
+// every static URL share one lastmod. Pages whose visible content changes on
+// this branch (S9, 29 Nov 2026) use that date. The others are the git dates
+// of each page's content file.
+const BRANCH_CONTENT_DATE = "2026-11-29T00:00:00.000Z";
+
 // Draft-generated pages. Publish gate: a page that still has an unresolved
 // placeholder is noindex (lib/page-schema.ts) and must not be listed here.
-const CONTENT_PAGES: { page: ContentPage; priority: number }[] = [
-  { page: PRICING_PAGE, priority: 0.9 },
-  { page: BEDBOUND_PAGE, priority: 0.8 },
-  { page: POST_SURGERY_PAGE, priority: 0.8 },
-  { page: PARKINSONS_PAGE, priority: 0.8 },
-  { page: COGNITIVE_PAGE, priority: 0.8 },
-  { page: SWALLOWING_PAGE, priority: 0.8 },
-  { page: SERVICE_AREA_PAGE, priority: 0.7 },
-  { page: BANGKOK_PAGE, priority: 0.7 },
-  { page: NONTHABURI_PAGE, priority: 0.7 },
-  { page: ABOUT_PAGE, priority: 0.6 },
+const CONTENT_PAGES: { page: ContentPage; priority: number; lastModified: string }[] = [
+  { page: PRICING_PAGE, priority: 0.9, lastModified: "2026-10-03T13:54:16.000Z" },
+  { page: BEDBOUND_PAGE, priority: 0.8, lastModified: BRANCH_CONTENT_DATE },
+  { page: POST_SURGERY_PAGE, priority: 0.8, lastModified: BRANCH_CONTENT_DATE },
+  { page: PARKINSONS_PAGE, priority: 0.8, lastModified: BRANCH_CONTENT_DATE },
+  { page: COGNITIVE_PAGE, priority: 0.8, lastModified: BRANCH_CONTENT_DATE },
+  { page: SWALLOWING_PAGE, priority: 0.8, lastModified: BRANCH_CONTENT_DATE },
+  { page: SERVICE_AREA_PAGE, priority: 0.7, lastModified: "2026-10-03T13:54:16.000Z" },
+  { page: BANGKOK_PAGE, priority: 0.7, lastModified: BRANCH_CONTENT_DATE },
+  { page: NONTHABURI_PAGE, priority: 0.7, lastModified: BRANCH_CONTENT_DATE },
+  { page: ABOUT_PAGE, priority: 0.6, lastModified: "2026-10-03T13:41:59.000Z" },
 ];
+
+// Used only when Sanity returns no posts. The blog index file's own git date.
+const BLOG_INDEX_FALLBACK_LASTMOD = "2026-10-03T13:56:43.000Z";
 import { client } from "@/sanity/lib/client";
 import { POST_SLUGS_QUERY } from "@/sanity/lib/queries";
 import type { PostSlug } from "@/sanity/lib/types";
@@ -45,16 +54,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post._updatedAt),
+    lastModified: post._updatedAt,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
+  const newestPost = posts.reduce(
+    (latest, post) => (post._updatedAt > latest ? post._updatedAt : latest),
+    "",
+  );
+
   const contentEntries: MetadataRoute.Sitemap = CONTENT_PAGES.filter(
     ({ page }) => !page.hasPlaceholder,
-  ).map(({ page, priority }) => ({
+  ).map(({ page, priority, lastModified }) => ({
     url: `${SITE_URL}${page.path}`,
-    lastModified: new Date(),
+    lastModified,
     changeFrequency: "monthly",
     priority,
   }));
@@ -62,19 +76,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: SITE_URL,
-      lastModified: new Date(),
+      lastModified: BRANCH_CONTENT_DATE,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${SITE_URL}/stroke-rehab-at-home`,
-      lastModified: new Date(),
+      lastModified: BRANCH_CONTENT_DATE,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${SITE_URL}/blog`,
-      lastModified: new Date(),
+      lastModified: newestPost || BLOG_INDEX_FALLBACK_LASTMOD,
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -82,13 +96,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Approved by legal (launch round).
     {
       url: `${SITE_URL}/privacy`,
-      lastModified: new Date(),
+      lastModified: "2026-10-05T14:21:41.000Z",
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${SITE_URL}/terms`,
-      lastModified: new Date(),
+      lastModified: "2026-10-05T14:22:28.000Z",
       changeFrequency: "yearly",
       priority: 0.3,
     },

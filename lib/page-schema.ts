@@ -12,6 +12,15 @@ import {
 
 // Metadata and JSON-LD for the draft-generated content pages.
 
+// Indexable pages set this themselves. It must not live on the root layout:
+// that layout also wraps 404 responses, and its robots tags were leaking
+// `index, follow` next to the 404 `noindex`.
+export const INDEXABLE_ROBOTS: Metadata["robots"] = {
+  index: true,
+  follow: true,
+  googleBot: { index: true, follow: true, "max-image-preview": "large" },
+};
+
 export const pageUrl = (page: ContentPage) => `${SITE_URL}${page.path}`;
 
 // The site-wide OG image (app/opengraph-image.jpg). A page that sets its own
@@ -46,7 +55,10 @@ export function contentPageMetadata(
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: { card: "summary_large_image", title, description, images: [DEFAULT_OG_IMAGE] },
-    ...(page.hasPlaceholder || forceNoindex ? { robots: { index: false, follow: true } } : {}),
+    robots:
+      page.hasPlaceholder || forceNoindex
+        ? { index: false, follow: true }
+        : INDEXABLE_ROBOTS,
   };
 }
 

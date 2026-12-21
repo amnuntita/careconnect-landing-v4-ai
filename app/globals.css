@@ -2804,6 +2804,35 @@ section:nth-of-type(even) .section-head .eyebrow {
 .content-closing a.btn.ghost {
   color: var(--ink);
 }
+
+/* S9: home-page deep links and the related-articles block. New classes only. */
+.home-deep-links {
+  padding: 8px 0 48px;
+}
+.home-deep-links h2,
+.related-articles h2 {
+  margin: 0 0 12px;
+}
+.home-deep-links h2 + ul,
+.home-deep-links ul + h2 {
+  margin-top: 28px;
+}
+.home-deep-links ul,
+.related-articles ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.home-deep-links li,
+.related-articles li {
+  margin: 0 0 8px;
+}
+.home-deep-links a,
+.related-articles a {
+  color: var(--primary-deep);
+}
+.related-articles {
+  padding: 8px 0 40px;
+}
 .content-inclusions {
   padding-top: 32px;
   padding-bottom: 32px;

@@ -11,14 +11,17 @@
 // backlinks should have an exact entry here.
 export const WIX_REDIRECTS: Record<string, string> = {
   "/home": "/",
-  "/coming-soon-03": "/",
-  // No id="reviews" on the homepage yet, so this points at "/" for now.
-  "/เสียงจากผู้ใช้จริง": "/",
+  "/coming-soon-03": "/stroke-rehab-at-home",
+  // Old reviews page. The live case-review post is the replacement.
+  "/เสียงจากผู้ใช้จริง": "/blog/stroke-case-review-1",
+  "/บริการ": "/stroke-rehab-at-home",
   "/service-page/psychiatry-consultation": "/",
   "/service-page/psychology-consultation": "/",
 
   // Renamed blog posts (same permanent 308 as the Wix entries).
   "/blog/golden-period": "/blog/stroke-after-discharge-guide",
+  // Briefly live after launch; the replacement article is stroke-case-review-1.
+  "/blog/stroke-case-review-0": "/blog/stroke-case-review-1",
 
   // Template (one line per old post):
   // "/post/<old-wix-slug>": "/blog/<new-sanity-slug>",
