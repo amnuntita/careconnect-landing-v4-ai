@@ -29,6 +29,7 @@ export async function Footer() {
                 alt="CareConnect"
                 width={2000}
                 height={2000}
+                sizes="96px"
                 className="brand-logo brand-logo--footer"
               />
             </Link>

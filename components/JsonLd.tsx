@@ -1,3 +1,8 @@
+import {
+  compiledByline,
+  faqsFromBody,
+  lastReviewedFromPost,
+} from "@/lib/blog-jsonld";
 import { toIctIso } from "@/lib/format";
 import { formatPrice, PACKAGES } from "@/lib/packages";
 import { DR_SUVINAI, physicianJsonLd } from "@/lib/physicians";
@@ -19,6 +24,7 @@ import {
   WEBSITE_ID,
 } from "@/lib/site";
 import type { Author } from "@/sanity/lib/types";
+import type { PortableTextBlock } from "next-sanity";
 
 // The 6 medical posts. how-to-choose-home-physiotherapy stays a plain WebPage.
 // A post with a Sanity reviewer uses the reviewer variant instead (below).
@@ -232,9 +238,12 @@ function reviewerNode(person: Author, pageUrl: string) {
 
 // Blog post structured data. Author and publisher are always the organization.
 // The 6 medical slugs are MedicalWebPage with no reviewer. The buyer's guide
-// is a plain WebPage. A post that has a Sanity reviewer (new articles) keeps
-// reviewedBy / lastReviewed on a MedicalWebPage. image and citation are
-// omitted until a post has a real cover and linked references.
+// is a plain WebPage. A post that has a Sanity reviewer, or a visible
+// "เรียบเรียงโดย" compiler line (new articles), keeps reviewedBy /
+// lastReviewed on a MedicalWebPage. FAQPage is emitted only when the body
+// has a คำถามที่พบบ่อย section. Old posts without that byline stay unchanged.
+// image and citation are omitted until a post has a real cover and linked
+// references.
 export function BlogPostingJsonLd({
   title,
   description,
@@ -244,6 +253,7 @@ export function BlogPostingJsonLd({
   imageUrl,
   reviewedBy,
   reviewedAt,
+  body,
 }: {
   title: string;
   description?: string;
@@ -253,12 +263,23 @@ export function BlogPostingJsonLd({
   imageUrl?: string;
   reviewedBy?: Author | null;
   reviewedAt?: string | null;
+  body?: PortableTextBlock[];
 }) {
   const url = `${SITE_URL}/blog/${slug}`;
   const pageId = `${url}#webpage`;
   const articleId = `${url}#article`;
-  const reviewer = reviewedBy ? reviewerNode(reviewedBy, url) : null;
+  const byline = compiledByline(body);
+  const bylineIsSuvinai = Boolean(byline?.includes(DR_SUVINAI.name));
+  const reviewer = reviewedBy
+    ? reviewerNode(reviewedBy, url)
+    : bylineIsSuvinai
+      ? physicianJsonLd(DR_SUVINAI)
+      : null;
+  const lastReviewed = reviewer
+    ? lastReviewedFromPost({ reviewedAt, body })
+    : null;
   const medical = Boolean(reviewer) || MEDICAL_BLOG_SLUGS.has(slug);
+  const faqs = faqsFromBody(body);
 
   const article = {
     "@type": "BlogPosting",
@@ -289,8 +310,21 @@ export function BlogPostingJsonLd({
       ? { primaryImageOfPage: { "@type": "ImageObject", url: imageUrl } }
       : {}),
     ...(reviewer ? { reviewedBy: { "@id": reviewer["@id"] } } : {}),
-    ...(reviewer && reviewedAt ? { lastReviewed: reviewedAt } : {}),
+    ...(reviewer && lastReviewed ? { lastReviewed } : {}),
   };
+
+  const faqPage = faqs.length
+    ? {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        isPartOf: { "@id": pageId },
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: { "@type": "Answer", text: faq.a },
+        })),
+      }
+    : null;
 
   const breadcrumb = {
     "@type": "BreadcrumbList",
@@ -314,6 +348,7 @@ export function BlogPostingJsonLd({
         "@graph": [
           article,
           page,
+          ...(faqPage ? [faqPage] : []),
           websiteStub(),
           breadcrumb,
           organizationStub(),
