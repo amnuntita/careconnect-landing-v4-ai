@@ -15,11 +15,7 @@ export type ServiceLink = {
 
 export const SERVICE_LINKS: ServiceLink[] = [
   { label: "ผู้ป่วยโรคหลอดเลือดสมอง", href: "/stroke-rehab-at-home" },
-  {
-    label: "ผู้สูงอายุ",
-    href: "/blog/home-physiotherapy-elderly",
-    blogSlug: "home-physiotherapy-elderly",
-  },
+  { label: "ผู้สูงอายุ", href: "/elderly-rehab-at-home" },
   { label: "ผู้ป่วยติดเตียง", href: "/bedbound-rehab-at-home" },
   { label: "หลังผ่าตัดเข่าและสะโพก", href: "/post-surgery-rehab-at-home" },
   { label: "โรคพาร์กินสัน", href: "/parkinsons-rehab-at-home" },

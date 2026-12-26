@@ -18,6 +18,7 @@ export const STROKE_RELATED_POSTS = [
 // already names Stroke and elderly.
 export const CONDITION_RELATED_POSTS: Record<string, readonly string[]> = {
   "/bedbound-rehab-at-home": ["bedbound-stroke-care-at-home"],
+  "/elderly-rehab-at-home": ["home-physiotherapy-elderly"],
   "/post-surgery-rehab-at-home": ["how-to-choose-home-physiotherapy"],
   "/parkinsons-rehab-at-home": ["home-physiotherapy-elderly"],
   "/cognitive-rehab-at-home": ["how-to-choose-home-physiotherapy"],
