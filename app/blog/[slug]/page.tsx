@@ -113,6 +113,7 @@ export default async function PostPage({
         imageUrl={ogImage}
         reviewedBy={post.reviewedBy}
         reviewedAt={post.reviewedAt}
+        body={post.body}
       />
       <Navbar />
       <main>

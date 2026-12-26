@@ -299,7 +299,16 @@ function pageJsonLd() {
     about: { "@id": ORGANIZATION_ID },
     author: { "@id": author["@id"] },
     reviewedBy: { "@id": reviewer["@id"] },
+    breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
     ...(LAST_REVIEWED ? { lastReviewed: LAST_REVIEWED } : {}),
+  };
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${PAGE_URL}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "หน้าแรก", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: STROKE_META.h1 },
+    ],
   };
   const faqPage = {
     "@type": "FAQPage",
@@ -317,7 +326,7 @@ function pageJsonLd() {
   const organization = { "@type": "Physiotherapy", "@id": ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL };
   return {
     "@context": "https://schema.org",
-    "@graph": [webpage, faqPage, author, reviewer, website, organization],
+    "@graph": [webpage, faqPage, breadcrumb, author, reviewer, website, organization],
   };
 }
 

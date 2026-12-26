@@ -76,7 +76,14 @@ function Frame({ kind, fill }: { kind: "phone" | "house"; fill?: string }) {
   return (
     <div className="process-frame process-house">
       {/* Clipped to the inside of the house outline drawn on top. */}
-      {fill ? <Image src={fill} alt="" width={274} height={301} /> : null}
+      {fill ? (
+        <Image
+          src={fill}
+          alt="นักกายภาพบำบัดมาฝึกกับผู้ป่วยที่บ้าน"
+          width={274}
+          height={301}
+        />
+      ) : null}
       <svg viewBox="0 0 220 230" fill="none">
         <path d="M18 230V100L110 22l92 78v130" />
         <path d="M156 61V30h22v50" />
@@ -99,7 +106,12 @@ function StepArt({ art }: { art: Art }) {
             }${art.focus === i && art.size === "xl" ? " is-xl" : ""}`}
           >
             {"photo" in item ? (
-              <Image src={item.photo} alt="" width={160} height={160} />
+              <Image
+                src={item.photo}
+                alt="พญ.จิราภรณ์ ตั้งกฤษณขจร"
+                width={160}
+                height={160}
+              />
             ) : (
               <item.Icon />
             )}

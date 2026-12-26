@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { WIX_REDIRECTS } from "@/lib/redirects";
+import { wixRedirectTarget } from "@/lib/redirects";
 import { SITE_URL } from "@/lib/site";
 
 // 308 = permanent. Search engines treat it the same as 301 (ranking signals
@@ -46,19 +46,22 @@ export function proxy(req: NextRequest) {
   }
 
   // Stroke subdomain: one hop onto the canonical www URL. A relative redirect
-  // would stay on stroke. and loop. /post/* keeps today's destination (/blog)
-  // until those two targets are chosen.
+  // would stay on stroke. and loop. Mapped /post/* URLs go to the matching
+  // article; any other /post/* still falls back to /blog.
   if (hostnames(req).includes(STROKE_HOST)) {
     const target = STROKE_EXACT[pathname] ?? STROKE_EXACT[decoded];
     if (target) return NextResponse.redirect(new URL(target, SITE_URL), PERMANENT);
+    const postTarget = wixRedirectTarget(pathname, decoded);
+    if (postTarget) return NextResponse.redirect(new URL(postTarget, SITE_URL), PERMANENT);
     if (pathname.startsWith("/post/") || decoded.startsWith("/post/")) {
       return NextResponse.redirect(new URL("/blog", SITE_URL), PERMANENT);
     }
     return NextResponse.redirect(new URL("/stroke-rehab-at-home", SITE_URL), PERMANENT);
   }
 
-  // 1. Exact old -> new mappings (check raw + decoded)
-  const target = WIX_REDIRECTS[pathname] ?? WIX_REDIRECTS[decoded];
+  // 1. Exact old -> new mappings (raw, decoded, encoded, trailing slash).
+  // Checked before the generic unmatched-/post/* -> /blog fallback.
+  const target = wixRedirectTarget(pathname, decoded);
   if (target) {
     return NextResponse.redirect(new URL(target, req.url), PERMANENT);
   }

@@ -22,6 +22,7 @@ export async function Navbar() {
             alt="CareConnect"
             width={2000}
             height={2000}
+            sizes="96px"
             priority
             className="brand-logo"
           />
