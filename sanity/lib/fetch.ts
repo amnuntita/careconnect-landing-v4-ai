@@ -10,7 +10,9 @@ import { client } from "./client";
 // In this Next 16 app, Cache Components are OFF and fetch is NOT cached by
 // default, so we explicitly pass `next: { tags, revalidate }`. The publish
 // webhook (/api/revalidate) calls revalidateTag() against these tags to push
-// edits live within seconds; `revalidate` is a fallback ceiling.
+// edits live within seconds. `revalidate` is the fallback ceiling when that
+// webhook does not arrive: tagged fetches must still expire, otherwise a
+// cached miss (including a blog 404) stays frozen until the next deploy.
 export async function sanityFetch<QueryResponse>({
   query,
   params = {},
@@ -30,7 +32,7 @@ export async function sanityFetch<QueryResponse>({
 
   return client.fetch<QueryResponse>(query, params, {
     next: {
-      revalidate: tags.length ? false : revalidate,
+      revalidate,
       tags,
     },
   });

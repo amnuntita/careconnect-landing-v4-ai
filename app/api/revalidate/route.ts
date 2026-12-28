@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
 import { parseBody } from "next-sanity/webhook";
 
@@ -40,6 +40,15 @@ export async function POST(req: NextRequest) {
       typeof body.slug === "string" ? body.slug : body.slug?.current;
     if (body._type === "post" && slug) {
       revalidateTag(`post:${slug}`, "max");
+      // A slug visited before publish is cached as a 404. Path revalidation
+      // drops that Full Route Cache entry even if the miss was stored
+      // without the fetch tags.
+      revalidatePath(`/blog/${slug}`);
+    }
+
+    if (body._type === "post") {
+      revalidatePath("/blog");
+      revalidatePath("/sitemap.xml");
     }
 
     return NextResponse.json({ revalidated: true, type: body._type, slug });

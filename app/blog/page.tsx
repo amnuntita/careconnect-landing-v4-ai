@@ -13,6 +13,10 @@ import type { BlogSettings, PostCardData } from "@/sanity/lib/types";
 
 type BlogIndexPost = PostCardData & { _updatedAt: string };
 
+// Hourly fallback so a newly published post appears on /blog even if the
+// Sanity webhook does not fire. Cached HTML is still served in between.
+export const revalidate = 3600;
+
 const DEFAULT_TITLE = "บทความและความรู้";
 const DEFAULT_DESCRIPTION =
   "สาระน่ารู้เรื่องการฟื้นฟู กายภาพบำบัด และการดูแลผู้ป่วยที่บ้าน โดยทีม CareConnect";

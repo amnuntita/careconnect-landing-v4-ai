@@ -18,6 +18,14 @@ import type { PostData, PostSlug } from "@/sanity/lib/types";
 
 type Params = { slug: string };
 
+// Keep serving cached HTML, but regenerate at least hourly so a slug that was
+// requested before publish (and cached as a 404) recovers without a redeploy.
+// The Sanity webhook still revalidates the "post" / "post:<slug>" tags at once.
+export const revalidate = 3600;
+
+// New slugs not returned here are rendered on the first request (default).
+export const dynamicParams = true;
+
 // Pre-render known posts at build time (fast + SEO). New slugs render on demand.
 export async function generateStaticParams(): Promise<Params[]> {
   try {
