@@ -81,8 +81,16 @@
 }
 
 .shr-wizard,
-.shr-score {
+.shr-score,
+.shr-estimator {
   scroll-margin-top: 104px;
+}
+
+.shr-step[hidden],
+.shr-wizard[hidden],
+.shr-score[hidden],
+.shr-estimator[hidden] {
+  display: none !important;
 }
 
 .shr-question {
@@ -266,6 +274,7 @@
   justify-content: center;
   font-size: 18px;
   padding: 16px 20px;
+  margin-top: 18px;
 }
 
 .shr-estimator-lede,
@@ -399,7 +408,7 @@
 }
 
 .shr-disclaimer {
-  margin: 28px 0 0;
+  margin: 16px 0 0;
 }
 
 @media (max-width: 560px) {
@@ -409,5 +418,39 @@
     white-space: normal;
     text-align: center;
     line-height: 1.35;
+  }
+
+  /* Leave room under the step card so the disclaimer is visible above the
+     fixed next/back bar on a 390-wide phone. */
+  .shr-page .breadcrumb {
+    margin-bottom: 8px;
+  }
+  .shr-intro {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .shr-intro .h1 {
+    font-size: 22px;
+  }
+  .shr-intro .h1-sub {
+    font-size: 17px;
+  }
+  .shr-intro .lede {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .shr-wizard.card {
+    padding: 14px;
+  }
+  .shr-question {
+    font-size: 20px;
+  }
+  .shr-answer-help {
+    margin: 8px 0 10px;
+  }
+  .shr-disclaimer {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.45;
   }
 }

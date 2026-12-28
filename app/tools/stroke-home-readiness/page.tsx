@@ -99,8 +99,8 @@ export default function StrokeHomeReadinessPage() {
             <h1 className="h1">{TOOL_META.h1}</h1>
             <p className="h1-sub">{TOOL_META.h1Sub}</p>
             <p className="lede">
-              กดทีละข้อด้วยปุ่มถัดไปได้เลยครับ ตอบครบแล้วจะเห็นคะแนนความพร้อม
-              และคัดลอกสรุปส่งในกลุ่ม LINE ได้
+              เลือกคำตอบทีละข้อแล้วกดถัดไป ตอบครบแล้วจะเห็นคะแนนความพร้อม
+              และคัดลอกสรุปส่งในกลุ่ม LINE ได้ครับ
             </p>
           </header>
           <StrokeHomeReadinessTool pageUrl={PAGE_URL} disclaimer={MEDICAL_DISCLAIMER} />
