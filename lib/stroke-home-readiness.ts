@@ -122,6 +122,19 @@ export const CHECKLIST_GROUPS: ChecklistGroup[] = [
 export const CHECKLIST_ITEMS = CHECKLIST_GROUPS.flatMap((group) => group.items);
 export const CHECKLIST_TOTAL = CHECKLIST_ITEMS.length;
 
+export type ChecklistStep = ChecklistItem & {
+  groupId: string;
+  groupTitle: string;
+};
+
+export const CHECKLIST_STEPS: ChecklistStep[] = CHECKLIST_GROUPS.flatMap((group) =>
+  group.items.map((item) => ({
+    ...item,
+    groupId: group.id,
+    groupTitle: group.title,
+  })),
+);
+
 export const FREQUENCY_OPTIONS = [2, 3, 5] as const;
 export type SessionsPerWeek = (typeof FREQUENCY_OPTIONS)[number];
 

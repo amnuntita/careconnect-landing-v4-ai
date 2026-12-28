@@ -99,16 +99,11 @@ export default function StrokeHomeReadinessPage() {
             <h1 className="h1">{TOOL_META.h1}</h1>
             <p className="h1-sub">{TOOL_META.h1Sub}</p>
             <p className="lede">
-              การได้กลับบ้านหลังเป็นโรคหลอดเลือดสมองเป็นข่าวดี แต่บ้านที่คุ้นเคยอาจยังมีจุดที่คนไข้ลุกนั่งลำบาก
-              หรือเดินไปห้องน้ำไม่สะดวกอยู่ครับ
-            </p>
-            <p className="lede">
-              หน้านี้ช่วยให้ครอบครัวไล่เช็กทีละข้อ ดูคะแนนความพร้อม แล้วคัดลอกสรุปส่งในกลุ่ม LINE ได้
-              จากนั้นค่อยดูค่าใช้จ่ายคร่าว ๆ สำหรับการฝึกที่บ้าน
+              กดทีละข้อด้วยปุ่มถัดไปได้เลยครับ ตอบครบแล้วจะเห็นคะแนนความพร้อม
+              และคัดลอกสรุปส่งในกลุ่ม LINE ได้
             </p>
           </header>
-          <StrokeHomeReadinessTool pageUrl={PAGE_URL} />
-          <p className="small shr-disclaimer">{MEDICAL_DISCLAIMER}</p>
+          <StrokeHomeReadinessTool pageUrl={PAGE_URL} disclaimer={MEDICAL_DISCLAIMER} />
         </div>
       </main>
       <Footer />
