@@ -11,6 +11,7 @@ import {
 import {
   BEDBOUND_PAGE,
   COGNITIVE_PAGE,
+  ELDERLY_PAGE,
   PARKINSONS_PAGE,
   POST_SURGERY_PAGE,
   SWALLOWING_PAGE,
@@ -28,6 +29,7 @@ const BRANCH_CONTENT_DATE = "2026-11-29T00:00:00.000Z";
 const CONTENT_PAGES: { page: ContentPage; priority: number; lastModified: string }[] = [
   { page: PRICING_PAGE, priority: 0.9, lastModified: "2026-10-03T13:54:16.000Z" },
   { page: BEDBOUND_PAGE, priority: 0.8, lastModified: BRANCH_CONTENT_DATE },
+  { page: ELDERLY_PAGE, priority: 0.8, lastModified: "2026-12-26T00:00:00.000Z" },
   { page: POST_SURGERY_PAGE, priority: 0.8, lastModified: BRANCH_CONTENT_DATE },
   { page: PARKINSONS_PAGE, priority: 0.8, lastModified: BRANCH_CONTENT_DATE },
   { page: COGNITIVE_PAGE, priority: 0.8, lastModified: BRANCH_CONTENT_DATE },
