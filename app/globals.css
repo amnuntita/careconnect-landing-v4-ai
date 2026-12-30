@@ -2833,6 +2833,11 @@ section:nth-of-type(even) .section-head .eyebrow {
 .related-articles {
   padding: 8px 0 40px;
 }
+/* Keep an additive tool link visually next to the related-articles list. */
+.related-articles + .related-articles {
+  padding-top: 0;
+  margin-top: -28px;
+}
 .content-inclusions {
   padding-top: 32px;
   padding-bottom: 32px;
