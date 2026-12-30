@@ -10,7 +10,7 @@ import { NavMenuCloser } from "./NavMenuCloser";
 // Mobile: one "เมนู" panel listing everything. Both are native <details>, so
 // they work without JS; NavMenuCloser adds Escape / click-outside.
 export async function Navbar() {
-  // "ผู้สูงอายุ" points at a Sanity post: shown only once it's published.
+  // Service links that still point at a Sanity post are shown only once published.
   const services = (await getServiceLinks()).filter((l) => l.live);
 
   return (

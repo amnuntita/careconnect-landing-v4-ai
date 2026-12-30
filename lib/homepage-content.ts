@@ -226,7 +226,7 @@ export const CONDITION_LINKS = {
     },
     {
       "label": "ผู้สูงอายุที่อ่อนแรงหรือเสี่ยงล้ม",
-      "href": "/blog/home-physiotherapy-elderly"
+      "href": "/elderly-rehab-at-home"
     },
     {
       "label": "ผู้ป่วยหลังผ่าตัดสะโพกหรือข้อเข่า",

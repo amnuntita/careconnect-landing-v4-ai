@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { IBM_Plex_Sans_Thai, Sarabun } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 
+import { LeadAttributionCapture } from "@/components/LeadAttributionCapture";
 import { PROVINCES_SERVED, SITE_NAME, SITE_URL } from "@/lib/site";
 
 import "./globals.css";
@@ -89,7 +91,12 @@ export default function RootLayout({
       className={`${ibmPlexSansThai.variable} ${sarabun.variable} ${ibmPlexSansThaiRest.className} ${sarabunRest.className}`}
     >
       <GoogleTagManager gtmId="GTM-T99F9GMH" />
-      <body>{children}</body>
+      <body>
+        <Suspense fallback={null}>
+          <LeadAttributionCapture />
+        </Suspense>
+        {children}
+      </body>
     </html>
   );
 }

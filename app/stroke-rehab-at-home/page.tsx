@@ -6,13 +6,14 @@ import { Footer } from "@/components/Footer";
 import { ArrowIcon, LineIcon } from "@/components/Icons";
 import { JsonLdScript } from "@/components/JsonLd";
 import { RelatedArticles } from "@/components/RelatedArticles";
+import { StrokeHomeReadinessLink } from "@/components/StrokeHomeReadinessLink";
 import { LeadForm } from "@/components/LeadForm";
 import { Navbar } from "@/components/Navbar";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { ABOUT_PAGE } from "@/lib/about-page";
 import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
-import { STROKE_RELATED_POSTS } from "@/lib/related-posts";
+import { withPublishedStrokePosts } from "@/lib/related-posts";
 import { DR_JIRAPORN, DR_SUVINAI, physicianJsonLd } from "@/lib/physicians";
 import {
   LINE_URL,
@@ -29,6 +30,7 @@ import {
   type StrokeBlock,
 } from "@/lib/stroke-page";
 import { sanityFetch } from "@/sanity/lib/fetch";
+import { getPublishedPostSlugsNewestFirst } from "@/sanity/lib/posts";
 
 const PATH = "/stroke-rehab-at-home";
 const PAGE_URL = `${SITE_URL}${PATH}`;
@@ -331,7 +333,11 @@ function pageJsonLd() {
 }
 
 export default async function StrokeRehabPage() {
-  const blogTitle = await postTitle("stroke-after-discharge-guide");
+  const [blogTitle, publishedSlugs] = await Promise.all([
+    postTitle("stroke-after-discharge-guide"),
+    getPublishedPostSlugsNewestFirst(),
+  ]);
+  const relatedSlugs = withPublishedStrokePosts(publishedSlugs);
 
   // Split blocks into prose chunks around the full-width Team / form sections.
   const chunks: (StrokeBlock[] | "team" | "form")[] = [[]];
@@ -379,7 +385,8 @@ export default async function StrokeRehabPage() {
             );
           })}
         </article>
-        <RelatedArticles slugs={STROKE_RELATED_POSTS} />
+        <RelatedArticles slugs={relatedSlugs} />
+        <StrokeHomeReadinessLink />
       </main>
       <Footer />
       <StickyCTABar primaryLabel={primary} lineLabel={line} lineHref={LINE_HREF} />
