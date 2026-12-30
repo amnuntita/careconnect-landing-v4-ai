@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { parseBody } from "next-sanity/webhook";
 
 import { revalidateSecret } from "@/sanity/env";
+import { postTag } from "@/sanity/lib/post-tag";
 
 // Sanity publish webhook. Configure in the Sanity dashboard
 // (API → Webhooks) to POST here on create/update/delete with the
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
     const slug =
       typeof body.slug === "string" ? body.slug : body.slug?.current;
     if (body._type === "post" && slug) {
-      revalidateTag(`post:${slug}`, "max");
+      revalidateTag(postTag(slug), "max");
       // A slug visited before publish is cached as a 404. Path revalidation
       // drops that Full Route Cache entry even if the miss was stored
       // without the fetch tags.

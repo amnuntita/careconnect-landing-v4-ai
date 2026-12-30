@@ -49,18 +49,21 @@ export default async function BlogIndexPage() {
       query: SETTINGS_QUERY,
       tags: ["settings"],
     }).catch(() => null),
+    // Let a Sanity failure throw so hourly revalidation keeps the last
+    // good /blog HTML instead of caching an empty list.
     sanityFetch<BlogIndexPost[]>({
       query: POSTS_QUERY,
       tags: ["post"],
-    }).catch(() => []),
+    }),
   ]);
 
   const title = settings?.blogTitle || DEFAULT_TITLE;
   const description = settings?.blogDescription || DEFAULT_DESCRIPTION;
+  const publishedPosts = posts ?? [];
 
   return (
     <>
-      <BlogIndexJsonLd name={title} description={description} posts={posts} />
+      <BlogIndexJsonLd name={title} description={description} posts={publishedPosts} />
       <Navbar />
       <main>
         <section>
@@ -80,9 +83,9 @@ export default async function BlogIndexPage() {
               </div>
             </div>
 
-            {posts.length ? (
+            {publishedPosts.length ? (
               <ul className="post-grid">
-                {posts.map((post) => (
+                {publishedPosts.map((post) => (
                   <PostCard key={post._id} post={post} />
                 ))}
               </ul>

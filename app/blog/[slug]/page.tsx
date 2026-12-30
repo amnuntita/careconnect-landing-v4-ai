@@ -13,6 +13,7 @@ import { MEDICAL_DISCLAIMER, SITE_NAME } from "@/lib/site";
 import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
+import { postTag } from "@/sanity/lib/post-tag";
 import { POST_QUERY, POST_SLUGS_QUERY } from "@/sanity/lib/queries";
 import type { PostData, PostSlug } from "@/sanity/lib/types";
 
@@ -37,15 +38,13 @@ export async function generateStaticParams(): Promise<Params[]> {
 }
 
 async function getPost(slug: string): Promise<PostData | null> {
-  try {
-    return await sanityFetch<PostData | null>({
-      query: POST_QUERY,
-      params: { slug },
-      tags: ["post", `post:${slug}`],
-    });
-  } catch {
-    return null;
-  }
+  // Do not catch Sanity errors here. A thrown revalidation keeps the last
+  // good article in the cache; swallowing the error would publish a 404.
+  return sanityFetch<PostData | null>({
+    query: POST_QUERY,
+    params: { slug },
+    tags: ["post", postTag(slug)],
+  });
 }
 
 export async function generateMetadata({

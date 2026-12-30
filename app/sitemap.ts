@@ -51,15 +51,13 @@ const BLOG_INDEX_FALLBACK_LASTMOD = "2026-10-03T13:56:43.000Z";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  let posts: PostSlug[] = [];
-  try {
-    posts = await sanityFetch<PostSlug[]>({
+  // Let a Sanity failure throw so hourly revalidation keeps the last sitemap
+  // that still listed the blog posts.
+  const posts =
+    (await sanityFetch<PostSlug[] | null>({
       query: POST_SLUGS_QUERY,
       tags: ["post"],
-    });
-  } catch {
-    posts = [];
-  }
+    })) ?? [];
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
