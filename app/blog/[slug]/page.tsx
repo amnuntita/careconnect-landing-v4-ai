@@ -13,10 +13,19 @@ import { MEDICAL_DISCLAIMER, SITE_NAME } from "@/lib/site";
 import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
+import { postTag } from "@/sanity/lib/post-tag";
 import { POST_QUERY, POST_SLUGS_QUERY } from "@/sanity/lib/queries";
 import type { PostData, PostSlug } from "@/sanity/lib/types";
 
 type Params = { slug: string };
+
+// Keep serving cached HTML, but regenerate at least hourly so a slug that was
+// requested before publish (and cached as a 404) recovers without a redeploy.
+// The Sanity webhook still revalidates the "post" / "post:<slug>" tags at once.
+export const revalidate = 3600;
+
+// New slugs not returned here are rendered on the first request (default).
+export const dynamicParams = true;
 
 // Pre-render known posts at build time (fast + SEO). New slugs render on demand.
 export async function generateStaticParams(): Promise<Params[]> {
@@ -29,15 +38,13 @@ export async function generateStaticParams(): Promise<Params[]> {
 }
 
 async function getPost(slug: string): Promise<PostData | null> {
-  try {
-    return await sanityFetch<PostData | null>({
-      query: POST_QUERY,
-      params: { slug },
-      tags: ["post", `post:${slug}`],
-    });
-  } catch {
-    return null;
-  }
+  // Do not catch Sanity errors here. A thrown revalidation keeps the last
+  // good article in the cache; swallowing the error would publish a 404.
+  return sanityFetch<PostData | null>({
+    query: POST_QUERY,
+    params: { slug },
+    tags: ["post", postTag(slug)],
+  });
 }
 
 export async function generateMetadata({

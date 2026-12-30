@@ -17,6 +17,9 @@ import {
   SWALLOWING_PAGE,
 } from "@/lib/service-pages";
 import { SITE_URL } from "@/lib/site";
+import { sanityFetch } from "@/sanity/lib/fetch";
+import { POST_SLUGS_QUERY } from "@/sanity/lib/queries";
+import type { PostSlug } from "@/sanity/lib/types";
 
 // Last meaningful content edit. Not `new Date()`: a build-time stamp made
 // every static URL share one lastmod. Pages whose visible content changes on
@@ -42,17 +45,19 @@ const CONTENT_PAGES: { page: ContentPage; priority: number; lastModified: string
 
 // Used only when Sanity returns no posts. The blog index file's own git date.
 const BLOG_INDEX_FALLBACK_LASTMOD = "2026-10-03T13:56:43.000Z";
-import { client } from "@/sanity/lib/client";
-import { POST_SLUGS_QUERY } from "@/sanity/lib/queries";
-import type { PostSlug } from "@/sanity/lib/types";
+
+// sitemap.ts is a cached Route Handler. Tag the Sanity query so the publish
+// webhook can refresh it, and revalidate hourly if that webhook never arrives.
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  let posts: PostSlug[] = [];
-  try {
-    posts = await client.fetch<PostSlug[]>(POST_SLUGS_QUERY);
-  } catch {
-    posts = [];
-  }
+  // Let a Sanity failure throw so hourly revalidation keeps the last sitemap
+  // that still listed the blog posts.
+  const posts =
+    (await sanityFetch<PostSlug[] | null>({
+      query: POST_SLUGS_QUERY,
+      tags: ["post"],
+    })) ?? [];
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,

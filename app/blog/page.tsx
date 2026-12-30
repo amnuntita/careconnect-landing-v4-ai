@@ -13,6 +13,10 @@ import type { BlogSettings, PostCardData } from "@/sanity/lib/types";
 
 type BlogIndexPost = PostCardData & { _updatedAt: string };
 
+// Hourly fallback so a newly published post appears on /blog even if the
+// Sanity webhook does not fire. Cached HTML is still served in between.
+export const revalidate = 3600;
+
 const DEFAULT_TITLE = "บทความและความรู้";
 const DEFAULT_DESCRIPTION =
   "สาระน่ารู้เรื่องการฟื้นฟู กายภาพบำบัด และการดูแลผู้ป่วยที่บ้าน โดยทีม CareConnect";
@@ -45,18 +49,21 @@ export default async function BlogIndexPage() {
       query: SETTINGS_QUERY,
       tags: ["settings"],
     }).catch(() => null),
+    // Let a Sanity failure throw so hourly revalidation keeps the last
+    // good /blog HTML instead of caching an empty list.
     sanityFetch<BlogIndexPost[]>({
       query: POSTS_QUERY,
       tags: ["post"],
-    }).catch(() => []),
+    }),
   ]);
 
   const title = settings?.blogTitle || DEFAULT_TITLE;
   const description = settings?.blogDescription || DEFAULT_DESCRIPTION;
+  const publishedPosts = posts ?? [];
 
   return (
     <>
-      <BlogIndexJsonLd name={title} description={description} posts={posts} />
+      <BlogIndexJsonLd name={title} description={description} posts={publishedPosts} />
       <Navbar />
       <main>
         <section>
@@ -76,9 +83,9 @@ export default async function BlogIndexPage() {
               </div>
             </div>
 
-            {posts.length ? (
+            {publishedPosts.length ? (
               <ul className="post-grid">
-                {posts.map((post) => (
+                {publishedPosts.map((post) => (
                   <PostCard key={post._id} post={post} />
                 ))}
               </ul>
