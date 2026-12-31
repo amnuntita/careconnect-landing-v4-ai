@@ -12,7 +12,7 @@ import { Navbar } from "@/components/Navbar";
 import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { ABOUT_PAGE } from "@/lib/about-page";
-import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
+import { generatedOgImage, INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { withPublishedStrokePosts } from "@/lib/related-posts";
 import { DR_JIRAPORN, DR_SUVINAI, physicianJsonLd } from "@/lib/physicians";
 import {
@@ -35,6 +35,7 @@ import { getPublishedPostSlugsNewestFirst } from "@/sanity/lib/posts";
 const PATH = "/stroke-rehab-at-home";
 const PAGE_URL = `${SITE_URL}${PATH}`;
 const LINE_HREF = LINE_URL;
+const OG_IMAGE = generatedOgImage(PATH, STROKE_META.h1);
 
 // "ปรับปรุงข้อมูลล่าสุด" date (YYYY-MM-DD). The line and schema lastReviewed
 // render only once this is set.
@@ -52,13 +53,13 @@ export const metadata: Metadata = {
     title: STROKE_META.title,
     description: STROKE_META.description,
     locale: "th_TH",
-    images: [DEFAULT_OG_IMAGE],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: STROKE_META.title,
     description: STROKE_META.description,
-    images: [DEFAULT_OG_IMAGE],
+    images: [OG_IMAGE],
   },
   robots: INDEXABLE_ROBOTS,
 };

@@ -5,13 +5,14 @@ import { Footer } from "@/components/Footer";
 import { JsonLdScript } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { StrokeHomeReadinessTool } from "@/components/StrokeHomeReadinessTool";
-import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
+import { generatedOgImage, INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { MEDICAL_DISCLAIMER, ORGANIZATION_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { TOOL_META, TOOL_PATH } from "@/lib/stroke-home-readiness";
 
 import "./tool.css";
 
 const PAGE_URL = `${SITE_URL}${TOOL_PATH}`;
+const OG_IMAGE = generatedOgImage(TOOL_PATH, TOOL_META.h1);
 
 export const metadata: Metadata = {
   title: { absolute: TOOL_META.title },
@@ -24,13 +25,13 @@ export const metadata: Metadata = {
     title: TOOL_META.title,
     description: TOOL_META.description,
     locale: "th_TH",
-    images: [DEFAULT_OG_IMAGE],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TOOL_META.title,
     description: TOOL_META.description,
-    images: [DEFAULT_OG_IMAGE],
+    images: [OG_IMAGE],
   },
   robots: INDEXABLE_ROBOTS,
 };

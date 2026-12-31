@@ -28,10 +28,37 @@ export const pageUrl = (page: ContentPage) => `${SITE_URL}${page.path}`;
 // Alt text matches app/opengraph-image.alt.txt (stock photo: caption required).
 export const DEFAULT_OG_IMAGE = {
   url: "/opengraph-image.jpg",
-  width: 3750,
-  height: 1969,
+  width: 1200,
+  height: 630,
   alt: `CareConnect บริการกายภาพบำบัดที่บ้าน โดยแพทย์และนักกายภาพบำบัดวิชาชีพ — ${SAMPLE_PHOTO_CAPTION}`,
 };
+
+// Service pages that publish a heading card at `${path}/opengraph-image`.
+// Privacy, terms, about and service-area pages keep DEFAULT_OG_IMAGE.
+const GENERATED_OG_PATHS = new Set([
+  "/pricing",
+  "/bedbound-rehab-at-home",
+  "/elderly-rehab-at-home",
+  "/post-surgery-rehab-at-home",
+  "/parkinsons-rehab-at-home",
+  "/cognitive-rehab-at-home",
+  "/swallowing-therapy-at-home",
+]);
+
+export function generatedOgImage(path: string, alt: string) {
+  const base = path.endsWith("/") ? path.slice(0, -1) : path;
+  return {
+    url: `${base}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt,
+  };
+}
+
+function ogImageForContentPage(page: ContentPage) {
+  if (!GENERATED_OG_PATHS.has(page.path)) return DEFAULT_OG_IMAGE;
+  return generatedOgImage(page.path, fillTokens(page.h1));
+}
 
 // Full metadata (Next merges metadata shallowly, so openGraph and twitter must
 // be complete here). Pages with an unresolved placeholder are noindex.
@@ -41,6 +68,7 @@ export function contentPageMetadata(
 ): Metadata {
   const title = fillTokens(page.title);
   const description = fillTokens(page.description);
+  const ogImage = ogImageForContentPage(page);
   return {
     title: { absolute: title },
     description,
@@ -52,9 +80,9 @@ export function contentPageMetadata(
       title,
       description,
       locale: "th_TH",
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage],
     },
-    twitter: { card: "summary_large_image", title, description, images: [DEFAULT_OG_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [ogImage] },
     robots:
       page.hasPlaceholder || forceNoindex
         ? { index: false, follow: true }

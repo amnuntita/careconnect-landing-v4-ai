@@ -1,0 +1,255 @@
+import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+import { parseOgFont, type OgFontMetrics } from "@/lib/og-font";
+
+// Shared 1200×630 social card. Headings come from existing page/post copy;
+// this file only lays them out with the CareConnect logo and brand colours.
+
+export const OG_SIZE = { width: 1200, height: 630 };
+export const OG_CONTENT_TYPE = "image/png";
+
+const FONT_FAMILY = "IBM Plex Sans Thai";
+const MAX_HEADING_WIDTH = 1072;
+
+type OgAssets = {
+  font: ArrayBuffer;
+  metrics: OgFontMetrics;
+  logoSrc: string;
+};
+
+let assetsPromise: Promise<OgAssets> | null = null;
+
+function toArrayBuffer(buffer: Buffer): ArrayBuffer {
+  return buffer.buffer.slice(
+    buffer.byteOffset,
+    buffer.byteOffset + buffer.byteLength,
+  ) as ArrayBuffer;
+}
+
+async function loadAssets(): Promise<OgAssets> {
+  if (!assetsPromise) {
+    assetsPromise = (async () => {
+      const [font, logo] = await Promise.all([
+        readFile(join(process.cwd(), "assets/fonts/IBMPlexSansThai-Bold.ttf")),
+        readFile(join(process.cwd(), "assets/og-logo.png")),
+      ]);
+      const data = toArrayBuffer(font);
+      return {
+        font: data,
+        metrics: parseOgFont(data),
+        logoSrc: `data:image/png;base64,${logo.toString("base64")}`,
+      };
+    })();
+  }
+  return assetsPromise;
+}
+
+// Intl.Segmenter splits some compounds used in existing headings. Keep those
+// pieces together so a line does not break inside หลอดเลือดสมอง or ผู้สูงอายุ.
+const KEEP_TOGETHER = [
+  "โรคหลอดเลือดสมอง",
+  "หลอดเลือดสมอง",
+  "ผู้สูงอายุ",
+  "ผู้ป่วย",
+  "โรงพยาบาล",
+  "เช็กลิสต์",
+  "ความจำ",
+  "ติดเตียง",
+  "นักกายภาพ",
+  "รวมจบ",
+];
+
+// Short Thai particles should stay with the next word so a line does not end
+// on ที่ / ผู้ / ฝึก. The original heading string is otherwise unchanged.
+const GLUE_TO_NEXT = new Set([
+  "ที่",
+  "ผู้",
+  "ไม่",
+  "ได้",
+  "ฝึก",
+  "ต้อง",
+  "จาก",
+  "เมื่อ",
+  "ว่า",
+  "ใน",
+  "ของ",
+  "ให้",
+  "และ",
+  "เป็น",
+]);
+
+function mergeKeptCompounds(parts: string[]): string[] {
+  const merged: string[] = [];
+  for (let i = 0; i < parts.length; ) {
+    let chunk = parts[i];
+    let nextIndex = i + 1;
+    while (nextIndex < parts.length) {
+      const candidate = chunk + parts[nextIndex];
+      const keep = KEEP_TOGETHER.some(
+        (phrase) => phrase.startsWith(candidate) || phrase === candidate,
+      );
+      if (!keep) break;
+      chunk = candidate;
+      nextIndex += 1;
+      if (KEEP_TOGETHER.includes(chunk)) break;
+    }
+    merged.push(chunk);
+    i = nextIndex;
+  }
+  return merged;
+}
+
+function headingChunks(text: string): string[] {
+  const segmenter = new Intl.Segmenter("th", { granularity: "word" });
+  const parts = mergeKeptCompounds(
+    [...segmenter.segment(text)].map((part) => part.segment),
+  );
+  const chunks: string[] = [];
+
+  for (let i = 0; i < parts.length; i += 1) {
+    let chunk = parts[i];
+    while (GLUE_TO_NEXT.has(chunk) && i + 1 < parts.length && parts[i + 1] !== " ") {
+      i += 1;
+      chunk += parts[i];
+    }
+    if (chunk === "(" && i + 1 < parts.length) {
+      i += 1;
+      chunk += parts[i];
+      if (i + 1 < parts.length && parts[i + 1] === ")") {
+        i += 1;
+        chunk += parts[i];
+      }
+    } else if ((chunk === ")" || chunk === "?" || chunk === "!") && chunks.length) {
+      chunks[chunks.length - 1] += chunk;
+      continue;
+    }
+    chunks.push(chunk);
+  }
+
+  return chunks;
+}
+
+// Lay out lines ourselves. Satori can otherwise break a Thai word across
+// lines when the remaining space is tight.
+export function wrapOgHeadingLines(
+  text: string,
+  fontSize: number,
+  metrics: OgFontMetrics,
+  maxWidth = MAX_HEADING_WIDTH,
+): string[] {
+  const lines: string[] = [];
+  let current = "";
+
+  for (const chunk of headingChunks(text)) {
+    const candidate = current + chunk;
+    if (current && chunk !== " " && metrics.measure(candidate, fontSize) > maxWidth) {
+      lines.push(current.trimEnd());
+      current = chunk;
+      continue;
+    }
+    if (!current && chunk === " ") continue;
+    current = candidate;
+  }
+
+  if (current.trim()) lines.push(current.trimEnd());
+  return lines.length ? lines : [text];
+}
+
+function lastLineIsOrphan(
+  lines: string[],
+  fontSize: number,
+  metrics: OgFontMetrics,
+): boolean {
+  if (lines.length < 2) return false;
+  return metrics.measure(lines[lines.length - 1], fontSize) < MAX_HEADING_WIDTH * 0.22;
+}
+
+function fitHeading(
+  text: string,
+  metrics: OgFontMetrics,
+): { fontSize: number; lines: string[] } {
+  let fallback: { fontSize: number; lines: string[] } | null = null;
+  for (const fontSize of [60, 56, 52, 48, 44, 40]) {
+    const lines = wrapOgHeadingLines(text, fontSize, metrics);
+    if (lines.length > 3) continue;
+    const fitted = { fontSize, lines };
+    if (!fallback) fallback = fitted;
+    // Prefer a slightly smaller size over a short leftover last line.
+    if (!lastLineIsOrphan(lines, fontSize, metrics)) return fitted;
+  }
+  return fallback ?? { fontSize: 40, lines: wrapOgHeadingLines(text, 40, metrics) };
+}
+
+export async function ogCardImage(heading: string): Promise<ImageResponse> {
+  const { font, metrics, logoSrc } = await loadAssets();
+  const { fontSize, lines } = fitHeading(heading, metrics);
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          background: "#fdfbf5",
+          padding: "48px 64px 52px",
+          fontFamily: FONT_FAMILY,
+        }}
+      >
+        {/* ImageResponse only supports <img>, not next/image. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logoSrc} width={200} height={101} alt="" />
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            alignItems: "center",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              width: "100%",
+              fontSize,
+              fontWeight: 700,
+              color: "#3a2e24",
+              lineHeight: 1.35,
+            }}
+          >
+            {lines.map((line, index) => (
+              <div
+                key={`${index}-${line}`}
+                style={{ display: "flex", whiteSpace: "nowrap" }}
+              >
+                {line}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            height: 12,
+            background: "#07836b",
+            borderRadius: 8,
+          }}
+        />
+      </div>
+    ),
+    {
+      ...OG_SIZE,
+      fonts: [
+        {
+          name: FONT_FAMILY,
+          data: font,
+          weight: 700,
+          style: "normal",
+        },
+      ],
+    },
+  );
+}

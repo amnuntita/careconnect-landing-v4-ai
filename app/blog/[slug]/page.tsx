@@ -8,7 +8,7 @@ import { BlogPostingJsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { PortableTextBody } from "@/components/PortableTextBody";
 import { formatThaiDate } from "@/lib/format";
-import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
+import { generatedOgImage, INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { MEDICAL_DISCLAIMER, SITE_NAME } from "@/lib/site";
 import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -63,10 +63,10 @@ export async function generateMetadata({
   const hasBrand = rawTitle.includes(SITE_NAME);
   const socialTitle = hasBrand ? rawTitle : `${rawTitle} | ${SITE_NAME}`;
   const description = post.seo?.metaDescription || post.excerpt;
-  const ogSource = post.seo?.ogImage ?? post.coverImage;
-  const ogImage = ogSource?.asset
-    ? urlFor(ogSource).width(1200).height(630).fit("crop").url()
-    : undefined;
+  // The image route uses seo.ogImage, then coverImage, then a heading card.
+  // Pointing metadata at that route keeps dimensions at 1200×630 and lets a
+  // newly published slug resolve without a redeploy.
+  const ogImage = generatedOgImage(`/blog/${slug}`, post.title);
 
   return {
     title: hasBrand ? { absolute: rawTitle } : rawTitle,
@@ -82,15 +82,13 @@ export async function generateMetadata({
       locale: "th_TH",
       publishedTime: post.publishedAt,
       modifiedTime: post._updatedAt,
-      // A post without its own image falls back to the site's default OG
-      // image (a page-level openGraph replaces the file-based one).
-      images: ogImage ? [{ url: ogImage, width: 1200, height: 630 }] : [DEFAULT_OG_IMAGE],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: ogImage ? [ogImage] : [DEFAULT_OG_IMAGE],
+      images: [ogImage],
     },
   };
 }
