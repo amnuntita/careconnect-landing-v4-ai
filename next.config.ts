@@ -5,11 +5,18 @@ import type { NextConfig } from "next";
 const OG_CARD_ASSETS = [
   "./assets/fonts/IBMPlexSansThai-Bold.ttf",
   "./assets/og-logo.png",
+  "./node_modules/@resvg/resvg-js/**/*",
+  "./node_modules/@resvg/resvg-js-linux-x64-gnu/**/*",
+  "./node_modules/@resvg/resvg-js-linux-x64-musl/**/*",
+  "./node_modules/.pnpm/@resvg+resvg-js@*/node_modules/@resvg/resvg-js/**/*",
+  "./node_modules/.pnpm/@resvg+resvg-js-linux-x64-gnu@*/**/*",
+  "./node_modules/.pnpm/@resvg+resvg-js-linux-x64-musl@*/**/*",
 ];
 
 const nextConfig: NextConfig = {
   // Dev only: lets a Cloudflare quick tunnel load the dev server for mobile preview.
   allowedDevOrigins: ["*.trycloudflare.com"],
+  serverExternalPackages: ["@resvg/resvg-js"],
   outputFileTracingIncludes: {
     "/**/opengraph-image": OG_CARD_ASSETS,
     "/pricing/opengraph-image": OG_CARD_ASSETS,

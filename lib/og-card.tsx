@@ -1,3 +1,4 @@
+import { Resvg } from "@resvg/resvg-js";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -11,7 +12,16 @@ export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
 const FONT_FAMILY = "IBM Plex Sans Thai";
+const FONT_PATH = "assets/fonts/IBMPlexSansThai-Bold.ttf";
+const LOGO_PATH = "assets/og-logo.png";
 const MAX_HEADING_WIDTH = 1072;
+const PAD_X = 64;
+const PAD_TOP = 48;
+const PAD_BOTTOM = 52;
+const LOGO_WIDTH = 200;
+const LOGO_HEIGHT = 101;
+const BAR_HEIGHT = 12;
+const LINE_HEIGHT = 1.35;
 
 type OgAssets = {
   font: ArrayBuffer;
@@ -34,8 +44,8 @@ async function loadAssets(): Promise<OgAssets> {
       // Keep these paths statically scoped so Next can trace the files.
       // next.config.ts also lists them in outputFileTracingIncludes.
       const [font, logo] = await Promise.all([
-        readFile(join(process.cwd(), "assets/fonts/IBMPlexSansThai-Bold.ttf")),
-        readFile(join(process.cwd(), "assets/og-logo.png")),
+        readFile(join(process.cwd(), FONT_PATH)),
+        readFile(join(process.cwd(), LOGO_PATH)),
       ]);
       const data = toArrayBuffer(font);
       return {
@@ -209,74 +219,56 @@ export async function ogCmsImage(
   );
 }
 
-export async function ogCardImage(heading: string): Promise<ImageResponse> {
-  const { font, metrics, logoSrc } = await loadAssets();
-  const { fontSize, lines } = fitHeading(heading, metrics);
+function escapeXml(text: string): string {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
 
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          background: "#fdfbf5",
-          padding: "48px 64px 52px",
-          fontFamily: FONT_FAMILY,
-        }}
-      >
-        {/* ImageResponse only supports <img>, not next/image. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoSrc} width={200} height={101} alt="" />
-        <div
-          style={{
-            display: "flex",
-            flex: 1,
-            alignItems: "center",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              width: "100%",
-              fontSize,
-              fontWeight: 700,
-              color: "#3a2e24",
-              lineHeight: 1.35,
-            }}
-          >
-            {lines.map((line, index) => (
-              <div
-                key={`${index}-${line}`}
-                style={{ display: "flex", whiteSpace: "nowrap" }}
-              >
-                {line}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            height: 12,
-            background: "#07836b",
-            borderRadius: 8,
-          }}
-        />
-      </div>
-    ),
-    {
-      ...OG_SIZE,
-      fonts: [
-        {
-          name: FONT_FAMILY,
-          data: font,
-          weight: 700,
-          style: "normal",
-        },
-      ],
+function pngResponse(png: Buffer): Response {
+  return new Response(new Uint8Array(png), {
+    headers: { "Content-Type": OG_CONTENT_TYPE },
+  });
+}
+
+function renderSvg(svg: string): Buffer {
+  const resvg = new Resvg(svg, {
+    fitTo: { mode: "original" },
+    font: {
+      loadSystemFonts: false,
+      fontFiles: [join(process.cwd(), FONT_PATH)],
+      defaultFontFamily: FONT_FAMILY,
     },
-  );
+  });
+  return resvg.render().asPng();
+}
+
+export async function ogCardImage(heading: string): Promise<Response> {
+  const { metrics, logoSrc } = await loadAssets();
+  const { fontSize, lines } = fitHeading(heading, metrics);
+  const lineHeight = fontSize * LINE_HEIGHT;
+  const blockHeight = lines.length * lineHeight;
+  const contentTop = PAD_TOP + LOGO_HEIGHT;
+  const contentBottom = OG_SIZE.height - PAD_BOTTOM - BAR_HEIGHT;
+  const blockTop = contentTop + (contentBottom - contentTop - blockHeight) / 2;
+  const barY = OG_SIZE.height - PAD_BOTTOM - BAR_HEIGHT;
+
+  // SVG text is shaped by resvg/rustybuzz, so Thai vowels and tone marks stack.
+  const text = lines
+    .map((line, index) => {
+      const y = blockTop + lineHeight * index + lineHeight / 2;
+      return `<text x="${PAD_X}" y="${y}" dominant-baseline="central" font-family="${FONT_FAMILY}" font-weight="700" font-size="${fontSize}" fill="#3a2e24">${escapeXml(line)}</text>`;
+    })
+    .join("");
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_SIZE.width}" height="${OG_SIZE.height}">
+  <rect width="${OG_SIZE.width}" height="${OG_SIZE.height}" fill="#fdfbf5"/>
+  <image href="${logoSrc}" x="${PAD_X}" y="${PAD_TOP}" width="${LOGO_WIDTH}" height="${LOGO_HEIGHT}"/>
+  ${text}
+  <rect x="${PAD_X}" y="${barY}" width="${OG_SIZE.width - PAD_X * 2}" height="${BAR_HEIGHT}" rx="8" fill="#07836b"/>
+</svg>`;
+
+  return pngResponse(renderSvg(svg));
 }
