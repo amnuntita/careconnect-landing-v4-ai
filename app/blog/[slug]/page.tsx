@@ -8,7 +8,7 @@ import { BlogPostingJsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { PortableTextBody } from "@/components/PortableTextBody";
 import { formatThaiDate } from "@/lib/format";
-import { generatedOgImage, INDEXABLE_ROBOTS } from "@/lib/page-schema";
+import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { MEDICAL_DISCLAIMER, SITE_NAME } from "@/lib/site";
 import { client } from "@/sanity/lib/client";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -63,10 +63,9 @@ export async function generateMetadata({
   const hasBrand = rawTitle.includes(SITE_NAME);
   const socialTitle = hasBrand ? rawTitle : `${rawTitle} | ${SITE_NAME}`;
   const description = post.seo?.metaDescription || post.excerpt;
-  // The image route uses seo.ogImage, then coverImage, then a heading card.
-  // Pointing metadata at that route keeps dimensions at 1200×630 and lets a
-  // newly published slug resolve without a redeploy.
-  const ogImage = generatedOgImage(`/blog/${slug}`, post.title);
+  // Blog posts use the default share image. Page-specific cards are static
+  // files on the fixed service, pricing, and tool routes.
+  const ogImage = DEFAULT_OG_IMAGE;
 
   return {
     title: hasBrand ? { absolute: rawTitle } : rawTitle,
