@@ -54,7 +54,9 @@ Validate with the [Rich Results Test](https://search.google.com/test/rich-result
 
 ## Open Graph image
 
-Drop a 1200×630 image named `opengraph-image.jpg` (or `.png`) at the root of `app/`. Next auto-detects it and adds the right meta tags. Same for `twitter-image.jpg` if you want a different one for Twitter.
+The default share image is `app/opengraph-image.jpg` (1200×630). Next auto-detects it and adds the right meta tags. Same for `twitter-image.jpg` if you want a different one for Twitter.
+
+Service pages, `/pricing`, `/tools/stroke-home-readiness` and each `/blog/[slug]` also have an `opengraph-image.tsx` heading card. Cards are drawn as SVG and rasterized with `@resvg/resvg-js` so Thai vowels and tone marks stack correctly. SARA AM is split into nikhahit plus sara aa before rasterizing, because resvg otherwise draws that vowel on top of the next letter. A blog post uses `seo.ogImage`, then `coverImage`, when the CMS has one; otherwise the card uses the post title. New posts get a card on first request, with the same hourly revalidation as the article. `/privacy`, `/terms`, `/about`, `/blog` and service-area pages keep the default image.
 
 ## Images and SEO
 
