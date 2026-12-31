@@ -121,6 +121,11 @@ function headingChunks(text: string): string[] {
   const chunks: string[] = [];
 
   for (let i = 0; i < parts.length; i += 1) {
+    // A wrap must never start a line on a vowel or tone mark.
+    if (chunks.length && startsWithThaiDependent(parts[i])) {
+      chunks[chunks.length - 1] += parts[i];
+      continue;
+    }
     let chunk = parts[i];
     while (GLUE_TO_NEXT.has(chunk) && i + 1 < parts.length && parts[i + 1] !== " ") {
       i += 1;
@@ -141,6 +146,47 @@ function headingChunks(text: string): string[] {
   }
 
   return chunks;
+}
+
+// Above-base Thai marks. SARA AM's nikhahit has to move back over these.
+const THAI_ABOVE_BASE = new Set([
+  0x0e31, 0x0e34, 0x0e35, 0x0e36, 0x0e37, 0x0e47, 0x0e48, 0x0e49, 0x0e4a,
+  0x0e4b, 0x0e4c, 0x0e4d, 0x0e4e,
+]);
+
+// resvg gives precomposed SARA AM (U+0E33) no advance of its own, so the
+// sara aa half is drawn on top of the next letter. Split it the way the
+// Thai shaper does, and keep a tone mark stacked above the nikhahit.
+export function prepareThaiSaraAm(text: string): string {
+  const out: string[] = [];
+  for (const char of text) {
+    if (char !== "ำ") {
+      out.push(char);
+      continue;
+    }
+    let insertAt = out.length;
+    while (
+      insertAt > 0 &&
+      THAI_ABOVE_BASE.has(out[insertAt - 1].codePointAt(0) ?? 0)
+    ) {
+      insertAt -= 1;
+    }
+    out.splice(insertAt, 0, "\u0E4D");
+    out.push("า");
+  }
+  return out.join("");
+}
+
+function startsWithThaiDependent(text: string): boolean {
+  const code = text.codePointAt(0) ?? 0;
+  return (
+    code === 0x0e30 ||
+    code === 0x0e32 ||
+    code === 0x0e33 ||
+    code === 0x0e45 ||
+    (code >= 0x0e31 && code <= 0x0e3a) ||
+    (code >= 0x0e47 && code <= 0x0e4e)
+  );
 }
 
 // Lay out lines ourselves. Satori can otherwise break a Thai word across
@@ -259,7 +305,7 @@ export async function ogCardImage(heading: string): Promise<Response> {
   const text = lines
     .map((line, index) => {
       const y = blockTop + lineHeight * index + lineHeight / 2;
-      return `<text x="${PAD_X}" y="${y}" dominant-baseline="central" font-family="${FONT_FAMILY}" font-weight="700" font-size="${fontSize}" fill="#3a2e24">${escapeXml(line)}</text>`;
+      return `<text x="${PAD_X}" y="${y}" dominant-baseline="central" font-family="${FONT_FAMILY}" font-weight="700" font-size="${fontSize}" fill="#3a2e24">${escapeXml(prepareThaiSaraAm(line))}</text>`;
     })
     .join("");
 
