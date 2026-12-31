@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
@@ -50,24 +51,66 @@ const SLIDES = [
   },
 ];
 
+function withSlide(prev: Set<number>, indexes: number[]) {
+  let changed = false;
+  const next = new Set(prev);
+  for (const i of indexes) {
+    if (!next.has(i)) {
+      next.add(i);
+      changed = true;
+    }
+  }
+  return changed ? next : prev;
+}
+
 export function HeroSlideshow() {
-  const [emblaRef] = useEmblaCarousel({ loop: true, duration: 80 }, [
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 80 }, [
     Fade(),
     Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: false }),
   ]);
+  // Native lazy-loading still fetches the next fade frames: they sit just
+  // off-canvas in the flex track, inside Chrome's lazy-load margin. Keep
+  // later photos out of the DOM until the slideshow needs them.
+  const [readySlides, setReadySlides] = useState(() => new Set([0]));
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    const n = SLIDES.length;
+
+    const onSelect = () => {
+      const i = emblaApi.selectedScrollSnap();
+      setReadySlides((prev) =>
+        withSlide(prev, [i, (i + 1) % n, (i - 1 + n) % n]),
+      );
+    };
+
+    // Give the first frame time to finish before fetching the next one.
+    // Autoplay waits 5s, so this still leaves time to avoid a blank fade.
+    const upcoming = window.setTimeout(() => {
+      setReadySlides((prev) => withSlide(prev, [1]));
+    }, 1500);
+    emblaApi.on("select", onSelect);
+    return () => {
+      window.clearTimeout(upcoming);
+      emblaApi.off("select", onSelect);
+    };
+  }, [emblaApi]);
 
   return (
     <div className="hero-slideshow" ref={emblaRef} role="img" aria-label="ภาพประกอบ: นักกายภาพบำบัดกำลังดูแลผู้สูงอายุที่บ้าน">
       <div className="hero-slideshow__container">
         {SLIDES.map((slide, i) => (
           <div className="hero-slideshow__slide" key={slide.src}>
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              sizes="(max-width: 880px) 100vw, 50vw"
-              preload={i === 0}
-            />
+            {readySlides.has(i) ? (
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                fill
+                sizes="(max-width: 880px) 100vw, 50vw"
+                preload={i === 0}
+                loading={i === 0 ? undefined : "eager"}
+              />
+            ) : null}
           </div>
         ))}
       </div>

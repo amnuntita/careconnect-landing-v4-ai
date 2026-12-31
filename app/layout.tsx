@@ -11,13 +11,21 @@ import "./globals.css";
 // TODO: brand font LINE Seed Sans TH (SIL OFL). Download the official files
 // from https://seed.line.me, drop the .woff2 files in app/fonts/line-seed-sans-th/
 // and switch these to next/font/local. Not DB Heavent (web licence unconfirmed).
-// Preload only the Thai + Latin files used above the fold. Remaining weights
-// still load with preload:false so visible typography stays the same.
+// Preload only the heading/body faces used for first paint (IBM Plex Sans Thai
+// 600 and Sarabun 400). Other weights still load with preload:false so visible
+// typography stays the same.
 const ibmPlexSansThai = IBM_Plex_Sans_Thai({
   variable: "--font-heading",
   subsets: ["latin", "thai"],
-  weight: ["500", "600", "700"],
+  weight: ["600"],
   display: "swap",
+});
+
+const ibmPlexSansThaiUi = IBM_Plex_Sans_Thai({
+  subsets: ["latin", "thai"],
+  weight: ["500", "700"],
+  display: "swap",
+  preload: false,
 });
 
 const ibmPlexSansThaiRest = IBM_Plex_Sans_Thai({
@@ -30,8 +38,15 @@ const ibmPlexSansThaiRest = IBM_Plex_Sans_Thai({
 const sarabun = Sarabun({
   variable: "--font-body",
   subsets: ["latin", "thai"],
-  weight: ["400", "500"],
+  weight: ["400"],
   display: "swap",
+});
+
+const sarabunMedium = Sarabun({
+  subsets: ["latin", "thai"],
+  weight: ["500"],
+  display: "swap",
+  preload: false,
 });
 
 const sarabunRest = Sarabun({
@@ -88,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="th"
-      className={`${ibmPlexSansThai.variable} ${sarabun.variable} ${ibmPlexSansThaiRest.className} ${sarabunRest.className}`}
+      className={`${ibmPlexSansThai.variable} ${sarabun.variable} ${ibmPlexSansThaiUi.className} ${ibmPlexSansThaiRest.className} ${sarabunMedium.className} ${sarabunRest.className}`}
     >
       <GoogleTagManager gtmId="GTM-T99F9GMH" />
       <body>
