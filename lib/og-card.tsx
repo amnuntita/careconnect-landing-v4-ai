@@ -31,6 +31,8 @@ function toArrayBuffer(buffer: Buffer): ArrayBuffer {
 async function loadAssets(): Promise<OgAssets> {
   if (!assetsPromise) {
     assetsPromise = (async () => {
+      // Keep these paths statically scoped so Next can trace the files.
+      // next.config.ts also lists them in outputFileTracingIncludes.
       const [font, logo] = await Promise.all([
         readFile(join(process.cwd(), "assets/fonts/IBMPlexSansThai-Bold.ttf")),
         readFile(join(process.cwd(), "assets/og-logo.png")),
@@ -180,6 +182,31 @@ function fitHeading(
     if (!lastLineIsOrphan(lines, fontSize, metrics)) return fitted;
   }
   return fallback ?? { fontSize: 40, lines: wrapOgHeadingLines(text, 40, metrics) };
+}
+
+// CMS photos are re-encoded as PNG so the blog route can keep contentType image/png.
+export async function ogCmsImage(
+  bytes: ArrayBuffer,
+  mimeType = "image/jpeg",
+): Promise<ImageResponse> {
+  const src = `data:${mimeType};base64,${Buffer.from(bytes).toString("base64")}`;
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          background: "#fdfbf5",
+        }}
+      >
+        {/* ImageResponse only supports <img>, not next/image. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} width={OG_SIZE.width} height={OG_SIZE.height} alt="" />
+      </div>
+    ),
+    OG_SIZE,
+  );
 }
 
 export async function ogCardImage(heading: string): Promise<ImageResponse> {

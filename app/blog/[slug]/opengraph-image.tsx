@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { OG_CONTENT_TYPE, OG_SIZE, ogCardImage } from "@/lib/og-card";
+import { OG_CONTENT_TYPE, OG_SIZE, ogCardImage, ogCmsImage } from "@/lib/og-card";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
 import { postTag } from "@/sanity/lib/post-tag";
@@ -43,12 +43,8 @@ export default async function Image({
       next: { revalidate: 3600, tags: ["post", postTag(slug)] },
     });
     if (response.ok) {
-      return new Response(response.body, {
-        headers: {
-          "Content-Type": "image/jpeg",
-          "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
-        },
-      });
+      const mimeType = response.headers.get("content-type") || "image/jpeg";
+      return ogCmsImage(await response.arrayBuffer(), mimeType);
     }
   }
 
