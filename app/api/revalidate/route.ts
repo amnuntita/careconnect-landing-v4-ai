@@ -45,7 +45,6 @@ export async function POST(req: NextRequest) {
       // drops that Full Route Cache entry even if the miss was stored
       // without the fetch tags.
       revalidatePath(`/blog/${slug}`);
-      revalidatePath(`/blog/${slug}/opengraph-image`);
     }
 
     if (body._type === "post") {

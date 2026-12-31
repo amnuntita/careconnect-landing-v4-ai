@@ -33,7 +33,7 @@ export const DEFAULT_OG_IMAGE = {
   alt: `CareConnect บริการกายภาพบำบัดที่บ้าน โดยแพทย์และนักกายภาพบำบัดวิชาชีพ — ${SAMPLE_PHOTO_CAPTION}`,
 };
 
-// Service pages that publish a heading card at `${path}/opengraph-image`.
+// Service pages that publish a static heading card at `${path}/opengraph-image.png`.
 // Privacy, terms, about and service-area pages keep DEFAULT_OG_IMAGE.
 const GENERATED_OG_PATHS = new Set([
   "/pricing",
@@ -48,7 +48,7 @@ const GENERATED_OG_PATHS = new Set([
 export function generatedOgImage(path: string, alt: string) {
   const base = path.endsWith("/") ? path.slice(0, -1) : path;
   return {
-    url: `${base}/opengraph-image`,
+    url: `${base}/opengraph-image.png`,
     width: 1200,
     height: 630,
     alt,
