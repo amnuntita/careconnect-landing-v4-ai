@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { ArrowIcon, LineIcon } from "@/components/Icons";
 import { JsonLdScript } from "@/components/JsonLd";
 import { RelatedArticles } from "@/components/RelatedArticles";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { StrokeHomeReadinessLink } from "@/components/StrokeHomeReadinessLink";
 import { LeadForm } from "@/components/LeadForm";
 import { Navbar } from "@/components/Navbar";
@@ -13,7 +14,7 @@ import { StickyCTABar } from "@/components/StickyCTABar";
 import { Team } from "@/components/Team";
 import { ABOUT_PAGE } from "@/lib/about-page";
 import { generatedOgImage, INDEXABLE_ROBOTS } from "@/lib/page-schema";
-import { withPublishedStrokePosts } from "@/lib/related-posts";
+import { PAGE_RELATED_LINKS, withPublishedStrokePosts } from "@/lib/related-posts";
 import { DR_JIRAPORN, DR_SUVINAI, physicianJsonLd } from "@/lib/physicians";
 import {
   LINE_URL,
@@ -388,6 +389,7 @@ export default async function StrokeRehabPage() {
         </article>
         <RelatedArticles slugs={relatedSlugs} />
         <StrokeHomeReadinessLink />
+        <RelatedLinks items={PAGE_RELATED_LINKS["/stroke-rehab-at-home"] ?? []} />
       </main>
       <Footer />
       <StickyCTABar primaryLabel={primary} lineLabel={line} lineHref={LINE_HREF} />

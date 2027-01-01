@@ -1,9 +1,10 @@
 import { ContentPageView } from "@/components/ContentBlocks";
 import { JsonLdScript } from "@/components/JsonLd";
 import { RelatedArticles } from "@/components/RelatedArticles";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { StrokeHomeReadinessLink } from "@/components/StrokeHomeReadinessLink";
 import type { ContentPage } from "@/lib/content-blocks";
-import { CONDITION_RELATED_POSTS } from "@/lib/related-posts";
+import { CONDITION_RELATED_POSTS, PAGE_RELATED_LINKS } from "@/lib/related-posts";
 import {
   breadcrumbNode,
   faqPageNode,
@@ -42,6 +43,7 @@ export async function ServicePage({
   );
 
   const related = CONDITION_RELATED_POSTS[page.path];
+  const relatedPages = PAGE_RELATED_LINKS[page.path];
   // Bedbound care overlaps stroke home setup; keep the additive tool link
   // next to the existing related-articles block and leave page copy alone.
   const showStrokeTool = page.path === "/bedbound-rehab-at-home";
@@ -52,10 +54,11 @@ export async function ServicePage({
       published={published}
       jsonLd={<JsonLdScript data={jsonLd} />}
       append={
-        related || showStrokeTool ? (
+        related || showStrokeTool || relatedPages ? (
           <>
             {related ? <RelatedArticles slugs={related} /> : null}
             {showStrokeTool ? <StrokeHomeReadinessLink /> : null}
+            {relatedPages ? <RelatedLinks items={relatedPages} /> : null}
           </>
         ) : undefined
       }
