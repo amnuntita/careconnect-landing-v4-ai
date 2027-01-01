@@ -1597,6 +1597,10 @@ section:nth-of-type(even) .section-head .eyebrow {
 .longform [id] {
   scroll-margin-top: 96px;
 }
+/* /blog/stroke-after-discharge-guide#cost uses the same offset. */
+.post-body h2#cost {
+  scroll-margin-top: 96px;
+}
 .longform .h1 {
   margin-bottom: 0.6em;
 }
