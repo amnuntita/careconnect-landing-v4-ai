@@ -7,7 +7,9 @@ import { Footer } from "@/components/Footer";
 import { BlogPostingJsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { PortableTextBody } from "@/components/PortableTextBody";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { formatThaiDate } from "@/lib/format";
+import { BLOG_RELATED_LINKS } from "@/lib/related-posts";
 import { DEFAULT_OG_IMAGE, INDEXABLE_ROBOTS } from "@/lib/page-schema";
 import { MEDICAL_DISCLAIMER, SITE_NAME } from "@/lib/site";
 import { client } from "@/sanity/lib/client";
@@ -187,13 +189,16 @@ export default async function PostPage({
               />
             ) : null}
 
-            {post.body?.length ? <PortableTextBody value={post.body} /> : null}
+            {post.body?.length ? (
+              <PortableTextBody value={post.body} slug={post.slug} />
+            ) : null}
 
             <p className="small" style={{ marginTop: 40 }}>
               {MEDICAL_DISCLAIMER}
             </p>
           </div>
         </article>
+        <RelatedLinks items={BLOG_RELATED_LINKS[slug] ?? []} heading />
       </main>
       <Footer />
     </>

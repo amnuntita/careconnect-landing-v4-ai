@@ -4,8 +4,10 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { Footer } from "@/components/Footer";
 import { JsonLdScript } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { StrokeHomeReadinessTool } from "@/components/StrokeHomeReadinessTool";
 import { generatedOgImage, INDEXABLE_ROBOTS } from "@/lib/page-schema";
+import { PAGE_RELATED_LINKS } from "@/lib/related-posts";
 import { MEDICAL_DISCLAIMER, ORGANIZATION_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { TOOL_META, TOOL_PATH } from "@/lib/stroke-home-readiness";
 
@@ -83,7 +85,7 @@ function pageJsonLd() {
   };
 }
 
-export default function StrokeHomeReadinessPage() {
+export default async function StrokeHomeReadinessPage() {
   return (
     <>
       <JsonLdScript data={pageJsonLd()} />
@@ -106,6 +108,7 @@ export default function StrokeHomeReadinessPage() {
           </header>
           <StrokeHomeReadinessTool pageUrl={PAGE_URL} disclaimer={MEDICAL_DISCLAIMER} />
         </div>
+        <RelatedLinks items={PAGE_RELATED_LINKS[TOOL_PATH] ?? []} heading />
       </main>
       <Footer />
     </>
