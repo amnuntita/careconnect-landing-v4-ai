@@ -10,43 +10,43 @@ import Fade from "embla-carousel-fade";
 // frame only: no patient names and no outcome claims.
 const SLIDES = [
   {
-    src: "/images/patients/1.png",
+    src: "/images/patients/1.jpg",
     alt: "นักกายภาพบำบัดช่วยผู้ป่วยสูงอายุบริหารแขนบนม้านั่งไม้ที่บ้าน",
   },
   {
-    src: "/images/patients/2.png",
+    src: "/images/patients/2.jpg",
     alt: "ผู้ป่วยนั่งที่ขอบเตียงข้างวอล์กเกอร์ โดยมีนักกายภาพบำบัดยืนประคอง",
   },
   {
-    src: "/images/patients/3.png",
+    src: "/images/patients/3.jpg",
     alt: "นักกายภาพบำบัดช่วยพยุงผู้ป่วยขณะฝึกยืนในบ้าน",
   },
   {
-    src: "/images/patients/4.png",
+    src: "/images/patients/4.jpg",
     alt: "แพทย์กำลังตรวจและขยับขาผู้ป่วยที่นอนบนเตียงที่บ้าน",
   },
   {
-    src: "/images/patients/5.png",
+    src: "/images/patients/5.jpg",
     alt: "นักกายภาพบำบัดช่วยผู้ป่วยสูงอายุบริหารแขนขณะนั่งที่ขอบเตียง",
   },
   {
-    src: "/images/patients/6.png",
+    src: "/images/patients/6.jpg",
     alt: "นักกายภาพบำบัดช่วยผู้ป่วยฝึกก้าวข้ามห่วงที่ลานบ้าน",
   },
   {
-    src: "/images/patients/7.png",
+    src: "/images/patients/7.jpg",
     alt: "ผู้ป่วยฝึกเดินขึ้นทางลาดที่มีราวจับ โดยมีผู้ดูแลอยู่ข้าง ๆ",
   },
   {
-    src: "/images/patients/8.png",
+    src: "/images/patients/8.jpg",
     alt: "นักกายภาพบำบัดยืนข้างเตียงขณะผู้ป่วยนอนติดอุปกรณ์ตรวจที่บ้าน",
   },
   {
-    src: "/images/patients/9.png",
+    src: "/images/patients/9.jpg",
     alt: "ผู้ป่วยสูงอายุฝึกโน้มตัวไปข้างหน้าบนเก้าอี้ โดยมีนักกายภาพช่วยประคอง",
   },
   {
-    src: "/images/patients/10.png",
+    src: "/images/patients/10.jpg",
     alt: "นักกายภาพบำบัดใช้เครื่องมือบำบัดบริเวณบ่าของผู้ป่วยที่นั่งอยู่ที่บ้าน",
   },
 ];
@@ -107,6 +107,7 @@ export function HeroSlideshow() {
                 alt={slide.alt}
                 fill
                 sizes="(max-width: 880px) 100vw, 50vw"
+                quality={60}
                 preload={i === 0}
                 loading={i === 0 ? undefined : "eager"}
               />
